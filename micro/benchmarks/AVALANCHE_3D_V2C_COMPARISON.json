@@ -1,0 +1,2222 @@
+{
+  "all_five_accuracy_passed": true,
+  "all_five_telemetry_complete": true,
+  "baseline_evidence": {
+    "v2a_five_way_source": {
+      "bytes": 59707,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/AVALANCHE_3D_V2_COMPARISON.json",
+      "sha256": "54d9835a6f670436e887ae1617cdf3a516b8c35c9bdd4871e1c11251d52ec4f9"
+    },
+    "v2b_global_reference": {
+      "bytes": 30136,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/global/ACCEPTANCE.json",
+      "sha256": "7032a98fe80b5b9ee6603299ef171d3757b03910d0f74eb42e1692e21fb77217"
+    },
+    "v2b_guarded_failed_acceptance": {
+      "bytes": 30184,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/guarded/ACCEPTANCE.json",
+      "sha256": "2dbbcb87817e4f1789669e5fbaf256422899cf5014638ba58849f36c3df1ab05"
+    },
+    "v2b_stage1b_final": {
+      "bytes": 67752,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/AVALANCHE_3D_V2B_COMPARISON.json",
+      "sha256": "23aa4483a9badc534fcec4e06b4f4504aac086c5810379dd62e115f3158fc437"
+    }
+  },
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "electron_ion_substep": 1,
+  "frozen_pair_inputs": {
+    "bytes": 89100,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/PAIR_INPUTS.json",
+    "sha256": "471c0c63bdd1ce3361b1e579d2e2805f4f85f1bb715150ffca18d78e5a12fefb"
+  },
+  "full_library_rebuilt": false,
+  "hard_limits": {
+    "relative_charge": 0.001,
+    "relative_recombination": 0.002,
+    "support_s": 1e-09
+  },
+  "independent_audit_receipt": null,
+  "ledger": {
+    "bytes": 10712,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/SACCT_LEDGER.json",
+    "sha256": "c160b99d82f5db5489d6b8326ed9464e9f722b45148a95cd3031475d0a9bd5e4"
+  },
+  "max_absolute_deltas_vs_v02": {
+    "relative_charge": 0.000332148255729488,
+    "relative_recombination": 0.0007748126707003541,
+    "support_s": 6.60000000000219e-11
+  },
+  "physical_universal_accuracy_qualified": false,
+  "physics_pass_count": 5,
+  "raw_MC_counters_diagnostic_only": true,
+  "rows": [
+    {
+      "label": "V1500_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.2725218218696874e-14,
+        "Q_ind_signed_ports_C": [
+          -3.2725218218696874e-14,
+          3.2725218218696874e-14
+        ],
+        "R": 5026.40903327876,
+        "actual_peak_RSS_KiB": "418704",
+        "all_exclusive_wall_s": {
+          "electron_s": 129.6004951599998,
+          "field_charge_assembly_s": 21.66560490399995,
+          "field_solve_s": 70.54965632099999,
+          "ion_coefficient_sampling_s": 162.7099330324576,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 2239.2855007625435,
+          "misc_controller_s": 5.5001530799995635,
+          "output_ledger_s": 6.895506077000001,
+          "raw_ion_inclusive_s": 2401.995433795001,
+          "source_readout_s": 19.67419880599993,
+          "total_advance_scope_s": 2655.881048143
+        },
+        "collisions": "5445589",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 458940.4262771607,
+        "electron_finish_ns": 0.8880789788996266,
+        "electron_finish_reason": "NATURAL_LAST_FATE",
+        "electron_s": 129.6004951599998,
+        "field_solve_s": 70.54965632099999,
+        "full_diffusion_s": 1203.8496946379992,
+        "full_drift_s": 354.9764418300001,
+        "full_reaction_s": 77.9380730389999,
+        "ion_coeff_s": 162.7099330324576,
+        "ion_fv_s": 2239.2855007625435,
+        "ionization_pairs_n": 492148.8299809862,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.983480655771728e-13,
+        "native_wall_s": 2655.881048143,
+        "null_collisions": "27777043",
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 5.278880789789026e-07
+      },
+      "native": {
+        "bytes": 15597,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/production_wpm4_refine02_v01/tasks/WPM4_V1500__SGF01-V1890-I03__G1__REFINE02_WORKING/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "41eb97d385df7c25f9c6b03559ab94ea7c5b867ab538a8f65fb79030d1fbe8e1"
+      },
+      "process_E2E_s": 2656.218396168,
+      "terminal": true,
+      "variant": "44c30914"
+    },
+    {
+      "label": "V1500_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.6460770216556603e-14,
+        "Q_ind_signed_ports_C": [
+          -3.6460770216556603e-14,
+          3.6460770216556603e-14
+        ],
+        "R": 6459.565410588253,
+        "actual_peak_RSS_KiB": "424140",
+        "all_exclusive_wall_s": {
+          "electron_s": 130.72960919899992,
+          "field_charge_assembly_s": 22.402857979999986,
+          "field_solve_s": 72.76318772099997,
+          "ion_coefficient_sampling_s": 167.59632028627024,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 2862.4086328167286,
+          "misc_controller_s": 5.300546082001347,
+          "output_ledger_s": 6.9529623419999975,
+          "raw_ion_inclusive_s": 3030.004953102999,
+          "source_readout_s": 19.998071701,
+          "total_advance_scope_s": 3288.152188128
+        },
+        "collisions": "5763815",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 511327.38288440387,
+        "electron_finish_ns": 0.9168946949837689,
+        "electron_finish_reason": "NATURAL_LAST_FATE",
+        "electron_s": 130.72960919899992,
+        "field_solve_s": 72.76318772099997,
+        "full_diffusion_s": 1544.3859829810006,
+        "full_drift_s": 484.085755928,
+        "full_reaction_s": 150.59851410999994,
+        "ion_coeff_s": 167.59632028627024,
+        "ion_fv_s": 2862.4086328167286,
+        "ionization_pairs_n": 549047.5023172108,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.631300623091073e-13,
+        "native_wall_s": 3288.152188128,
+        "null_collisions": "29734761",
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.2091689469498714e-07
+      },
+      "native": {
+        "bytes": 21562,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/engine_v02_audit_fix_v01/evaluation_v06/run_v01/tasks/WPM4_V1500__SGF01-V1890-I03__G1__REFINE02_WORKING__v02_advection_only__standard/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "8c6b80ec34aa55888a2aa2b91ec0e96d455756890f631697ff103c32e581a630"
+      },
+      "process_E2E_s": 3288.548255735,
+      "terminal": true,
+      "variant": "v02_advection_only"
+    },
+    {
+      "evidence": {
+        "bytes": 3528,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/N1/V1500_W_I03_G1/RESULT.json",
+        "sha256": "04e82ef0123981c358fc90b859eeac04254e7ea8aabb6749254e61bc9984a9f8"
+      },
+      "job": "896486",
+      "label": "V1500_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.6460770216556483e-14,
+        "Q_ind_signed_ports_C": [
+          -3.6460770216556483e-14,
+          3.6460770216556483e-14
+        ],
+        "R": 6459.565410587984,
+        "actual_peak_RSS_KiB": "415200",
+        "all_exclusive_wall_s": {
+          "electron_s": 82.49322044399983,
+          "field_charge_assembly_s": 8.401011178999997,
+          "field_solve_s": 50.062786921000054,
+          "ion_coefficient_sampling_s": 96.37007787399999,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 430.57665276900025,
+          "misc_controller_s": 4.1125772369998685,
+          "output_ledger_s": 4.830847165999993,
+          "raw_ion_inclusive_s": 526.9467306430003,
+          "source_readout_s": 14.296534128999987,
+          "total_advance_scope_s": 691.143707719
+        },
+        "collisions": "5763815",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 511327.38288440416,
+        "electron_finish_ns": 0.916894694983769,
+        "electron_finish_reason": "NATURAL_LAST_FATE",
+        "electron_s": 82.49322044399983,
+        "field_solve_s": 50.062786921000054,
+        "full_diffusion_s": 188.55161231600005,
+        "full_drift_s": 167.05014902199983,
+        "full_reaction_s": 21.886406880000013,
+        "ion_coeff_s": 96.37007787399999,
+        "ion_fv_s": 430.57665276900025,
+        "ionization_pairs_n": 549047.5023172108,
+        "max_Gauss_residual": 1.6901155807244412e-12,
+        "max_accepted_mass_residual": 3.6296551049652624e-16,
+        "max_true_NL": 9.684631316929496e-13,
+        "native_wall_s": 691.143707719,
+        "null_collisions": "29734761",
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.2091689469498714e-07
+      },
+      "process_E2E_s": 691.5844390913844,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2a"
+    },
+    {
+      "accuracy_passed": true,
+      "branch_indicators_relative_to_v2a": {
+        "collisions": 0.0,
+        "electron_anode_n": 6.830183111076579e-16,
+        "electron_finish_ns": 3.6325535441498328e-16,
+        "ionization_pairs_n": 8.481256819172353e-16,
+        "null_collisions": 0.0
+      },
+      "build_policy": "global_fma",
+      "electron_guard_threshold_crossed": false,
+      "job": "897703",
+      "label": "V1500_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.646077021655629e-14,
+        "Q_ind_signed_ports_C": [
+          -3.646077021655629e-14,
+          3.646077021655629e-14
+        ],
+        "R": 6459.56541058868,
+        "actual_peak_RSS_KiB": "431596",
+        "all_exclusive_wall_s": {
+          "electron_s": 81.38281904000019,
+          "field_charge_assembly_s": 8.815743168999996,
+          "field_solve_s": 12.594060899000022,
+          "ion_coefficient_sampling_s": 71.56638084900007,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 348.14610936500003,
+          "misc_controller_s": 4.075876995999579,
+          "output_ledger_s": 4.806771848999994,
+          "raw_ion_inclusive_s": 419.71249021400007,
+          "source_readout_s": 14.030785438000008,
+          "total_advance_scope_s": 545.418547605
+        },
+        "collisions": "5763815",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 511327.3828844045,
+        "electron_fine_field_solves": 946,
+        "electron_finish_ns": 0.9168946949837693,
+        "electron_finish_reason": "NATURAL_LAST_FATE",
+        "electron_s": 81.38281904000019,
+        "field_solve_s": 12.594060899000022,
+        "full_diffusion_s": 192.15853193699968,
+        "full_drift_s": 102.91718616000004,
+        "full_reaction_s": 21.608030701,
+        "full_tensor_steps": 1476,
+        "ion_coeff_s": 71.56638084900007,
+        "ion_fv_s": 348.14610936500003,
+        "ion_subset_cells": 754491,
+        "ion_subset_fallbacks": 1,
+        "ion_subset_steps": 7,
+        "ionization_pairs_n": 549047.5023172112,
+        "max_Gauss_residual": 1.5849798400063628e-12,
+        "max_accepted_mass_residual": 4.440892098500626e-16,
+        "max_true_NL": 9.684473686838876e-13,
+        "native_wall_s": 545.418547605,
+        "null_collisions": "29734761",
+        "prepared_wall_field_samples": 33910656,
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.2091689469498714e-07
+      },
+      "n": 1,
+      "process_E2E_s": 545.7999866642058,
+      "result": {
+        "bytes": 4475,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/global/N1/V1500_W_I03_G1/RESULT.json",
+        "sha256": "409045107441ac299caac5a16e600a65d840e3b537dbdf958c310e6e88a11d63"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/slurm/av3v2b_global_V1500_W_I03_G1_897703.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2b",
+      "versus_v02": {
+        "Q_ind_relative": -8.65435261554398e-15,
+        "R_relative": 6.603432088981021e-14,
+        "support_delta_s": 0.0
+      },
+      "versus_v2a": {
+        "Q_ind_relative": -5.365698621637286e-15,
+        "R_relative": 1.0771056605694439e-13,
+        "support_delta_s": 0.0
+      }
+    },
+    {
+      "accuracy_passed": true,
+      "build_policy": "global_fma",
+      "deltas": {
+        "44c30914": {
+          "relative_charge": 0.11414903249520414,
+          "relative_recombination": 0.285125298761188,
+          "support_s": -1.0697118428391551e-07
+        },
+        "v02_advection_only": {
+          "relative_charge": -2.89055377359169e-14,
+          "relative_recombination": 7.32150252936062e-15,
+          "support_s": 0.0
+        },
+        "v2a": {
+          "relative_charge": -2.5616883742010268e-14,
+          "relative_recombination": 4.8997747696492344e-14,
+          "support_s": 0.0
+        },
+        "v2b": {
+          "relative_charge": -2.025118512037309e-14,
+          "relative_recombination": -5.871281836044571e-14,
+          "support_s": 0.0
+        }
+      },
+      "electron_branch_relative_to_v2b_global": {
+        "collisions": 0.0,
+        "electron_anode_n": -1.2522002370307051e-15,
+        "electron_finish_ns": 0.0,
+        "ionization_pairs_n": -1.272188522875852e-15,
+        "null_collisions": 0.0
+      },
+      "invocation": {
+        "bytes": 2531,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1500_W_I03_G1/ACTUAL_INVOCATION.json",
+        "sha256": "717f7cad2237f1a76d20ddd2639892284f3387a61ceb682f918173ca3a872a39"
+      },
+      "job": "898584",
+      "label": "V1500_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.646077021655555e-14,
+        "Q_ind_signed_ports_C": [
+          -3.646077021655555e-14,
+          3.646077021655555e-14
+        ],
+        "R": 6459.5654105883,
+        "active_box_mean_cell_fraction": 0.1854620964615696,
+        "actual_peak_RSS_KiB": "400308",
+        "all_exclusive_wall_s": {
+          "electron_s": 81.79388179900012,
+          "field_charge_assembly_s": 7.844276718999985,
+          "field_solve_s": 12.617401087999992,
+          "ion_coefficient_sampling_s": 42.058638092999956,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 75.09022794899998,
+          "misc_controller_s": 4.077305958999943,
+          "output_ledger_s": 4.628856658,
+          "raw_ion_inclusive_s": 117.14886604199994,
+          "source_readout_s": 18.573121213000025,
+          "total_advance_scope_s": 246.683709478
+        },
+        "collisions": "5763815",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 511327.38288440387,
+        "electron_fine_field_solves": 946,
+        "electron_finish_ns": 0.9168946949837693,
+        "electron_finish_reason": "NATURAL_LAST_FATE",
+        "electron_s": 81.79388179900012,
+        "field_solve_s": 12.617401087999992,
+        "full_diffusion_s": 38.23286521000002,
+        "full_drift_s": 20.238314973000012,
+        "full_reaction_s": 1.3441518529999987,
+        "full_tensor_steps": 1476,
+        "ion_coeff_mean_sampled_cell_fraction": 0.6353740406888271,
+        "ion_coeff_s": 42.058638092999956,
+        "ion_fv_s": 75.09022794899998,
+        "ion_subset_cells": 110771620,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 1039,
+        "ionization_pairs_n": 549047.5023172105,
+        "local_coeff_hit_rate": 0.7039295392953929,
+        "max_Gauss_residual": 1.5849798400063628e-12,
+        "max_accepted_mass_residual": 4.440892098500626e-16,
+        "max_dust_clipped_fraction": 2.3151659030954113e-25,
+        "max_dust_compensation_roundoff_fraction": 2.3151659030954113e-25,
+        "max_dust_relative_z_moment": 1.2648164545666725e-25,
+        "max_true_NL": 9.684377496611138e-13,
+        "native_wall_s": 246.683709478,
+        "null_collisions": "29734761",
+        "prepared_wall_field_samples": 11089227,
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.2091689469498714e-07
+      },
+      "n": 1,
+      "native": {
+        "bytes": 22068,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1500_W_I03_G1/ACTUAL_ENGINE_RUN.json",
+        "sha256": "06079253c8fd9b1f78d99dff91fa705f710459f3bce79f90db332cd6a02cbd56"
+      },
+      "paired_identity_matched": true,
+      "performance_target_accuracy_met": true,
+      "process_E2E_s": 247.03397298790514,
+      "result": {
+        "bytes": 4835,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1500_W_I03_G1/RESULT.json",
+        "sha256": "f05f759a09c3865ef3ad0621795e17830429d48d347da32cd61f96a32dcc4486"
+      },
+      "runtime_residual_limits_passed": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/slurm/av3v2c_global_V1500_W_I03_G1_898584.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "telemetry_complete": true,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2c"
+    },
+    {
+      "label": "V1890_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 4.5377229077985373e-13,
+        "Q_ind_signed_ports_C": [
+          -4.5377229077985373e-13,
+          4.5377229077985373e-13
+        ],
+        "R": 7048613.391081275,
+        "actual_peak_RSS_KiB": "416584",
+        "all_exclusive_wall_s": {
+          "electron_s": 161.8127643040001,
+          "field_charge_assembly_s": 19.846765102000024,
+          "field_solve_s": 67.96743909199989,
+          "ion_coefficient_sampling_s": 160.49151946293688,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 1969.0585178140625,
+          "misc_controller_s": 5.949802173000535,
+          "output_ledger_s": 6.638854470000005,
+          "raw_ion_inclusive_s": 2129.5500372769993,
+          "source_readout_s": 23.67990113599996,
+          "total_advance_scope_s": 2415.445563554
+        },
+        "collisions": "7030887",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 6265995.042883483,
+        "electron_finish_ns": 1.163,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 161.8127643040001,
+        "field_solve_s": 67.96743909199989,
+        "full_diffusion_s": 993.8789539260003,
+        "full_drift_s": 344.356456996,
+        "full_reaction_s": 64.34914275800013,
+        "ion_coeff_s": 160.49151946293688,
+        "ion_fv_s": 1969.0585178140625,
+        "ionization_pairs_n": 14099062.952156028,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.981461143881907e-13,
+        "native_wall_s": 2415.445563554,
+        "null_collisions": "37282770",
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 5.311630000000029e-07
+      },
+      "native": {
+        "bytes": 15920,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/production_wpm4_refine02_v01/run_v02/tasks/WPM4_V1890__SGF01-V1890-I02__G4__REFINE02_WORKING/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "369b36c27b382ce33908d32b28eff08a97301b6838d7f4ffbb8c0d8cd0df6486"
+      },
+      "process_E2E_s": 2415.719440533,
+      "terminal": true,
+      "variant": "44c30914"
+    },
+    {
+      "label": "V1890_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 4.347287888871645e-13,
+        "Q_ind_signed_ports_C": [
+          -4.347287888871645e-13,
+          4.347287888871645e-13
+        ],
+        "R": 7152475.775474052,
+        "actual_peak_RSS_KiB": "423832",
+        "all_exclusive_wall_s": {
+          "electron_s": 157.2538705379996,
+          "field_charge_assembly_s": 25.154315175000026,
+          "field_solve_s": 82.48683237900012,
+          "ion_coefficient_sampling_s": 191.10324273359404,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 3534.1168804564018,
+          "misc_controller_s": 5.910211910003909,
+          "output_ledger_s": 7.6852403599999946,
+          "raw_ion_inclusive_s": 3725.220123189996,
+          "source_readout_s": 24.197625920999958,
+          "total_advance_scope_s": 4027.908219473
+        },
+        "collisions": "6829541",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 6102225.720034553,
+        "electron_finish_ns": 1.157,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 157.2538705379996,
+        "field_solve_s": 82.48683237900012,
+        "full_diffusion_s": 2013.0538709959985,
+        "full_drift_s": 574.0101629469998,
+        "full_reaction_s": 168.58355805500025,
+        "ion_coeff_s": 191.10324273359404,
+        "ion_fv_s": 3534.1168804564018,
+        "ionization_pairs_n": 13985991.278730841,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.919381102821644e-13,
+        "native_wall_s": 4027.908219473,
+        "null_collisions": "36634735",
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.721570000000045e-07
+      },
+      "native": {
+        "bytes": 21909,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/engine_v02_audit_fix_v01/evaluation_v06/run_v01/tasks/WPM4_V1890__SGF01-V1890-I02__G4__REFINE02_WORKING__v02_advection_only__standard/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "292b6509bd5b8932b2e5d32fe8feef539e924886a36e8248cd9b85d664600873"
+      },
+      "process_E2E_s": 4028.389640698,
+      "terminal": true,
+      "variant": "v02_advection_only"
+    },
+    {
+      "evidence": {
+        "bytes": 3541,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/N1/V1890_W_I02_G4/RESULT.json",
+        "sha256": "9443a8997440ea8d5f41258695141af5a1817a0ad004027ac62978b49b6f7322"
+      },
+      "job": "896487",
+      "label": "V1890_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 4.347293459968624e-13,
+        "Q_ind_signed_ports_C": [
+          -4.347293459968624e-13,
+          4.347293459968624e-13
+        ],
+        "R": 7152356.709135415,
+        "actual_peak_RSS_KiB": "416104",
+        "all_exclusive_wall_s": {
+          "electron_s": 101.95722338000003,
+          "field_charge_assembly_s": 9.392229254000009,
+          "field_solve_s": 58.99222905700001,
+          "ion_coefficient_sampling_s": 113.38017575699989,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 524.7735577099992,
+          "misc_controller_s": 4.909133724000867,
+          "output_ledger_s": 5.442649370999988,
+          "raw_ion_inclusive_s": 638.153733466999,
+          "source_readout_s": 18.127146606000032,
+          "total_advance_scope_s": 836.974344859
+        },
+        "collisions": "6804655",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 6103082.414241886,
+        "electron_finish_ns": 1.152,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 101.95722338000003,
+        "field_solve_s": 58.99222905700001,
+        "full_diffusion_s": 245.7547946289998,
+        "full_drift_s": 192.34499381299992,
+        "full_reaction_s": 25.253161296999995,
+        "ion_coeff_s": 113.38017575699989,
+        "ion_fv_s": 524.7735577099992,
+        "ionization_pairs_n": 13985963.377055716,
+        "max_Gauss_residual": 1.5864463307265018e-12,
+        "max_accepted_mass_residual": 2.220446052722993e-16,
+        "max_true_NL": 9.930424252460198e-13,
+        "native_wall_s": 836.974344859,
+        "null_collisions": "36435667",
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.721520000000045e-07
+      },
+      "process_E2E_s": 837.4637784995139,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2a"
+    },
+    {
+      "accuracy_passed": true,
+      "branch_indicators_relative_to_v2a": {
+        "collisions": 0.006576086517244445,
+        "electron_anode_n": 1.3498104569733855e-05,
+        "electron_finish_ns": 0.058159722222222376,
+        "ionization_pairs_n": -8.81246889305511e-05,
+        "null_collisions": 0.007986734536793301
+      },
+      "build_policy": "global_fma",
+      "electron_guard_threshold_crossed": true,
+      "job": "897704",
+      "label": "V1890_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 4.347437630285206e-13,
+        "Q_ind_signed_ports_C": [
+          -4.347437630285206e-13,
+          4.347437630285206e-13
+        ],
+        "R": 7149707.412225957,
+        "actual_peak_RSS_KiB": "430800",
+        "all_exclusive_wall_s": {
+          "electron_s": 101.89070055500005,
+          "field_charge_assembly_s": 9.849462571000005,
+          "field_solve_s": 15.201053123999996,
+          "ion_coefficient_sampling_s": 87.67136570399987,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 443.9274059510003,
+          "misc_controller_s": 5.15246630199988,
+          "output_ledger_s": 5.627300865000009,
+          "raw_ion_inclusive_s": 531.5987716550002,
+          "source_readout_s": 18.208061882999942,
+          "total_advance_scope_s": 687.527816955
+        },
+        "collisions": "6849403",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 6103164.794286511,
+        "electron_fine_field_solves": 1223,
+        "electron_finish_ns": 1.219,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 101.89070055500005,
+        "field_solve_s": 15.201053123999996,
+        "full_diffusion_s": 253.67072913299964,
+        "full_drift_s": 126.98735947899996,
+        "full_reaction_s": 25.697215586,
+        "full_tensor_steps": 1804,
+        "ion_coeff_s": 87.67136570399987,
+        "ion_fv_s": 443.9274059510003,
+        "ion_subset_cells": 125378,
+        "ion_subset_fallbacks": 1,
+        "ion_subset_steps": 2,
+        "ionization_pairs_n": 13984730.868383719,
+        "max_Gauss_residual": 1.5539356668639552e-12,
+        "max_accepted_mass_residual": 2.3807558629993783e-16,
+        "max_true_NL": 9.987961958604437e-13,
+        "native_wall_s": 687.527816955,
+        "null_collisions": "36726669",
+        "prepared_wall_field_samples": 41520727,
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.722190000000045e-07
+      },
+      "n": 1,
+      "process_E2E_s": 687.8801464084536,
+      "result": {
+        "bytes": 4495,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/global/N1/V1890_W_I02_G4/RESULT.json",
+        "sha256": "c3150ddab48227e048ebd38e04ea6e44d3c1c9f7f862797f383742c3a70ca6bf"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/slurm/av3v2b_global_V1890_W_I02_G4_897704.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2b",
+      "versus_v02": {
+        "Q_ind_relative": 3.444478888659197e-05,
+        "R_relative": -0.0003870496503585061,
+        "support_delta_s": 6.200000000001736e-11
+      },
+      "versus_v2a": {
+        "Q_ind_relative": 3.316323544980986e-05,
+        "R_relative": -0.0003704089459176672,
+        "support_delta_s": 6.699999999999656e-11
+      }
+    },
+    {
+      "accuracy_passed": true,
+      "build_policy": "global_fma",
+      "deltas": {
+        "44c30914": {
+          "relative_charge": -0.041942374212603606,
+          "relative_recombination": 0.01434574826040144,
+          "support_s": -5.8952999999998424e-08
+        },
+        "v02_advection_only": {
+          "relative_charge": 2.579692391421711e-05,
+          "relative_recombination": -0.00038374839504410734,
+          "support_s": 5.299999999998069e-11
+        },
+        "v2a": {
+          "relative_charge": 2.4515381559754348e-05,
+          "relative_recombination": -0.0003671076356467836,
+          "support_s": 5.799999999995989e-11
+        },
+        "v2b": {
+          "relative_charge": -8.647567108751415e-06,
+          "relative_recombination": 3.3025335588579594e-06,
+          "support_s": -9.000000000036675e-12
+        }
+      },
+      "electron_branch_relative_to_v2b_global": {
+        "collisions": -0.0053146237708600295,
+        "electron_anode_n": -4.3360847879824325e-05,
+        "electron_finish_ns": -0.007383100902379096,
+        "ionization_pairs_n": 5.789998194315348e-07,
+        "null_collisions": -0.007768741564883001
+      },
+      "invocation": {
+        "bytes": 2533,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1890_W_I02_G4/ACTUAL_INVOCATION.json",
+        "sha256": "c4c9754b6a617e00691762db4240e1cd22cde2d520d7b40457caa5f4801dc836"
+      },
+      "job": "898596",
+      "label": "V1890_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 4.347400035526547e-13,
+        "Q_ind_signed_ports_C": [
+          -4.347400035526547e-13,
+          4.347400035526547e-13
+        ],
+        "R": 7149731.024374622,
+        "active_box_mean_cell_fraction": 0.2475869707696649,
+        "actual_peak_RSS_KiB": "398788",
+        "all_exclusive_wall_s": {
+          "electron_s": 101.90453514199999,
+          "field_charge_assembly_s": 9.523074673000004,
+          "field_solve_s": 15.341639067000004,
+          "ion_coefficient_sampling_s": 57.46382621099998,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 135.27657703200003,
+          "misc_controller_s": 5.134271863000151,
+          "output_ledger_s": 5.537073745000006,
+          "raw_ion_inclusive_s": 192.74040324300003,
+          "source_readout_s": 23.304763798999897,
+          "total_advance_scope_s": 353.485761532
+        },
+        "collisions": "6813001",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 6102900.15588628,
+        "electron_fine_field_solves": 1214,
+        "electron_finish_ns": 1.21,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 101.90453514199999,
+        "field_solve_s": 15.341639067000004,
+        "full_diffusion_s": 76.58743105900005,
+        "full_drift_s": 35.23505530500002,
+        "full_reaction_s": 2.1575883920000027,
+        "full_tensor_steps": 1795,
+        "ion_coeff_mean_sampled_cell_fraction": 0.7104402948850035,
+        "ion_coeff_s": 57.46382621099998,
+        "ion_fv_s": 135.27657703200003,
+        "ion_subset_cells": 162844581,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 1256,
+        "ionization_pairs_n": 13984738.965540366,
+        "local_coeff_hit_rate": 0.6997214484679666,
+        "max_Gauss_residual": 1.5539356668639515e-12,
+        "max_accepted_mass_residual": 2.562808903005877e-16,
+        "max_dust_clipped_fraction": 3.004616181323435e-25,
+        "max_dust_compensation_roundoff_fraction": 3.004616181323435e-25,
+        "max_dust_relative_z_moment": 1.4396068725119377e-25,
+        "max_true_NL": 9.957658665813111e-13,
+        "native_wall_s": 353.485761532,
+        "null_collisions": "36441349",
+        "prepared_wall_field_samples": 15751163,
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.7221000000000446e-07
+      },
+      "n": 1,
+      "native": {
+        "bytes": 22389,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1890_W_I02_G4/ACTUAL_ENGINE_RUN.json",
+        "sha256": "bab0d9b3914715ea44956291cb952b6d114c9a16954acc5fb9116f29644063c4"
+      },
+      "paired_identity_matched": true,
+      "performance_target_accuracy_met": true,
+      "process_E2E_s": 353.8608013596386,
+      "result": {
+        "bytes": 4859,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1890_W_I02_G4/RESULT.json",
+        "sha256": "28d65dba14ec700757711bcfadf247591f96b29809aa049b5422af8d392728f1"
+      },
+      "runtime_residual_limits_passed": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/slurm/av3v2c_global_V1890_W_I02_G4_898596.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "telemetry_complete": true,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2c"
+    },
+    {
+      "label": "V1950_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.656693936180563e-13,
+        "Q_ind_signed_ports_C": [
+          -3.656693936180563e-13,
+          3.656693936180563e-13
+        ],
+        "R": 4764722.773857464,
+        "actual_peak_RSS_KiB": "418972",
+        "all_exclusive_wall_s": {
+          "electron_s": 147.8292847960003,
+          "field_charge_assembly_s": 27.193558118000002,
+          "field_solve_s": 85.88681182800009,
+          "ion_coefficient_sampling_s": 197.48273526018306,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 3212.5044480768174,
+          "misc_controller_s": 6.511519647999194,
+          "output_ledger_s": 8.368364158,
+          "raw_ion_inclusive_s": 3409.9871833370003,
+          "source_readout_s": 23.439779664999993,
+          "total_advance_scope_s": 3709.21650155
+        },
+        "collisions": "5884874",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 4989188.790710276,
+        "electron_finish_ns": 0.936,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 147.8292847960003,
+        "field_solve_s": 85.88681182800009,
+        "full_diffusion_s": 1928.7508640130015,
+        "full_drift_s": 429.0868221820007,
+        "full_reaction_s": 107.23330328600005,
+        "ion_coeff_s": 197.48273526018306,
+        "ion_fv_s": 3212.5044480768174,
+        "ionization_pairs_n": 10386639.612181887,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.974886908761812e-13,
+        "native_wall_s": 3709.21650155,
+        "null_collisions": "29810874",
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.909360000000041e-07
+      },
+      "native": {
+        "bytes": 15954,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/production_wpm4_refine02_v01/run_v03/tasks/WPM4_V1950__SGF01-V1890-I03__G1__REFINE02_WORKING/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "e7957c3b7270bb9a9b29d954f494e09d682e10de8d0c8cac5b3bcdae571677ed"
+      },
+      "process_E2E_s": 3709.769877259,
+      "terminal": true,
+      "variant": "44c30914"
+    },
+    {
+      "label": "V1950_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.7018702051097347e-13,
+        "Q_ind_signed_ports_C": [
+          -3.7018702051097347e-13,
+          3.7018702051097347e-13
+        ],
+        "R": 4641382.369060934,
+        "actual_peak_RSS_KiB": "426364",
+        "all_exclusive_wall_s": {
+          "electron_s": 139.697796278,
+          "field_charge_assembly_s": 23.683756777000028,
+          "field_solve_s": 76.96326349499992,
+          "ion_coefficient_sampling_s": 177.35815225332743,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 3339.6208536776758,
+          "misc_controller_s": 5.527701037996849,
+          "output_ledger_s": 7.266733583000001,
+          "raw_ion_inclusive_s": 3516.979005931003,
+          "source_readout_s": 21.869170940999993,
+          "total_advance_scope_s": 3791.987428043
+        },
+        "collisions": "6044733",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 5146928.241055315,
+        "electron_finish_ns": 0.9670000000000001,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 139.697796278,
+        "field_solve_s": 76.96326349499992,
+        "full_diffusion_s": 1908.4622264929942,
+        "full_drift_s": 526.7308149889996,
+        "full_reaction_s": 163.22439385100006,
+        "ion_coeff_s": 177.35815225332743,
+        "ion_fv_s": 3339.6208536776758,
+        "ionization_pairs_n": 10362257.31866746,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.801437885313905e-13,
+        "native_wall_s": 3791.987428043,
+        "null_collisions": "31644990",
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.329670000000036e-07
+      },
+      "native": {
+        "bytes": 21955,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/engine_v02_audit_fix_v01/evaluation_r1_v01/run_v01/tasks/WPM4_V1950__SGF01-V1890-I03__G1__REFINE02_WORKING__v02_advection_only__standard/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "9ca1dba6e5d3392c699a025d14e1d196eb25b108de91c2c20d773654359c1d85"
+      },
+      "process_E2E_s": 3792.47724179,
+      "terminal": true,
+      "variant": "v02_advection_only"
+    },
+    {
+      "evidence": {
+        "bytes": 3552,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/N1/V1950_W_I03_G1/RESULT.json",
+        "sha256": "74793afec5c6714ba71f6f3b71276350afe1c353dc4e751b4f0646ca25f7671c"
+      },
+      "job": "896492",
+      "label": "V1950_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.7018782162370947e-13,
+        "Q_ind_signed_ports_C": [
+          -3.7018782162370947e-13,
+          3.7018782162370947e-13
+        ],
+        "R": 4641347.589301925,
+        "actual_peak_RSS_KiB": "415616",
+        "all_exclusive_wall_s": {
+          "electron_s": 88.75300886500027,
+          "field_charge_assembly_s": 8.365042847999998,
+          "field_solve_s": 52.63182202500004,
+          "ion_coefficient_sampling_s": 101.20895756099986,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 479.9062426130004,
+          "misc_controller_s": 4.34638141099947,
+          "output_ledger_s": 4.956864172,
+          "raw_ion_inclusive_s": 581.1152001740003,
+          "source_readout_s": 15.673922261999977,
+          "total_advance_scope_s": 755.842241757
+        },
+        "collisions": "6046877",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 5147093.87285294,
+        "electron_finish_ns": 0.9859999999999999,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 88.75300886500027,
+        "field_solve_s": 52.63182202500004,
+        "full_diffusion_s": 226.24639673599975,
+        "full_drift_s": 175.15669163299984,
+        "full_reaction_s": 22.79788151099997,
+        "ion_coeff_s": 101.20895756099986,
+        "ion_fv_s": 479.9062426130004,
+        "ionization_pairs_n": 10362253.728264404,
+        "max_Gauss_residual": 1.6901155807244412e-12,
+        "max_accepted_mass_residual": 4.440892098500626e-16,
+        "max_true_NL": 9.922847965499079e-13,
+        "native_wall_s": 755.842241757,
+        "null_collisions": "31714988",
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.329860000000036e-07
+      },
+      "process_E2E_s": 756.2629903014749,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2a"
+    },
+    {
+      "accuracy_passed": true,
+      "branch_indicators_relative_to_v2a": {
+        "collisions": -0.00023731258300772448,
+        "electron_anode_n": 4.180764487217777e-07,
+        "electron_finish_ns": -0.03245436105476666,
+        "ionization_pairs_n": 6.661527400098267e-10,
+        "null_collisions": -0.0002490935831348888
+      },
+      "build_policy": "global_fma",
+      "electron_guard_threshold_crossed": true,
+      "job": "897705",
+      "label": "V1950_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.701876767572729e-13,
+        "Q_ind_signed_ports_C": [
+          -3.701876767572729e-13,
+          3.701876767572729e-13
+        ],
+        "R": 4641342.27216939,
+        "actual_peak_RSS_KiB": "434700",
+        "all_exclusive_wall_s": {
+          "electron_s": 88.66894713500002,
+          "field_charge_assembly_s": 9.074550851000003,
+          "field_solve_s": 13.609004934999975,
+          "ion_coefficient_sampling_s": 77.25988783099984,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 415.84492909199963,
+          "misc_controller_s": 4.434741014000451,
+          "output_ledger_s": 5.042018598999998,
+          "raw_ion_inclusive_s": 493.1048169229995,
+          "source_readout_s": 15.311881188000003,
+          "total_advance_scope_s": 629.245960645
+        },
+        "collisions": "6045442",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 5147096.024731668,
+        "electron_fine_field_solves": 983,
+        "electron_finish_ns": 0.954,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 88.66894713500002,
+        "field_solve_s": 13.609004934999975,
+        "full_diffusion_s": 240.25399642199986,
+        "full_drift_s": 115.36372709599999,
+        "full_reaction_s": 24.592787032000025,
+        "full_tensor_steps": 1525,
+        "ion_coeff_s": 77.25988783099984,
+        "ion_fv_s": 415.84492909199963,
+        "ion_subset_cells": 748572,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 8,
+        "ionization_pairs_n": 10362253.735167248,
+        "max_Gauss_residual": 1.5971330663926637e-12,
+        "max_accepted_mass_residual": 4.440892098500626e-16,
+        "max_true_NL": 9.809904690396242e-13,
+        "native_wall_s": 629.245960645,
+        "null_collisions": "31707088",
+        "prepared_wall_field_samples": 35014080,
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.3295400000000363e-07
+      },
+      "n": 1,
+      "process_E2E_s": 629.6230507344007,
+      "result": {
+        "bytes": 4497,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/global/N1/V1950_W_I03_G1/RESULT.json",
+        "sha256": "f362f086d378de6b92304b61377c79c6aaac497064cf17a7dcec04d3f501f971"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/slurm/av3v2b_global_V1950_W_I03_G1_897705.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2b",
+      "versus_v02": {
+        "Q_ind_relative": 1.7727425951247339e-06,
+        "R_relative": -8.638997685497854e-06,
+        "support_delta_s": -1.2999999999988271e-11
+      },
+      "versus_v2a": {
+        "Q_ind_relative": -3.9133225923473224e-07,
+        "R_relative": -1.1456010206273456e-06,
+        "support_delta_s": -3.1999999999983346e-11
+      }
+    },
+    {
+      "accuracy_passed": true,
+      "build_policy": "global_fma",
+      "deltas": {
+        "44c30914": {
+          "relative_charge": 0.012356549900765968,
+          "relative_recombination": -0.02589389370511058,
+          "support_s": -5.79600000000005e-08
+        },
+        "v02_advection_only": {
+          "relative_charge": 2.121134625680386e-06,
+          "relative_recombination": -7.933033981373888e-06,
+          "support_s": 8.999999999983736e-12
+        },
+        "v2a": {
+          "relative_charge": -4.294098262417661e-08,
+          "relative_recombination": -4.39632026391612e-07,
+          "support_s": -1.000000000001134e-11
+        },
+        "v2b": {
+          "relative_charge": 3.4839141294735436e-07,
+          "relative_recombination": 7.059698029954605e-07,
+          "support_s": 2.1999999999972007e-11
+        }
+      },
+      "electron_branch_relative_to_v2b_global": {
+        "collisions": -0.0015679581410259168,
+        "electron_anode_n": -2.989086685988832e-07,
+        "electron_finish_ns": 0.023060796645702326,
+        "ionization_pairs_n": 1.4681138274195502e-11,
+        "null_collisions": -0.00033285932785754403
+      },
+      "invocation": {
+        "bytes": 2532,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1950_W_I03_G1/ACTUAL_INVOCATION.json",
+        "sha256": "6cee3e5ab2d9d6acd5a60ac396c29ddf979597295f3a30e8917c65d4c489a07f"
+      },
+      "job": "898597",
+      "label": "V1950_W_I03_G1",
+      "metrics": {
+        "Q_ind_abs_port0_C": 3.7018780572748066e-13,
+        "Q_ind_signed_ports_C": [
+          -3.7018780572748066e-13,
+          3.7018780572748066e-13
+        ],
+        "R": 4641345.548816879,
+        "active_box_mean_cell_fraction": 0.21409289710232238,
+        "actual_peak_RSS_KiB": "402016",
+        "all_exclusive_wall_s": {
+          "electron_s": 88.2785196330001,
+          "field_charge_assembly_s": 8.237843562999997,
+          "field_solve_s": 13.195561386999996,
+          "ion_coefficient_sampling_s": 46.320186062999994,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 105.53818331800002,
+          "misc_controller_s": 4.346210747999862,
+          "output_ledger_s": 4.833891667999997,
+          "raw_ion_inclusive_s": 151.85836938100002,
+          "source_readout_s": 19.896152156000042,
+          "total_advance_scope_s": 290.646548536
+        },
+        "collisions": "6035963",
+        "compiled_primary_FNV64": "720843904745361047",
+        "effective_seeds": {
+          "collision": 11309376781689152682,
+          "mean": 11043257845853392663,
+          "namespace_seed": 1215977697956160916,
+          "resample": 17337180701295469623,
+          "tail": 4382297219622736664
+        },
+        "electron_anode_n": 5147094.486220048,
+        "electron_fine_field_solves": 1005,
+        "electron_finish_ns": 0.976,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 88.2785196330001,
+        "field_solve_s": 13.195561386999996,
+        "full_diffusion_s": 60.71279087199997,
+        "full_drift_s": 26.413090427999993,
+        "full_reaction_s": 1.5308704739999983,
+        "full_tensor_steps": 1547,
+        "ion_coeff_mean_sampled_cell_fraction": 0.6594199061168213,
+        "ion_coeff_s": 46.320186062999994,
+        "ion_fv_s": 105.53818331800002,
+        "ion_subset_cells": 121014764,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 1074,
+        "ionization_pairs_n": 10362253.735319378,
+        "local_coeff_hit_rate": 0.6942469295410472,
+        "max_Gauss_residual": 1.5971330663926631e-12,
+        "max_accepted_mass_residual": 4.440892098500626e-16,
+        "max_dust_clipped_fraction": 2.856663107708516e-25,
+        "max_dust_compensation_roundoff_fraction": 2.856663107708516e-25,
+        "max_dust_relative_z_moment": 1.4287075339139725e-25,
+        "max_true_NL": 9.954067487584023e-13,
+        "native_wall_s": 290.646548536,
+        "null_collisions": "31696534",
+        "prepared_wall_field_samples": 12203470,
+        "primary_sha256": "0f26de2bb0365dee1c53ee2da6ad10d5884c22405e78a4b54f370e749d6b59d9",
+        "t_support_closed": false,
+        "t_support_s": 4.329760000000036e-07
+      },
+      "n": 1,
+      "native": {
+        "bytes": 22446,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1950_W_I03_G1/ACTUAL_ENGINE_RUN.json",
+        "sha256": "ea94186815988f6cfca091e337c964d35e7b429d2e075bc2afc9883053af8d05"
+      },
+      "paired_identity_matched": true,
+      "performance_target_accuracy_met": true,
+      "process_E2E_s": 291.08836068958044,
+      "result": {
+        "bytes": 4861,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V1950_W_I03_G1/RESULT.json",
+        "sha256": "72c59e25887205525b476d7d043997886ae93bd8405a2bf32500e72a2c532a1a"
+      },
+      "runtime_residual_limits_passed": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/slurm/av3v2c_global_V1950_W_I03_G1_898597.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "telemetry_complete": true,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2c"
+    },
+    {
+      "label": "V2100_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 8.550080804573568e-13,
+        "Q_ind_signed_ports_C": [
+          -8.550080804573568e-13,
+          8.550080804573568e-13
+        ],
+        "R": 29545821.34017935,
+        "actual_peak_RSS_KiB": "424736",
+        "all_exclusive_wall_s": {
+          "electron_s": 169.28148513999975,
+          "field_charge_assembly_s": 13.914673516999983,
+          "field_solve_s": 53.58140548400004,
+          "ion_coefficient_sampling_s": 133.99039190736082,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 1309.0807379866394,
+          "misc_controller_s": 5.4680781129998195,
+          "output_ledger_s": 6.035530975,
+          "raw_ion_inclusive_s": 1443.0711298940003,
+          "source_readout_s": 25.20537870000007,
+          "total_advance_scope_s": 1716.557681823
+        },
+        "collisions": "8740121",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 13681020.819864493,
+        "electron_finish_ns": 1.333,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 169.28148513999975,
+        "field_solve_s": 53.58140548400004,
+        "full_diffusion_s": 580.9521235940007,
+        "full_drift_s": 278.18110974999985,
+        "full_reaction_s": 30.526267015999984,
+        "ion_coeff_s": 133.99039190736082,
+        "ion_fv_s": 1309.0807379866394,
+        "ionization_pairs_n": 44947661.04811819,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.96977509699803e-13,
+        "native_wall_s": 1716.557681823,
+        "null_collisions": "45987711",
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 5.223330000000032e-07
+      },
+      "native": {
+        "bytes": 15923,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/production_wpm4_refine02_v01/run_v02/tasks/WPM4_V2100__SGF01-V1890-I02__G4__REFINE02_WORKING/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "cb50a49b1ff855f8083401c1f06e4c0b8ec71bd826322eecf2383534f7daaecc"
+      },
+      "process_E2E_s": 1716.844773181,
+      "terminal": true,
+      "variant": "44c30914"
+    },
+    {
+      "label": "V2100_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 8.371547595059182e-13,
+        "Q_ind_signed_ports_C": [
+          -8.371547595059182e-13,
+          8.371547595059182e-13
+        ],
+        "R": 28585590.237105023,
+        "actual_peak_RSS_KiB": "426524",
+        "all_exclusive_wall_s": {
+          "electron_s": 194.93668188399977,
+          "field_charge_assembly_s": 27.419688559999983,
+          "field_solve_s": 89.52672142399993,
+          "ion_coefficient_sampling_s": 206.73502888817956,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 3721.4353109988247,
+          "misc_controller_s": 6.559125080994818,
+          "output_ledger_s": 8.213919038999991,
+          "raw_ion_inclusive_s": 3928.170339887004,
+          "source_readout_s": 30.22870587200002,
+          "total_advance_scope_s": 4285.055181747
+        },
+        "collisions": "8697102",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 12982302.982543947,
+        "electron_finish_ns": 1.248,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 194.93668188399977,
+        "field_solve_s": 89.52672142399993,
+        "full_diffusion_s": 2089.189997336002,
+        "full_drift_s": 628.3946493209988,
+        "full_reaction_s": 185.60002605499972,
+        "ion_coeff_s": 206.73502888817956,
+        "ion_fv_s": 3721.4353109988247,
+        "ionization_pairs_n": 43197010.057124764,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.993270454240894e-13,
+        "native_wall_s": 4285.055181747,
+        "null_collisions": "44856598",
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.6924800000000444e-07
+      },
+      "native": {
+        "bytes": 21862,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/engine_v02_audit_fix_v01/evaluation_r1_v01/run_v01/tasks/WPM4_V2100__SGF01-V1890-I02__G4__REFINE02_WORKING__v02_advection_only__standard/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "540e0844923be2cdbc4ccca50b2fa097f59e5d0357c19d7ce0b4295760a0676d"
+      },
+      "process_E2E_s": 4285.54999884,
+      "terminal": true,
+      "variant": "v02_advection_only"
+    },
+    {
+      "evidence": {
+        "bytes": 3534,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/N1/V2100_W_I02_G4/RESULT.json",
+        "sha256": "a5dfee213a31550e44f7f973c41ef3c1702f6525cced191acf196bdda04cabb1"
+      },
+      "job": "896493",
+      "label": "V2100_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 8.368520621284551e-13,
+        "Q_ind_signed_ports_C": [
+          -8.368520621284551e-13,
+          8.368520621284551e-13
+        ],
+        "R": 28574195.94949882,
+        "actual_peak_RSS_KiB": "413632",
+        "all_exclusive_wall_s": {
+          "electron_s": 118.708228747,
+          "field_charge_assembly_s": 9.564830288000017,
+          "field_solve_s": 61.19682976300004,
+          "ion_coefficient_sampling_s": 117.43457899399982,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 556.3817887450004,
+          "misc_controller_s": 5.037392236999608,
+          "output_ledger_s": 5.619440049999998,
+          "raw_ion_inclusive_s": 673.8163677390003,
+          "source_readout_s": 21.568452168999958,
+          "total_advance_scope_s": 895.511540993
+        },
+        "collisions": "7985674",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 12963259.464009147,
+        "electron_finish_ns": 1.224,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 118.708228747,
+        "field_solve_s": 61.19682976300004,
+        "full_diffusion_s": 261.50344677199996,
+        "full_drift_s": 205.08959961699995,
+        "full_reaction_s": 25.811463294999992,
+        "ion_coeff_s": 117.43457899399982,
+        "ion_fv_s": 556.3817887450004,
+        "ionization_pairs_n": 43180896.35597435,
+        "max_Gauss_residual": 1.4611943670395075e-12,
+        "max_accepted_mass_residual": 2.5009877071924e-16,
+        "max_true_NL": 9.966762592501897e-13,
+        "native_wall_s": 895.511540993,
+        "null_collisions": "42604957",
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.692240000000044e-07
+      },
+      "process_E2E_s": 895.9343786686659,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2a"
+    },
+    {
+      "accuracy_passed": true,
+      "branch_indicators_relative_to_v2a": {
+        "collisions": 0.06340316421632038,
+        "electron_anode_n": 0.0005153456895421151,
+        "electron_finish_ns": -0.01960784313725492,
+        "ionization_pairs_n": -0.00010250242717036168,
+        "null_collisions": 0.04101175363232969
+      },
+      "build_policy": "global_fma",
+      "electron_guard_threshold_crossed": true,
+      "job": "897706",
+      "label": "V2100_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 8.369931229948909e-13,
+        "Q_ind_signed_ports_C": [
+          -8.369931229948909e-13,
+          8.369931229948909e-13
+        ],
+        "R": 28567250.944161143,
+        "actual_peak_RSS_KiB": "437188",
+        "all_exclusive_wall_s": {
+          "electron_s": 123.20904853399996,
+          "field_charge_assembly_s": 9.82252408700001,
+          "field_solve_s": 14.969792797000006,
+          "ion_coefficient_sampling_s": 85.53875449200014,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 448.5231105500007,
+          "misc_controller_s": 5.071808893999105,
+          "output_ledger_s": 5.556479629999993,
+          "raw_ion_inclusive_s": 534.0618650420008,
+          "source_readout_s": 21.760199834000026,
+          "total_advance_scope_s": 714.451718818
+        },
+        "collisions": "8491991",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 12969940.02389634,
+        "electron_fine_field_solves": 1204,
+        "electron_finish_ns": 1.2,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 123.20904853399996,
+        "field_solve_s": 14.969792797000006,
+        "full_diffusion_s": 259.29582123099993,
+        "full_drift_s": 127.06465329299994,
+        "full_reaction_s": 25.254303643999982,
+        "full_tensor_steps": 1782,
+        "ion_coeff_s": 85.53875449200014,
+        "ion_fv_s": 448.5231105500007,
+        "ion_subset_cells": 125828,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 3,
+        "ionization_pairs_n": 43176470.20929047,
+        "max_Gauss_residual": 1.4244620191847051e-12,
+        "max_accepted_mass_residual": 2.814788477429669e-16,
+        "max_true_NL": 9.91250086494688e-13,
+        "native_wall_s": 714.451718818,
+        "null_collisions": "44352261",
+        "prepared_wall_field_samples": 40990837,
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.6920000000000444e-07
+      },
+      "n": 1,
+      "process_E2E_s": 714.807215789333,
+      "result": {
+        "bytes": 4496,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/global/N1/V2100_W_I02_G4/RESULT.json",
+        "sha256": "75638a5f9de072ac3bca14c9eab012c3ca4812ea5959ab4a55888fdf785b9b4e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/slurm/av3v2b_global_V2100_W_I02_G4_897706.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2b",
+      "versus_v02": {
+        "Q_ind_relative": -0.00019307841135936057,
+        "R_relative": -0.0006415572598558754,
+        "support_delta_s": -4.800000000000149e-11
+      },
+      "versus_v2a": {
+        "Q_ind_relative": 0.00016856129394841104,
+        "R_relative": -0.0002430516452659697,
+        "support_delta_s": -2.3999999999974275e-11
+      }
+    },
+    {
+      "accuracy_passed": true,
+      "build_policy": "global_fma",
+      "deltas": {
+        "44c30914": {
+          "relative_charge": -0.0212060925025239,
+          "relative_recombination": -0.03324935764278608,
+          "support_s": -5.315099999999878e-08
+        },
+        "v02_advection_only": {
+          "relative_charge": -0.000332148255729488,
+          "relative_recombination": -0.0007748126707003541,
+          "support_s": -6.60000000000219e-11
+        },
+        "v2a": {
+          "relative_charge": 2.944114668834635e-05,
+          "relative_recombination": -0.0003763601932303495,
+          "support_s": -4.1999999999994685e-11
+        },
+        "v2b": {
+          "relative_charge": -0.00013909670094017026,
+          "relative_recombination": -0.00013334095670328785,
+          "support_s": -1.800000000002041e-11
+        }
+      },
+      "electron_branch_relative_to_v2b_global": {
+        "collisions": -0.0668534622799294,
+        "electron_anode_n": -0.0008648351875881551,
+        "electron_finish_ns": -0.01499999999999983,
+        "ionization_pairs_n": 5.115035516148071e-06,
+        "null_collisions": -0.02826875049278773
+      },
+      "invocation": {
+        "bytes": 2533,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V2100_W_I02_G4/ACTUAL_INVOCATION.json",
+        "sha256": "a530d35da34149d0103096591419059380f3f1e1ec6567f0c6e2ae357bd960f9"
+      },
+      "job": "898598",
+      "label": "V2100_W_I02_G4",
+      "metrics": {
+        "Q_ind_abs_port0_C": 8.368767000127727e-13,
+        "Q_ind_signed_ports_C": [
+          -8.368767000127727e-13,
+          8.368767000127727e-13
+        ],
+        "R": 28563441.759589866,
+        "active_box_mean_cell_fraction": 0.2674944859300799,
+        "actual_peak_RSS_KiB": "404600",
+        "all_exclusive_wall_s": {
+          "electron_s": 119.49536517699994,
+          "field_charge_assembly_s": 9.533472681999992,
+          "field_solve_s": 15.090867177000009,
+          "ion_coefficient_sampling_s": 57.183700511000005,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 146.86341196899994,
+          "misc_controller_s": 4.977377352000133,
+          "output_ledger_s": 5.466191622999995,
+          "raw_ion_inclusive_s": 204.04711247999995,
+          "source_readout_s": 27.530718968000052,
+          "total_advance_scope_s": 386.141105459
+        },
+        "collisions": "7924272",
+        "compiled_primary_FNV64": "17040737322481908425",
+        "effective_seeds": {
+          "collision": 11189583625393409187,
+          "mean": 7084040599038736538,
+          "namespace_seed": 14994686732406224206,
+          "resample": 10087112639445341995,
+          "tail": 18436954902284283322
+        },
+        "electron_anode_n": 12958723.163382767,
+        "electron_fine_field_solves": 1186,
+        "electron_finish_ns": 1.1820000000000002,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 119.49536517699994,
+        "field_solve_s": 15.090867177000009,
+        "full_diffusion_s": 84.99742012700003,
+        "full_drift_s": 37.99869070800002,
+        "full_reaction_s": 2.3824588980000034,
+        "full_tensor_steps": 1764,
+        "ion_coeff_mean_sampled_cell_fraction": 0.7269031014942655,
+        "ion_coeff_s": 57.183700511000005,
+        "ion_fv_s": 146.86341196899994,
+        "ion_subset_cells": 159309340,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 1202,
+        "ionization_pairs_n": 43176691.05846905,
+        "local_coeff_hit_rate": 0.68140589569161,
+        "max_Gauss_residual": 1.4244620191543905e-12,
+        "max_accepted_mass_residual": 2.220446068739537e-16,
+        "max_dust_clipped_fraction": 3.370659363475498e-25,
+        "max_dust_compensation_roundoff_fraction": 3.370659363475498e-25,
+        "max_dust_relative_z_moment": 1.5851661241448788e-25,
+        "max_true_NL": 9.9877759882772e-13,
+        "native_wall_s": 386.141105459,
+        "null_collisions": "43098478",
+        "prepared_wall_field_samples": 16211952,
+        "primary_sha256": "7708454e3081d3a039042a5001d17f42e3ce2d9db24b00fab24ae226095da583",
+        "t_support_closed": false,
+        "t_support_s": 4.691820000000044e-07
+      },
+      "n": 1,
+      "native": {
+        "bytes": 22452,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V2100_W_I02_G4/ACTUAL_ENGINE_RUN.json",
+        "sha256": "661882d9ef4e4ddb83bff48dfbedb6fb536b0b701983d3f757193aeace2333f2"
+      },
+      "paired_identity_matched": true,
+      "performance_target_accuracy_met": true,
+      "process_E2E_s": 386.5063783880323,
+      "result": {
+        "bytes": 4872,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V2100_W_I02_G4/RESULT.json",
+        "sha256": "d228d39d1ed908a64fda1f97f02ffcd9d3db36bec50b169e30b980c405a9dd83"
+      },
+      "runtime_residual_limits_passed": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/slurm/av3v2c_global_V2100_W_I02_G4_898598.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "telemetry_complete": true,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2c"
+    },
+    {
+      "label": "V2100_B_I03_G0",
+      "metrics": {
+        "Q_ind_abs_port0_C": 7.768308703123409e-13,
+        "Q_ind_signed_ports_C": [
+          -7.768308703123409e-13,
+          7.768308703123409e-13
+        ],
+        "R": 1340451.5561988838,
+        "actual_peak_RSS_KiB": "420180",
+        "all_exclusive_wall_s": {
+          "electron_s": 140.59867661699968,
+          "field_charge_assembly_s": 28.146979619999943,
+          "field_solve_s": 92.98431804900008,
+          "ion_coefficient_sampling_s": 212.7348813226267,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 3686.591945722373,
+          "misc_controller_s": 6.688338122000459,
+          "output_ledger_s": 8.676587497999982,
+          "raw_ion_inclusive_s": 3899.326827045,
+          "source_readout_s": 22.281614292,
+          "total_advance_scope_s": 4198.703341243
+        },
+        "collisions": "5401215",
+        "compiled_primary_FNV64": "6329667277609152618",
+        "effective_seeds": {
+          "collision": 10603481460209277426,
+          "mean": 3614025597993990074,
+          "namespace_seed": 13607591973015334761,
+          "resample": 6955691298853311728,
+          "tail": 12635591792781158763
+        },
+        "electron_anode_n": 5681906.48569006,
+        "electron_finish_ns": 0.875,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 140.59867661699968,
+        "field_solve_s": 92.98431804900008,
+        "full_diffusion_s": 2327.624287189001,
+        "full_drift_s": 457.3440210540005,
+        "full_reaction_s": 106.33652998700005,
+        "ion_coeff_s": 212.7348813226267,
+        "ion_fv_s": 3686.591945722373,
+        "ionization_pairs_n": 13265246.355223421,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.992401213347267e-13,
+        "native_wall_s": 4198.703341243,
+        "null_collisions": "30309979",
+        "primary_sha256": "1169fe6e340097cbbd194887a16d1d5601db805bf05ffaa7644d9e2bf8ff6098",
+        "t_support_closed": false,
+        "t_support_s": 8.278749999999937e-07
+      },
+      "native": {
+        "bytes": 15993,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/production_wpm4_refine02_v01/run_v03/tasks/WPM4_V2100__SGF01-V1890-I03__G0__REFINE02_BINARY_PROBE/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "bf0694b3a80551ece7f0a49a4a1d29e9766863cdd22b8aec82e9ba26ff801fb1"
+      },
+      "process_E2E_s": 4199.248449562,
+      "terminal": true,
+      "variant": "44c30914"
+    },
+    {
+      "label": "V2100_B_I03_G0",
+      "metrics": {
+        "Q_ind_abs_port0_C": 7.301485866176245e-13,
+        "Q_ind_signed_ports_C": [
+          -7.301485866176245e-13,
+          7.301485866176245e-13
+        ],
+        "R": 1450008.2618127733,
+        "actual_peak_RSS_KiB": "428364",
+        "all_exclusive_wall_s": {
+          "electron_s": 130.472915815,
+          "field_charge_assembly_s": 25.91491014800001,
+          "field_solve_s": 85.76879276399994,
+          "ion_coefficient_sampling_s": 201.3049686281726,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 3908.3224439428236,
+          "misc_controller_s": 6.318847888004711,
+          "output_ledger_s": 8.087901239000013,
+          "raw_ion_inclusive_s": 4109.627412570996,
+          "source_readout_s": 21.04282102000001,
+          "total_advance_scope_s": 4387.233601445
+        },
+        "collisions": "5482250",
+        "compiled_primary_FNV64": "6329667277609152618",
+        "effective_seeds": {
+          "collision": 10603481460209277426,
+          "mean": 3614025597993990074,
+          "namespace_seed": 13607591973015334761,
+          "resample": 6955691298853311728,
+          "tail": 12635591792781158763
+        },
+        "electron_anode_n": 5642806.712727397,
+        "electron_finish_ns": 0.955,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 130.472915815,
+        "field_solve_s": 85.76879276399994,
+        "full_diffusion_s": 2299.055910189,
+        "full_drift_s": 631.8135192760013,
+        "full_reaction_s": 167.72850715099997,
+        "ion_coeff_s": 201.3049686281726,
+        "ion_fv_s": 3908.3224439428236,
+        "ionization_pairs_n": 12697113.563518774,
+        "max_Gauss_residual": null,
+        "max_accepted_mass_residual": null,
+        "max_true_NL": 9.987605360637022e-13,
+        "native_wall_s": 4387.233601445,
+        "null_collisions": "31053227",
+        "primary_sha256": "1169fe6e340097cbbd194887a16d1d5601db805bf05ffaa7644d9e2bf8ff6098",
+        "t_support_closed": false,
+        "t_support_s": 8.029549999999945e-07
+      },
+      "native": {
+        "bytes": 21932,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/orchestration/CEE_OPTIMIZATION_WORKER01/H35_P1_FAST_AVALANCHE_ENGINE_20261125/work_C/engine_v02_audit_fix_v01/evaluation_r1_v01/run_v01/tasks/WPM4_V2100__SGF01-V1890-I03__G0__REFINE02_BINARY_PROBE__v02_advection_only__standard/package/ACTUAL_ENGINE_RUN.json",
+        "sha256": "a4e75559e877ec25094f29044d04cf7eb1df8bf4b892853c9578758830836abf"
+      },
+      "process_E2E_s": 4387.726165346,
+      "terminal": true,
+      "variant": "v02_advection_only"
+    },
+    {
+      "evidence": {
+        "bytes": 3544,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2_bench/N1/V2100_B_I03_G0/RESULT.json",
+        "sha256": "914322cf4b61ab440bc9897541d68cca790b39201a23220891b1aa3e1a8cfbe0"
+      },
+      "job": "896494",
+      "label": "V2100_B_I03_G0",
+      "metrics": {
+        "Q_ind_abs_port0_C": 7.301484290643669e-13,
+        "Q_ind_signed_ports_C": [
+          -7.301484290643669e-13,
+          7.301484290643669e-13
+        ],
+        "R": 1450005.550537662,
+        "actual_peak_RSS_KiB": "417368",
+        "all_exclusive_wall_s": {
+          "electron_s": 85.28329316899995,
+          "field_charge_assembly_s": 9.974254043999995,
+          "field_solve_s": 62.89692664,
+          "ion_coefficient_sampling_s": 123.87833638699982,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 642.6770391999999,
+          "misc_controller_s": 5.142312187000471,
+          "output_ledger_s": 5.857424493000011,
+          "raw_ion_inclusive_s": 766.5553755869997,
+          "source_readout_s": 14.801777733999971,
+          "total_advance_scope_s": 950.511363854
+        },
+        "collisions": "5483986",
+        "compiled_primary_FNV64": "6329667277609152618",
+        "effective_seeds": {
+          "collision": 10603481460209277426,
+          "mean": 3614025597993990074,
+          "namespace_seed": 13607591973015334761,
+          "resample": 6955691298853311728,
+          "tail": 12635591792781158763
+        },
+        "electron_anode_n": 5642805.5828039665,
+        "electron_finish_ns": 0.9369999999999999,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 85.28329316899995,
+        "field_solve_s": 62.89692664,
+        "full_diffusion_s": 337.3964210800002,
+        "full_drift_s": 212.59682548000006,
+        "full_reaction_s": 27.13310468000004,
+        "ion_coeff_s": 123.87833638699982,
+        "ion_fv_s": 642.6770391999999,
+        "ionization_pairs_n": 12697113.572835695,
+        "max_Gauss_residual": 1.7152789278706428e-12,
+        "max_accepted_mass_residual": 4.109214633607305e-16,
+        "max_true_NL": 9.93797060976454e-13,
+        "native_wall_s": 950.511363854,
+        "null_collisions": "31098752",
+        "primary_sha256": "1169fe6e340097cbbd194887a16d1d5601db805bf05ffaa7644d9e2bf8ff6098",
+        "t_support_closed": false,
+        "t_support_s": 8.029369999999945e-07
+      },
+      "process_E2E_s": 951.0085391644388,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2a"
+    },
+    {
+      "accuracy_passed": true,
+      "branch_indicators_relative_to_v2a": {
+        "collisions": -0.001048142719547424,
+        "electron_anode_n": -9.471521959064611e-06,
+        "electron_finish_ns": 0.006403415154749206,
+        "ionization_pairs_n": -2.3314823602553468e-07,
+        "null_collisions": -0.004806462973176545
+      },
+      "build_policy": "global_fma",
+      "electron_guard_threshold_crossed": true,
+      "job": "897707",
+      "label": "V2100_B_I03_G0",
+      "metrics": {
+        "Q_ind_abs_port0_C": 7.301486573273135e-13,
+        "Q_ind_signed_ports_C": [
+          -7.301486573273135e-13,
+          7.301486573273135e-13
+        ],
+        "R": 1450008.6741396328,
+        "actual_peak_RSS_KiB": "437216",
+        "all_exclusive_wall_s": {
+          "electron_s": 84.08277819400006,
+          "field_charge_assembly_s": 10.313637471999995,
+          "field_solve_s": 15.777105303999972,
+          "ion_coefficient_sampling_s": 95.030893043,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 541.7628306200021,
+          "misc_controller_s": 5.19239855099795,
+          "output_ledger_s": 5.86973919199999,
+          "raw_ion_inclusive_s": 636.7937236630021,
+          "source_readout_s": 14.469244959999973,
+          "total_advance_scope_s": 772.498627336
+        },
+        "collisions": "5478238",
+        "compiled_primary_FNV64": "6329667277609152618",
+        "effective_seeds": {
+          "collision": 10603481460209277426,
+          "mean": 3614025597993990074,
+          "namespace_seed": 13607591973015334761,
+          "resample": 6955691298853311728,
+          "tail": 12635591792781158763
+        },
+        "electron_anode_n": 5642752.136846978,
+        "electron_fine_field_solves": 947,
+        "electron_finish_ns": 0.943,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 84.08277819400006,
+        "field_solve_s": 15.777105303999972,
+        "full_diffusion_s": 340.17250869599974,
+        "full_drift_s": 135.90104076300017,
+        "full_reaction_s": 26.681664419000004,
+        "full_tensor_steps": 1859,
+        "ion_coeff_s": 95.030893043,
+        "ion_fv_s": 541.7628306200021,
+        "ion_subset_cells": 990604,
+        "ion_subset_fallbacks": 1,
+        "ion_subset_steps": 9,
+        "ionization_pairs_n": 12697110.612526063,
+        "max_Gauss_residual": 1.6433204129437797e-12,
+        "max_accepted_mass_residual": 3.812423673519018e-16,
+        "max_true_NL": 9.93816592485235e-13,
+        "native_wall_s": 772.498627336,
+        "null_collisions": "30949277",
+        "prepared_wall_field_samples": 42715392,
+        "primary_sha256": "1169fe6e340097cbbd194887a16d1d5601db805bf05ffaa7644d9e2bf8ff6098",
+        "t_support_closed": false,
+        "t_support_s": 8.029429999999946e-07
+      },
+      "n": 1,
+      "process_E2E_s": 772.8819463513792,
+      "result": {
+        "bytes": 4484,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/global/N1/V2100_B_I03_G0/RESULT.json",
+        "sha256": "682a9b086bb6f9145a05455ade6a84cf873053e37eff876602e5ede4d485a597"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/slurm/av3v2b_global_V2100_B_I03_G0_897707.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2b",
+      "versus_v02": {
+        "Q_ind_relative": 9.684287589232798e-08,
+        "R_relative": 2.8436173117221876e-07,
+        "support_delta_s": -1.1999999999907728e-11
+      },
+      "versus_v2a": {
+        "Q_ind_relative": 3.126254026564461e-07,
+        "R_relative": 2.1542000094897947e-06,
+        "support_delta_s": 6.000000000059743e-12
+      }
+    },
+    {
+      "accuracy_passed": true,
+      "build_policy": "global_fma",
+      "deltas": {
+        "44c30914": {
+          "relative_charge": -0.060093259317256904,
+          "relative_recombination": 0.08173018086698433,
+          "support_s": -2.49259999999992e-08
+        },
+        "v02_advection_only": {
+          "relative_charge": -2.0873304063045075e-08,
+          "relative_recombination": -9.361893720691087e-07,
+          "support_s": -5.999999999953864e-12
+        },
+        "v2a": {
+          "relative_charge": 1.9490919729998076e-07,
+          "relative_recombination": 9.336466240159428e-07,
+          "support_s": 1.2000000000013607e-11
+        },
+        "v2b": {
+          "relative_charge": -1.1771616855540074e-07,
+          "relative_recombination": -1.2205507561634014e-06,
+          "support_s": 5.999999999953864e-12
+        }
+      },
+      "electron_branch_relative_to_v2b_global": {
+        "collisions": 0.0047168450877818745,
+        "electron_anode_n": 9.183557196494412e-06,
+        "electron_finish_ns": 0.006362672322375404,
+        "ionization_pairs_n": 2.3227377986982742e-07,
+        "null_collisions": 0.007090504892892975
+      },
+      "invocation": {
+        "bytes": 2552,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V2100_B_I03_G0/ACTUAL_INVOCATION.json",
+        "sha256": "78559cb44676c359f0109e000611c45e33a61fed0aeee3df2a5069e128e07576"
+      },
+      "job": "898599",
+      "label": "V2100_B_I03_G0",
+      "metrics": {
+        "Q_ind_abs_port0_C": 7.301485713770111e-13,
+        "Q_ind_signed_ports_C": [
+          -7.301485713770111e-13,
+          7.301485713770111e-13
+        ],
+        "R": 1450006.9043304492,
+        "active_box_mean_cell_fraction": 0.23160681132217098,
+        "actual_peak_RSS_KiB": "406272",
+        "all_exclusive_wall_s": {
+          "electron_s": 85.14540874400038,
+          "field_charge_assembly_s": 9.791375851,
+          "field_solve_s": 15.93422736999998,
+          "ion_coefficient_sampling_s": 67.51320400399986,
+          "ion_exclusive_definition": "multirate: raw_ion_inclusive has external coefficient bucket; nonmultirate: subtract nested coefficients; ion bucket includes flux/moment/patch/readout, cold/writer excluded",
+          "ion_fv_s": 146.36907597600037,
+          "misc_controller_s": 5.21284887799942,
+          "output_ledger_s": 5.764269932999995,
+          "raw_ion_inclusive_s": 213.88227998000022,
+          "source_readout_s": 19.04672043300004,
+          "total_advance_scope_s": 354.777131189
+        },
+        "collisions": "5504078",
+        "compiled_primary_FNV64": "6329667277609152618",
+        "effective_seeds": {
+          "collision": 10603481460209277426,
+          "mean": 3614025597993990074,
+          "namespace_seed": 13607591973015334761,
+          "resample": 6955691298853311728,
+          "tail": 12635591792781158763
+        },
+        "electron_anode_n": 5642803.957383973,
+        "electron_fine_field_solves": 953,
+        "electron_finish_ns": 0.949,
+        "electron_finish_reason": "R06_CONTROLLED_RETIREMENT_PHYSICAL_UNRESOLVED",
+        "electron_s": 85.14540874400038,
+        "field_solve_s": 15.93422736999998,
+        "full_diffusion_s": 89.7270331230001,
+        "full_drift_s": 32.94723395300002,
+        "full_reaction_s": 1.365630389000003,
+        "full_tensor_steps": 1865,
+        "ion_coeff_mean_sampled_cell_fraction": 0.7426469551535702,
+        "ion_coeff_s": 67.51320400399986,
+        "ion_fv_s": 146.36907597600037,
+        "ion_subset_cells": 113696665,
+        "ion_subset_fallbacks": 0,
+        "ion_subset_steps": 994,
+        "ionization_pairs_n": 12697113.561731938,
+        "local_coeff_hit_rate": 0.532975871313673,
+        "max_Gauss_residual": 1.643320412952616e-12,
+        "max_accepted_mass_residual": 4.141936897009767e-16,
+        "max_dust_clipped_fraction": 2.994383271588515e-25,
+        "max_dust_compensation_roundoff_fraction": 2.994383271588515e-25,
+        "max_dust_relative_z_moment": 1.3313243019349393e-25,
+        "max_true_NL": 9.958878639499855e-13,
+        "native_wall_s": 354.777131189,
+        "null_collisions": "31168723",
+        "prepared_wall_field_samples": 21173238,
+        "primary_sha256": "1169fe6e340097cbbd194887a16d1d5601db805bf05ffaa7644d9e2bf8ff6098",
+        "t_support_closed": false,
+        "t_support_s": 8.029489999999945e-07
+      },
+      "n": 1,
+      "native": {
+        "bytes": 22441,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V2100_B_I03_G0/ACTUAL_ENGINE_RUN.json",
+        "sha256": "044adc266217c9c289e3079f2b8cd24aee973e6ab41f8e2bd1974723f18ab6c5"
+      },
+      "paired_identity_matched": true,
+      "performance_target_accuracy_met": true,
+      "process_E2E_s": 355.16554775089025,
+      "result": {
+        "bytes": 4843,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/N1/V2100_B_I03_G0/RESULT.json",
+        "sha256": "1672ab2761a708b901febc4ce0b9936b2089c4d7b3248c2b8bf8db745758ad00"
+      },
+      "runtime_residual_limits_passed": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/slurm/av3v2c_global_V2100_B_I03_G0_898599.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "telemetry_complete": true,
+      "terminal": true,
+      "typed_issue": null,
+      "variant": "v2c"
+    }
+  ],
+  "science_complete": false,
+  "selected_build": {
+    "bytes": 28536,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/BUILD_AND_ISA_V2C.json",
+    "sha256": "77e375a47687135de8f62334d48f951478a6bcebd99638b3677fc3cb54a8f226"
+  },
+  "stage1c_acceptance_passed": true,
+  "submission": {
+    "bytes": 7308,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/SUBMISSIONS.json",
+    "sha256": "430599535155ad1694c9876e0faccbdee893600a3638166f9b04cea9916b0337"
+  },
+  "summed_native_speedup": {
+    "44c30914": 9.006248462657627,
+    "v02_advection_only": 12.122278210284923,
+    "v2a": 2.531039097515263,
+    "v2b": 2.052504970491233
+  },
+  "tighter_target_count": 5,
+  "tighter_targets": {
+    "relative_charge": 0.0005,
+    "relative_recombination": 0.001,
+    "support_s": 1e-09
+  },
+  "timing": {
+    "44c30914": {
+      "conditional_6192_native_core_h": 5055.3566228916725,
+      "execution_denominator": 5,
+      "mean_native_wall_s": 2939.1608272626,
+      "summed_timing_s": {
+        "electron_s": 749.1227060169997,
+        "field_charge_assembly_s": 110.7675812609999,
+        "field_solve_s": 370.9696307740001,
+        "full_diffusion_s": 7035.055923360002,
+        "full_drift_s": 1863.9448518120012,
+        "full_reaction_s": 386.3833160860001,
+        "ion_coeff_s": 867.409460985565,
+        "ion_fv_s": 12416.521150362436,
+        "misc_controller_s": 30.11789113599957,
+        "native_wall_s": 14695.804136313,
+        "output_ledger_s": 36.61484317799999,
+        "raw_ion_inclusive_s": 13283.930611348002,
+        "source_readout_s": 114.28087259899995,
+        "total_advance_scope_s": 14695.804136313
+      }
+    },
+    "v02_advection_only": {
+      "conditional_6192_native_core_h": 6804.435796879585,
+      "execution_denominator": 5,
+      "mean_native_wall_s": 3956.0673237672004,
+      "summed_timing_s": {
+        "electron_s": 753.0908737139993,
+        "field_charge_assembly_s": 124.57552864000003,
+        "field_solve_s": 407.50879778299986,
+        "full_diffusion_s": 9854.147987994995,
+        "full_drift_s": 2845.0349024609995,
+        "full_reaction_s": 835.7349992219999,
+        "ion_coeff_s": 944.0977127895438,
+        "ion_fv_s": 17365.904121892454,
+        "misc_controller_s": 29.616431999001634,
+        "native_wall_s": 19780.336618836,
+        "output_ledger_s": 38.206756563,
+        "raw_ion_inclusive_s": 18310.001834682,
+        "source_readout_s": 117.33639545499997,
+        "total_advance_scope_s": 19780.336618836
+      }
+    },
+    "v2a": {
+      "conditional_6192_native_core_h": 1420.714220518608,
+      "execution_denominator": 5,
+      "mean_native_wall_s": 825.9966398364,
+      "summed_timing_s": {
+        "electron_s": 477.1949746050001,
+        "field_charge_assembly_s": 45.69736761300002,
+        "field_solve_s": 285.78059440600015,
+        "full_diffusion_s": 1259.4526715329998,
+        "full_drift_s": 952.2382595649996,
+        "full_reaction_s": 122.88201766300001,
+        "ion_coeff_s": 552.2721265729994,
+        "ion_fv_s": 2634.315281037,
+        "misc_controller_s": 23.547796796000284,
+        "native_wall_s": 4129.983199182,
+        "output_ledger_s": 26.70722525199999,
+        "raw_ion_inclusive_s": 3186.5874076099994,
+        "source_readout_s": 84.46783289999992,
+        "total_advance_scope_s": 4129.983199182
+      }
+    },
+    "v2b": {
+      "conditional_6192_native_core_h": 1152.105078947496,
+      "execution_denominator": 5,
+      "mean_native_wall_s": 669.8285342718,
+      "summed_timing_s": {
+        "electron_s": 479.23429345800025,
+        "field_charge_assembly_s": 47.87591815000001,
+        "field_solve_s": 72.15101705899997,
+        "full_diffusion_s": 1285.551587418999,
+        "full_drift_s": 608.2339667910001,
+        "full_reaction_s": 123.83400138200001,
+        "ion_coeff_s": 417.0672819189999,
+        "ion_fv_s": 2198.204385578003,
+        "misc_controller_s": 23.927291756996965,
+        "native_wall_s": 3349.142671359,
+        "output_ledger_s": 26.902310134999986,
+        "raw_ion_inclusive_s": 2615.2716674970025,
+        "source_readout_s": 83.78017330299996,
+        "total_advance_scope_s": 3349.142671359
+      }
+    },
+    "v2c": {
+      "conditional_6192_native_core_h": 561.316584130736,
+      "execution_denominator": 5,
+      "mean_native_wall_s": 326.3468512388,
+      "summed_timing_s": {
+        "electron_s": 476.61771049500055,
+        "field_charge_assembly_s": 44.930043487999974,
+        "field_solve_s": 72.17969608899998,
+        "full_diffusion_s": 350.2575403910002,
+        "full_drift_s": 152.83238536700006,
+        "full_reaction_s": 8.780700006000007,
+        "ion_coeff_s": 270.5395548819998,
+        "ion_fv_s": 609.1374762440004,
+        "misc_controller_s": 23.74801479999951,
+        "native_wall_s": 1631.734256194,
+        "output_ledger_s": 26.23028362699999,
+        "raw_ion_inclusive_s": 879.6770311260002,
+        "source_readout_s": 108.35147656900006,
+        "total_advance_scope_s": 1631.734256194
+      }
+    }
+  },
+  "units": {
+    "bytes": 4825,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2c_bench/global/UNITS.json",
+    "sha256": "1fd2504792691ac01a54b3053490a89f55b0ca592018c556d65863003664d307"
+  },
+  "v2b_comparison_policy": "actual_global_FMA_only"
+}

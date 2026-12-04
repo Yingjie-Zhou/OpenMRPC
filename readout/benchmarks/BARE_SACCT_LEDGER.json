@@ -1,0 +1,99 @@
+{
+  "accounting_command": [
+    "sacct",
+    "-n",
+    "-P",
+    "-j",
+    "909404",
+    "--format",
+    "JobIDRaw,JobName,Partition,State,ElapsedRaw,CPUTimeRAW,TotalCPU,AllocCPUS,AllocTRES,ExitCode,DerivedExitCode,MaxRSS,NodeList"
+  ],
+  "bare_parent": {
+    "AllocCPUS": "1",
+    "AllocTRES": "billing=1,cpu=1,mem=4G,node=1",
+    "CPUTimeRAW": "287",
+    "DerivedExitCode": "0:0",
+    "ElapsedRaw": "287",
+    "ExitCode": "0:0",
+    "JobIDRaw": "909404",
+    "JobName": "signals4_lu_v31",
+    "MaxRSS": "",
+    "NodeList": "comput6",
+    "Partition": "comput",
+    "State": "COMPLETED",
+    "TotalCPU": "04:43.426"
+  },
+  "cleanup": {
+    "bytes": 278,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/execution/CLEANUP_909404.json",
+    "sha256": "c801be6299afc652100f57e6f16ef83bea9d050fc03c09fe06e36692e87fb2f2"
+  },
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "independent_audit_receipt": null,
+  "physical_universal_accuracy_qualified": false,
+  "r43_lab_anomaly_fully_explained": false,
+  "science_complete": false,
+  "stderr": {
+    "bytes": 0,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/execution/verify_909404.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 368,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/execution/verify_909404.out",
+    "sha256": "12e409d5e3d7e7d6382cdc0d2840f29be27f824ff38327094f003fe94970f7a5"
+  },
+  "step_rows_diagnostic_only": [
+    {
+      "AllocCPUS": "1",
+      "AllocTRES": "cpu=1,mem=4G,node=1",
+      "CPUTimeRAW": "287",
+      "DerivedExitCode": "",
+      "ElapsedRaw": "287",
+      "ExitCode": "0:0",
+      "JobIDRaw": "909404.batch",
+      "JobName": "batch",
+      "MaxRSS": "1368K",
+      "NodeList": "comput6",
+      "Partition": "",
+      "State": "COMPLETED",
+      "TotalCPU": "00:00.052"
+    },
+    {
+      "AllocCPUS": "1",
+      "AllocTRES": "billing=1,cpu=1,mem=4G,node=1",
+      "CPUTimeRAW": "287",
+      "DerivedExitCode": "",
+      "ElapsedRaw": "287",
+      "ExitCode": "0:0",
+      "JobIDRaw": "909404.extern",
+      "JobName": "extern",
+      "MaxRSS": "928K",
+      "NodeList": "comput6",
+      "Partition": "",
+      "State": "COMPLETED",
+      "TotalCPU": "00:00:00"
+    },
+    {
+      "AllocCPUS": "1",
+      "AllocTRES": "cpu=1,mem=4G,node=1",
+      "CPUTimeRAW": "286",
+      "DerivedExitCode": "",
+      "ElapsedRaw": "286",
+      "ExitCode": "0:0",
+      "JobIDRaw": "909404.0",
+      "JobName": "python3",
+      "MaxRSS": "1100K",
+      "NodeList": "comput6",
+      "Partition": "",
+      "State": "COMPLETED",
+      "TotalCPU": "04:43.373"
+    }
+  ],
+  "submission": {
+    "bytes": 2437,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/execution/SUBMISSION.json",
+    "sha256": "55f278da2fbcb866594a4fa868fecad4230f3fb384a93c39b5adc0dbfe04dfbf"
+  },
+  "terminal_qualified": true
+}

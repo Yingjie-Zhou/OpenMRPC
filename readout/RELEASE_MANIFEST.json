@@ -1,0 +1,253 @@
+{
+  "actual_bare_account": {
+    "bytes": 3082,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/BARE_SACCT_LEDGER.json",
+    "sha256": "f227ec59b1ffd2170646a655dc0091925701e9d5e3288025b562dfb54efbbb4c"
+  },
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "evidence": [
+    {
+      "bytes": 13781,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/RULING_ACTIVE.md",
+      "sha256": "1ae3bfaae9404a1768af0ae09e92172a47b7d5d236c1d3d0c6b67231cf8cc6c6"
+    },
+    {
+      "bytes": 20344,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/SUMMARY_V3_1_LU_NINO.csv",
+      "sha256": "adfe071a23ee004da48ec03b31b553308afd3c4b7d45245aa9e79e14053ffa8e"
+    },
+    {
+      "bytes": 1764993,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/SUMMARY_V3_1_LU_NINO.json",
+      "sha256": "c07c539d88165c01cd52ae8824ba4cd3dbad8c3a2dae2a71d7bc3cc6330a1c31"
+    },
+    {
+      "bytes": 6331,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/R43_REXT28_AUDIT_SAMPLE.npz",
+      "sha256": "f8b2b5028cd64d666863ff2f7e883a0f9735f8200357820eac75dd445d6da94f"
+    },
+    {
+      "bytes": 6403,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/R100_REXT28_AUDIT_SAMPLE.npz",
+      "sha256": "f5575e2c04fcf240c9542d41ee93e7c5dfe8790f9df986e8c8e0bc1d5414e91b"
+    },
+    {
+      "bytes": 6473,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/R200_REXT28_AUDIT_SAMPLE.npz",
+      "sha256": "4cdf6c7d3638ebd737b0ada2be0c5fc99c75535da08ea8fe982453ec3016e293"
+    },
+    {
+      "bytes": 6525,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/RINF_REXT28_AUDIT_SAMPLE.npz",
+      "sha256": "95c736fcc8d9c1441111edbee51b32629aa974410959b2ca41e32468a98c0248"
+    },
+    {
+      "bytes": 6234,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/R200_REXT50_AUDIT_SAMPLE.npz",
+      "sha256": "52fbe62d66a8cb4188a537431441bf592ad28a8d0b0583936a7ba931ac13886c"
+    },
+    {
+      "bytes": 16810,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/V3_TO_V3_1_WINDOW_COMPARISON.csv",
+      "sha256": "fd1bba33791eb494442ad2df3349164449f4c98bf6ff912ddfa4218fb91449a9"
+    },
+    {
+      "bytes": 3082,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/BARE_SACCT_LEDGER.json",
+      "sha256": "f227ec59b1ffd2170646a655dc0091925701e9d5e3288025b562dfb54efbbb4c"
+    },
+    {
+      "bytes": 17597,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/WORKF_SIGNALS_V3_4STACK_V3_1_LU_NINO_AUDIT.json",
+      "sha256": "dc5c9de5c7b5c9cf7fe3203696d4509f52849ddfb41b600e87ecb4a68c32a8e9"
+    },
+    {
+      "bytes": 5046,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/VALIDATION_PREFLIGHT.json",
+      "sha256": "9a1bb055eb8b70811355f23b61e1628e55da9a6786a4ebaa418afd113316f020"
+    },
+    {
+      "bytes": 2685,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/V2_STRICT_REGRESSION.json",
+      "sha256": "dbc4df17afe23fbf03e1c95301bb9e155abf9811eedab5089daedfa52a995281"
+    },
+    {
+      "bytes": 8983,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/workf/FROZEN_V2_RAW_COVERAGE_READBACK.json",
+      "sha256": "cde7a8c08aa49888b3a6bf8eb64c52aa911bb25a65c15f1425e6ae8feeda2426"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 1774,
+      "name": "README.md",
+      "sha256": "2ef21ffe8dfb9cd10be1e35905843ae4bbaa998633e195b716569aec18d21bf5"
+    },
+    {
+      "bytes": 3594,
+      "name": "data_v3.py",
+      "sha256": "4b3350e2dd0e9e9a7dfb5f9780344d1635a57b4fb6eec25f972e1b1864bc013c"
+    },
+    {
+      "bytes": 2263,
+      "name": "electronics_lp2.py",
+      "sha256": "61dacdd97f688c75a2f28e6cc4f980763c2047ec555f6b61492d9ef1e7b77b5e"
+    },
+    {
+      "bytes": 17364,
+      "name": "electronics_lu_nino.py",
+      "sha256": "986ac69ddfd2b7781a0357d47ea01e8bfffd1eee8994882a2cd10f2a2ed40bd4"
+    },
+    {
+      "bytes": 31082,
+      "name": "electronics_reference.py",
+      "sha256": "eaf87f5ea468068348144e209ccb4af3cbff21c196128a97e1da1d4c939a751b"
+    },
+    {
+      "bytes": 1135,
+      "name": "launch.py",
+      "sha256": "64bdcf618785a104916c2e448f31e9196013f66eb59687451d347d6ef8acadbb"
+    },
+    {
+      "bytes": 6028,
+      "name": "legacy.py",
+      "sha256": "cca6de6d98abe81bc4a48cf483beb0483093057aa7961ef8ffc217f07b6f08b6"
+    },
+    {
+      "bytes": 8373,
+      "name": "legacy_v2/closeout.py",
+      "sha256": "5835d63b8d6b4149c6e8d833d24fd0d2fd89599e29c2a43d5781af3a0f2580f6"
+    },
+    {
+      "bytes": 5624,
+      "name": "legacy_v2/copper.py",
+      "sha256": "e148f3b8de242a5b97fce1f17ca8a6e84da162bb181a6545bb29d277d6dd16cb"
+    },
+    {
+      "bytes": 5818,
+      "name": "legacy_v2/cosmic_gen.py",
+      "sha256": "00a92356786f5a22dd5595efe3ab581343cf0f9bb01755f80d3b46e62549bde9"
+    },
+    {
+      "bytes": 11353,
+      "name": "legacy_v2/delivery.py",
+      "sha256": "6fe82339455d6d20d282b404f2854805be9861f38e37ca0902cfb0484d5e2275"
+    },
+    {
+      "bytes": 23179,
+      "name": "legacy_v2/em4.py",
+      "sha256": "ceff019f99adc70016b8d2022257c4336515a1f934962ffe73877b0137a1a9cd"
+    },
+    {
+      "bytes": 8280,
+      "name": "legacy_v2/inclined.py",
+      "sha256": "1036559b0e692d0d7e376bd425946c13966f793fbcd8c356f962a9b5ce13b65e"
+    },
+    {
+      "bytes": 1977,
+      "name": "legacy_v2/io_v2.py",
+      "sha256": "e98544c8b6bd403f9692c5e4cdf316fd84162f61de97091a4f4bb6d94005bd0e"
+    },
+    {
+      "bytes": 2098,
+      "name": "legacy_v2/job.sh",
+      "sha256": "17afd554c10342cc3a803ffea4365a5449865fd55493388a164b065f0221448b"
+    },
+    {
+      "bytes": 19760,
+      "name": "legacy_v2/mtl4.py",
+      "sha256": "ceb2c2b4bf2f68baf70d68cd588412b01aee4189041cadca2d8e402a1fad39f7"
+    },
+    {
+      "bytes": 11473,
+      "name": "legacy_v2/production.py",
+      "sha256": "1f094b0c86c36221079fc87a2e49895ef4f04ddee06190806143d95c7f1eab29"
+    },
+    {
+      "bytes": 6759,
+      "name": "legacy_v2/replay_inputs.py",
+      "sha256": "cf85cf6ae3af7362c495d160a6a3fb84b730f84cc2b78fbe42bded1b1a907c0d"
+    },
+    {
+      "bytes": 1129,
+      "name": "legacy_v2/stage2_run.py",
+      "sha256": "469542300b57bf2058e027d6b88dc44045d09a62b313ecc9030e8e70f9566635"
+    },
+    {
+      "bytes": 5975,
+      "name": "legacy_v2/stage2_synthesis.py",
+      "sha256": "51c007578878b5c59d44810613daf8b39bb09a153c4cc98a5233a8ae4c4b8cbb"
+    },
+    {
+      "bytes": 5194,
+      "name": "legacy_v2/tracks.py",
+      "sha256": "0dc206ba1fac77015aed215034295a2fb27f73d01406a01db83a3c006adeade0"
+    },
+    {
+      "bytes": 5995,
+      "name": "legacy_v2/v2bank.py",
+      "sha256": "15d1d30adcda607472197f9a3448ec8908bdd10fe0c459c7a44c394fa3983aec"
+    },
+    {
+      "bytes": 3780,
+      "name": "legacy_v2/v2wave.py",
+      "sha256": "160c21f63792baef8c6a3a0186b9eb446767c2c384671d0d0301e782ece2edf7"
+    },
+    {
+      "bytes": 2961,
+      "name": "regression_v2.py",
+      "sha256": "d30d1233f09704a1f4a9a7897106ca564b98ceee883247c07909c1e411e70e4e"
+    },
+    {
+      "bytes": 4895,
+      "name": "release_v3.py",
+      "sha256": "ca54b5dedbc4e2d7d96298363d33366fe8eac0ef89f5c74a12ba6104d5dcff35"
+    },
+    {
+      "bytes": 7063,
+      "name": "runcontrol.py",
+      "sha256": "e4b245afdd2c0728477ebd2057cf25f47ef24ad481b25af3ac687ca4e30c94c3"
+    },
+    {
+      "bytes": 8434,
+      "name": "test_electronics_lu_nino.py",
+      "sha256": "3cecd9f648d9c01081e573b8f2ea2c2cf1a9b893378b65e3c26d24879e41feb0"
+    },
+    {
+      "bytes": 29264,
+      "name": "tune_electronics.py",
+      "sha256": "c5dbe05897cda46dc05b19b85e206d09da646c5150832996a443551b7f30c81a"
+    },
+    {
+      "bytes": 31958,
+      "name": "tune_stage2.py",
+      "sha256": "ce719e1b553413c966ef65c58794983ab39ce6c1233254e614d0e8e6f915e873"
+    },
+    {
+      "bytes": 24367,
+      "name": "tune_v3.py",
+      "sha256": "b89b7fa59a5137a3683b6fda094399c73c5396f20b3bade5337e4f0d56ea8b97"
+    },
+    {
+      "bytes": 1704,
+      "name": "verify_job.sh",
+      "sha256": "a6936e6e8be504fd2c8185bfa779b6cc9822926e680ac33f76190820d9213a77"
+    },
+    {
+      "bytes": 14795,
+      "name": "verify_v3.py",
+      "sha256": "436de996d2ea00dfc9541307c4ac54a20261f3ee9e23a2f8cec0937254c9e5b9"
+    }
+  ],
+  "independent_audit_receipt": null,
+  "independent_work_f": {
+    "bytes": 17597,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/WORKF_SIGNALS_V3_4STACK_V3_1_LU_NINO_AUDIT.json",
+    "sha256": "dc5c9de5c7b5c9cf7fe3203696d4509f52849ddfb41b600e87ecb4a68c32a8e9"
+  },
+  "physical_universal_accuracy_qualified": false,
+  "r43_lab_anomaly_fully_explained": false,
+  "release": "signals_v3_4stack_v3_1",
+  "schema": "MRPC_SIGNALS_4STACK_V3_1_RELEASE_1",
+  "science_complete": false
+}

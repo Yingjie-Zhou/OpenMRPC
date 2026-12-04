@@ -1,0 +1,38 @@
+{
+  "required_cpu_flags": [
+    "avx2",
+    "avx512bw",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "fma",
+    "sse2"
+  ],
+  "runtime_dependencies": [
+    {
+      "bytes": 20473472,
+      "path": "/public/software/mathlib/fftw/intelmpi/3.3.9_single/lib/libfftw3f.so",
+      "sha256": "3474de4c01a61b16353fbd78e24978a7340e9a5b76ff6815f919b032666ce79c"
+    },
+    {
+      "bytes": 5084192,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libimf.so",
+      "sha256": "f03b551671a7024fa3b031c70a54a78c5ee9d6844c24afd9ae322a3dfa10d8c1"
+    },
+    {
+      "bytes": 28380600,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libsvml.so",
+      "sha256": "a140efd7480059cdfaf407cc61cf56b282dd0c115561a753af217312f5f1c76c"
+    },
+    {
+      "bytes": 1596688,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libirng.so",
+      "sha256": "a4752ce6745a1dde5a878be550adc3f9bf11d4e1b60cf339fcc2a34852d8fada"
+    },
+    {
+      "bytes": 519456,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libintlc.so.5",
+      "sha256": "331c582b8a04bee079ac80ca07ab64d74a40840b87022f9ae51dbf9d7fb11a55"
+    }
+  ]
+}

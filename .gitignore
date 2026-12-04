@@ -1,0 +1,36 @@
+# Compiled C/C++ objects, shared libraries & binaries
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+micro/bin/
+macro/bin/
+build/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Large simulation data & runtime caches (keep small summary CSV/JSON only)
+*.npz
+*.npy
+*.root
+*.h5
+*.hdf5
+*.bin
+*.dat
+mrpcsim_runs/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

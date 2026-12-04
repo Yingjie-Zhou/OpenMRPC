@@ -1,0 +1,444 @@
+{
+  "benchmark": {
+    "authored_terminal_wall_speedup": 2.1112250258315166,
+    "corrected_offline_parent": 899162,
+    "failed_offline_alloc_core_s": 616,
+    "historical_production_bare_wall_speedup": 2.112169015837456,
+    "largest_early_recovery_probe_delta_abs_V": 1.2270829386095556,
+    "main_observables": {
+      "JAM2_strip_1mm_primary_efficiency": {
+        "G10S": {
+          "diagonal_1_remote_to_near": {
+            "v2": 0.7100538599640933,
+            "v3": 0.7100538599640933
+          },
+          "diagonal_2_remote_to_near": {
+            "v2": 0.6877045348293596,
+            "v3": 0.6877045348293596
+          },
+          "diagonal_3_remote_to_near": {
+            "v2": 0.6312180381218038,
+            "v3": 0.6312180381218038
+          },
+          "diagonal_4_remote_to_near": {
+            "v2": 0.5748729310569529,
+            "v3": 0.5748729310569529
+          },
+          "diagonal_5_remote_to_near": {
+            "v2": 0.5275175644028103,
+            "v3": 0.5275175644028103
+          },
+          "near_hot_20mm": {
+            "v2": 0.47654784240150094,
+            "v3": 0.47654784240150094
+          }
+        },
+        "G8S": {
+          "diagonal_1_remote_to_near": {
+            "v2": 0.914721723518851,
+            "v3": 0.914721723518851
+          },
+          "diagonal_2_remote_to_near": {
+            "v2": 0.9071996259934549,
+            "v3": 0.9069658719027583
+          },
+          "diagonal_3_remote_to_near": {
+            "v2": 0.9114365411436541,
+            "v3": 0.9114365411436541
+          },
+          "diagonal_4_remote_to_near": {
+            "v2": 0.9070767626743125,
+            "v3": 0.907728398279682
+          },
+          "diagonal_5_remote_to_near": {
+            "v2": 0.9033957845433255,
+            "v3": 0.9025175644028103
+          },
+          "near_hot_20mm": {
+            "v2": 0.9080675422138836,
+            "v3": 0.9061913696060038
+          }
+        }
+      },
+      "R1_strip_1mm_core_time_ps": {
+        "v2": 49.247115865553624,
+        "v3": 49.245338703484414
+      },
+      "U6D_graphite_board_mean_share_pct": {
+        "v2": 61.795761031734,
+        "v3": 61.797018078360274
+      }
+    },
+    "observed_cases": [
+      {
+        "case": "R1",
+        "changed_selected_donor_gaps": 11,
+        "checkpoint_apparent_bytes_reduction_pct": 45.837531600503134,
+        "compared_donor_gap_samples": 600000,
+        "native_observer_512_peak_mV": 19747.292458984477,
+        "native_observer_512_rms_mV": 105.18071266752301,
+        "peak_worker_RSS_reduction_pct": 36.70747122613266,
+        "stage_wall_speedup": 2.184098261143551,
+        "steady_sixgap_mean_v3_minus_v2_mV": -0.03826878418067281,
+        "v2_job": 876013,
+        "v3_job": 894938
+      },
+      {
+        "case": "U6D",
+        "changed_selected_donor_gaps": 108,
+        "checkpoint_apparent_bytes_reduction_pct": -0.0022194200915249015,
+        "compared_donor_gap_samples": 600000,
+        "native_observer_512_peak_mV": 2189.7281879460024,
+        "native_observer_512_rms_mV": 6.578383615132738,
+        "peak_worker_RSS_reduction_pct": 5.298876142932892,
+        "stage_wall_speedup": 1.7227016172252219,
+        "steady_sixgap_mean_v3_minus_v2_mV": 0.007309836898172772,
+        "v2_job": 876078,
+        "v3_job": 894939
+      },
+      {
+        "case": "G8S",
+        "changed_selected_donor_gaps": 11677,
+        "checkpoint_apparent_bytes_reduction_pct": 45.841070324762455,
+        "compared_donor_gap_samples": 600000,
+        "native_observer_512_peak_mV": 43524.4194154343,
+        "native_observer_512_rms_mV": 547.7003757661621,
+        "peak_worker_RSS_reduction_pct": 36.706646967352654,
+        "stage_wall_speedup": 2.565336644572931,
+        "steady_sixgap_mean_v3_minus_v2_mV": -0.32250075325102046,
+        "v2_job": 876091,
+        "v3_job": 894940
+      },
+      {
+        "case": "G10S",
+        "changed_selected_donor_gaps": 10,
+        "checkpoint_apparent_bytes_reduction_pct": 45.84109544566465,
+        "compared_donor_gap_samples": 600000,
+        "native_observer_512_peak_mV": 22770.20316327685,
+        "native_observer_512_rms_mV": 125.16745229811372,
+        "peak_worker_RSS_reduction_pct": 36.84841495529658,
+        "stage_wall_speedup": 2.2527843868735733,
+        "steady_sixgap_mean_v3_minus_v2_mV": 0.08496904194998933,
+        "v2_job": 876089,
+        "v3_job": 894941
+      }
+    ],
+    "one_hot_gap_samples": 2400000,
+    "original_observed_recovery_clocks": 23,
+    "original_offline_failed_parent": 899122,
+    "per_run_beam_on_s": 2.0,
+    "per_run_mips": 80000000,
+    "pointwise_equivalence_qualified": false,
+    "primary_whole_plate_absolute_core_timing_delta_max_ps": 0.14347592380362784,
+    "primary_whole_plate_absolute_efficiency_delta_max_pp": 0.019932230416586094,
+    "recovery_s": 20.0,
+    "saved_production_allocated_core_h": 158.86222222222221,
+    "scope": "four paired full 80M-MIP archived runs; pointwise equality not claimed",
+    "single_donor_native_archive_slots": 400000
+  },
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "executable": {
+    "bytes": 520264,
+    "relative_path": "bin/libp2c_large_v3_s2b.so",
+    "sha256": "847b5d7272e9f008fc388f1c2fdb598b638bd6f3775658e3b2ebbc69ba910ce7"
+  },
+  "files": [
+    {
+      "bytes": 520264,
+      "relative_path": "bin/libp2c_large_v3_s2b.so",
+      "sha256": "847b5d7272e9f008fc388f1c2fdb598b638bd6f3775658e3b2ebbc69ba910ce7"
+    },
+    {
+      "bytes": 21834,
+      "relative_path": "evidence/EXACT4_V3_AND_OFFLINE_SACCT_LEDGER.json",
+      "sha256": "35cc2dcf2c7721dd1a4ce8f88aab1e69316a5bc99e4d5b9fb2377a1cef38e776"
+    },
+    {
+      "bytes": 1140,
+      "relative_path": "evidence/P2C_V3_TRIAL4_EQUIVALENCE_READBACK_CN.md",
+      "sha256": "8edd7896e8a9815e9879da7535d83cbb3305ca167a773284faa3c6daba513161"
+    },
+    {
+      "bytes": 94482,
+      "relative_path": "evidence/P2C_V3_TRIAL4_EQUIVALENCE_SUMMARY.json",
+      "sha256": "ff7f363fc42edd15ebae4f270cee6bf917c953f18fd3f6ce1bfd4c2334fd1b26"
+    },
+    {
+      "bytes": 276073,
+      "relative_path": "evidence/WORKF_P2C_V3_TRIAL4_EQUIVALENCE_AUDIT.json",
+      "sha256": "8e8d316b202e6ffaf7f4b2982ec6b53fafce534d8355e12d11584b7c5ead5190"
+    },
+    {
+      "bytes": 10092,
+      "relative_path": "launch.py",
+      "sha256": "95f992e1908eee5064c777d7c2eb88ef43a15c586f201fd0053f8597617cde5c"
+    },
+    {
+      "bytes": 34,
+      "relative_path": "runtime/__init__.py",
+      "sha256": "d26ad2a5df64166365c2a1380577fa92fa3e8e4c2263c330880d4172a0c30f00"
+    },
+    {
+      "bytes": 7834,
+      "relative_path": "runtime/cases.json",
+      "sha256": "c4a0796bcea919483864919aabab01772050b83c4630cfd285782c785bbc2770"
+    },
+    {
+      "bytes": 17096,
+      "relative_path": "runtime/checkpoint.py",
+      "sha256": "42cc29aaef738d14a0d401d0dd75ab9757509363c7925555f8b13611e7596f19"
+    },
+    {
+      "bytes": 8154,
+      "relative_path": "runtime/engine.py",
+      "sha256": "2098c6772a529e1e0c73ee5ca12aae6882f2c576137c4a423c4ce45c8eaa6d70"
+    },
+    {
+      "bytes": 7219,
+      "relative_path": "runtime/execution.py",
+      "sha256": "2f01df0b9dddc917a96da88ee1a3e17ffa597126d9a3fcfd0ab9cc435980d1df"
+    },
+    {
+      "bytes": 15141,
+      "relative_path": "runtime/production.py",
+      "sha256": "fc1fc8834c8ca0a8f8ad5373a1382595513a3b60c6becc32d58716f9e6b78206"
+    },
+    {
+      "bytes": 1228,
+      "relative_path": "runtime/providers.json",
+      "sha256": "34613820ce36ec9feaab999907cdc74fb24602b0cdd002e1dd39b135a23d0b9d"
+    },
+    {
+      "bytes": 7788,
+      "relative_path": "runtime/records.py",
+      "sha256": "5eac55f4e44f46b68468dabf2eaddb9659c54e15e7b1f9101b0395706e97202c"
+    },
+    {
+      "bytes": 15348,
+      "relative_path": "runtime/signals_v2.py",
+      "sha256": "caa385b42026f8e8def1e245cc74e8484b779a23c50bb18d875d06efec4fc9dc"
+    },
+    {
+      "bytes": 11121,
+      "relative_path": "runtime/telemetry.py",
+      "sha256": "f9fe1714d12eb4de355551011308ac2e02193ceb5ab591909690e0c76da5a8f5"
+    },
+    {
+      "bytes": 6693,
+      "relative_path": "source/build_p2c_large_v3.py",
+      "sha256": "48de4d52a9c4ab8f4c725f8cc22da28b78df5c52a5b7fc53d1f1ab114c1ce767"
+    },
+    {
+      "bytes": 18641,
+      "relative_path": "source/fft_adapter.cpp",
+      "sha256": "f03c618680ca0aca29a4089ec22e1cc26d86aab9660f40d3666cc2bca2a68e97"
+    },
+    {
+      "bytes": 3587,
+      "relative_path": "source/fft_adapter.hpp",
+      "sha256": "d0c8ad27b2fb501fe6145acd633ddc425d86213a02fda1960dabde27ad2c46e9"
+    },
+    {
+      "bytes": 42557,
+      "relative_path": "source/native/engine.cpp",
+      "sha256": "c046639abcb468c725ff626b8b7f2d192a0125a8620ac9687e5c30f730b2b8f8"
+    },
+    {
+      "bytes": 4044,
+      "relative_path": "source/native/engine.h",
+      "sha256": "56a4f05a60c1f516878e337905a13a48fe323e3731f2dbd6a31aac7d730a075f"
+    },
+    {
+      "bytes": 8142,
+      "relative_path": "source/native/epoch_data.inc",
+      "sha256": "02b29df6e5a0485ffabae2dd0384c231bd1b165632df6755438cc7e94f983713"
+    },
+    {
+      "bytes": 10571,
+      "relative_path": "source/native/epoch_grid.cpp",
+      "sha256": "a8ea90a4aeeb018f121afe9b1a511995e529a6ac49dc20a9398dba04fb6cffda"
+    },
+    {
+      "bytes": 1940,
+      "relative_path": "source/native/epoch_grid.h",
+      "sha256": "aca1f7e95a21d9342ee2652546e6ecdce5a0a8db3f53292582fadf3baa943b38"
+    },
+    {
+      "bytes": 9250,
+      "relative_path": "source/native/epoch_methods.inc",
+      "sha256": "a0ad9863ef3c503a799acb512399eac00a1869f3c46e500f005adfe145619aa6"
+    },
+    {
+      "bytes": 13960,
+      "relative_path": "source/native/epoch_pending.cpp",
+      "sha256": "963a5be663bc5ba78962014072629a3104ce4fc154694001f57340a98b77ec3e"
+    },
+    {
+      "bytes": 1305,
+      "relative_path": "source/native/epoch_pending.h",
+      "sha256": "758daf568534fb20de6d25ae18ec58c15bf1f866818f236e87fe18f2e5e98018"
+    },
+    {
+      "bytes": 19803,
+      "relative_path": "source/native/layered_solver.cpp",
+      "sha256": "bf46463bd4b6da5a998e74615d58925f06c5e4db2f0fb6afbbac06b1e72376ac"
+    },
+    {
+      "bytes": 2261,
+      "relative_path": "source/native/layered_solver.h",
+      "sha256": "48197991d998df38885e7373936f921110e855eeedff54f02f1f383c2c136d9c"
+    },
+    {
+      "bytes": 40146,
+      "relative_path": "source/native/local_response.cpp",
+      "sha256": "1e596317bee029c76f8d2b8c6dded3763cb1ade45647d3dd37f52095c392721a"
+    },
+    {
+      "bytes": 2553,
+      "relative_path": "source/native/local_response.h",
+      "sha256": "346861ab1d320ba744f0e860b415e5866080efca5eb77d78044e7ac94d60d680"
+    },
+    {
+      "bytes": 12348,
+      "relative_path": "source/native/prepared_layered.cpp",
+      "sha256": "d605d6249961b92a2682b17b16cb398357d5713117b9d1d3aeae49f656a8603c"
+    },
+    {
+      "bytes": 908,
+      "relative_path": "source/native/prepared_layered.h",
+      "sha256": "e4a0d9bed0ad38f91a47dfee958862d38bf898712f44501f2e5bf9b8b42ad420"
+    },
+    {
+      "bytes": 11714,
+      "relative_path": "source/native/records.cpp",
+      "sha256": "290102b3355ca1bd4134462b95b1f8614f9e7ee9811dc8ac2305b8f803d1fc59"
+    },
+    {
+      "bytes": 2324,
+      "relative_path": "source/native/records.h",
+      "sha256": "e405e06b14919b9bacd953260c4da5c928b4b2214d33e7088f7dce0a844f7053"
+    },
+    {
+      "bytes": 4112,
+      "relative_path": "source/source_table.cpp",
+      "sha256": "4af78c8ec512576b4ae6d2e7cdaca9eeb15b18e55fb39aac1d5f0f8bf5e84506"
+    }
+  ],
+  "freeze_authority": {
+    "bytes": 4789,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_trial4_80m/RULING_P2C_LARGE_V3_FREEZE_RELEASE_20261203.md",
+    "sha256": "01558fa10e87fded40fa200a5838f97d078e0e5f998a1492f54eb22a3ea91239"
+  },
+  "freeze_execution": {
+    "dso_recompiled": false,
+    "new_physics_runs": 0,
+    "new_slurm_jobs": 0
+  },
+  "frozen_production_inputs": {
+    "runtime_source_certificate": {
+      "bytes": 23562,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/runtime_source_certificate.json",
+      "sha256": "1449424404b8b10cac6b9e0c228c13f3973914e7fbea3c541f9e23f6baf6d517"
+    },
+    "shard_policy": "Each case v2 runtime loader rechecks source index and every bounded shard",
+    "train_palette": {
+      "bytes": 120960,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/train_palette.bin",
+      "sha256": "5cb9397b6f102627bdfca5c8310074c42bbf654e89cc5757cf48682ce742f71c"
+    },
+    "verified_input_manifest": {
+      "bytes": 45010,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/verified_step2_inputs.json",
+      "sha256": "e79856317057d65ca7f78907d738f6386812de697774e7ec764aa079e1cf833e"
+    }
+  },
+  "frozen_runtime_dependencies": {
+    "dynamic_libraries": [
+      {
+        "bytes": 20473472,
+        "path": "/public/software/mathlib/fftw/intelmpi/3.3.9_single/lib/libfftw3f.so",
+        "sha256": "3474de4c01a61b16353fbd78e24978a7340e9a5b76ff6815f919b032666ce79c"
+      },
+      {
+        "bytes": 5084192,
+        "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libimf.so",
+        "sha256": "f03b551671a7024fa3b031c70a54a78c5ee9d6844c24afd9ae322a3dfa10d8c1"
+      },
+      {
+        "bytes": 28380600,
+        "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libsvml.so",
+        "sha256": "a140efd7480059cdfaf407cc61cf56b282dd0c115561a753af217312f5f1c76c"
+      },
+      {
+        "bytes": 1596688,
+        "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libirng.so",
+        "sha256": "a4752ce6745a1dde5a878be550adc3f9bf11d4e1b60cf339fcc2a34852d8fada"
+      },
+      {
+        "bytes": 519456,
+        "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libintlc.so.5",
+        "sha256": "331c582b8a04bee079ac80ca07ab64d74a40840b87022f9ae51dbf9d7fb11a55"
+      }
+    ],
+    "fftw_header": {
+      "bytes": 31986,
+      "path": "/public/software/mathlib/fftw/intelmpi/3.3.9_single/include/fftw3.h",
+      "sha256": "0dd1b988b681d5797aaf10c2c57c107f7dca510695e4b94b3855eb52550d282c"
+    },
+    "rpath": [
+      "/public/software/mathlib/fftw/intelmpi/3.3.9_single/lib",
+      "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin"
+    ]
+  },
+  "independent_audit_receipt": null,
+  "instruction_audit": {
+    "decoded": 81919,
+    "evex": 10012,
+    "fma": 1110,
+    "gather": 0,
+    "original_build": {
+      "bytes": 13213,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_stage2b_bench/native_build_argv_s2b.json",
+      "sha256": "e33b4a39277c8c58fef01a09ca19d9e8233b0f1094619c862d0c28c29bbd92ed"
+    },
+    "unknown": 0,
+    "x87": 0
+  },
+  "payload_bytes": 1231707,
+  "payload_count": 36,
+  "physical_universal_accuracy_qualified": false,
+  "release_name": "p2c_large_v3",
+  "runtime": {
+    "allowed_fresh_run_output_root": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_large_v3_runs",
+    "fft_backend": "FFTW 3.3.9 single, S2b real DCT",
+    "frozen_dso_tier": "avx512",
+    "python_version": [
+      3,
+      6,
+      8
+    ],
+    "required_cpu_flags": [
+      "avx2",
+      "avx512bw",
+      "avx512dq",
+      "avx512f",
+      "avx512vl",
+      "fma",
+      "sse2"
+    ],
+    "signals_trailer": {
+      "v2": "0x31524e4c433250",
+      "v3": "0x32524e4c433250"
+    }
+  },
+  "schema": "MRPCSIM_P2C_LARGE_V3_RELEASE_V1",
+  "science_complete": false,
+  "source_reference": {
+    "original_native_source_files": 19,
+    "trial_source_manifest": {
+      "bytes": 30434,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_trial4_80m/SOURCE_MANIFEST.json",
+      "sha256": "de26e37ac73187c5a9a80c841217682eccc8de7005830b9f038f94d32dd2613d"
+    }
+  }
+}

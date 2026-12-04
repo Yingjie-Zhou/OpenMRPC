@@ -1,0 +1,772 @@
+{
+  "argv": [
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/p1_numeric_core_v03.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/p1_numeric_core_v03.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/electron_math_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/electron_math_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/electron_population_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/electron_population_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/grid_deposition_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/grid_deposition_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_policy_ruling01_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/ion_policy_ruling01_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_fv_transport_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/ion_fv_transport_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_fv_transport_gold_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/ion_fv_transport_gold_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/xyz_full_tensor_transport_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/xyz_full_tensor_transport_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/sgrp_fast_engine_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/sgrp_fast_engine_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "-ffp-contract=fast",
+      "-c",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/sgrp_fast_cli_v01.cpp",
+      "-o",
+      "/tmp/avalv2c_build_ycipp6re/sgrp_fast_cli_v01.cpp.o"
+    ],
+    [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vl",
+      "-mavx2",
+      "-msse2",
+      "-mfpmath=sse",
+      "-mfma",
+      "-fno-fast-math",
+      "-pthread",
+      "-I/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source",
+      "-I/public/software/mathlib/fftw/intelmpi/3.3.9_double/include",
+      "-DP1_V2B_FFT_BACKEND=2",
+      "/tmp/avalv2c_build_ycipp6re/p1_numeric_core_v03.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/electron_math_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/electron_population_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/grid_deposition_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/ion_policy_ruling01_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/ion_fv_transport_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/ion_fv_transport_gold_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/xyz_full_tensor_transport_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/sgrp_fast_engine_v01.cpp.o",
+      "/tmp/avalv2c_build_ycipp6re/sgrp_fast_cli_v01.cpp.o",
+      "-Wl,--disable-new-dtags",
+      "-Wl,-rpath,/public/software/mathlib/fftw/intelmpi/3.3.9_double/lib:/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin",
+      "-Wl,-rpath-link,/public/software/mathlib/fftw/intelmpi/3.3.9_double/lib:/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin",
+      "/public/software/mathlib/fftw/intelmpi/3.3.9_double/lib/libfftw3.so",
+      "-ljson-c",
+      "-lcrypto",
+      "-o",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/.avalanche_3d_v2c.building"
+    ]
+  ],
+  "clean_ldd": "\tlinux-vdso.so.1 (0x00007ffe38b5b000)\n\tlibfftw3.so.3 => /public/software/mathlib/fftw/intelmpi/3.3.9_double/lib/libfftw3.so.3 (0x0000149f2c793000)\n\tlibjson-c.so.4 => /lib64/libjson-c.so.4 (0x0000149f2c583000)\n\tlibcrypto.so.1.1 => /lib64/libcrypto.so.1.1 (0x0000149f2c098000)\n\tlibstdc++.so.6 => /lib64/libstdc++.so.6 (0x0000149f2bd03000)\n\tlibm.so.6 => /lib64/libm.so.6 (0x0000149f2b981000)\n\tlibgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x0000149f2b769000)\n\tlibpthread.so.0 => /lib64/libpthread.so.0 (0x0000149f2b549000)\n\tlibc.so.6 => /lib64/libc.so.6 (0x0000149f2b173000)\n\tlibimf.so => /public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libimf.so (0x0000149f2aaeb000)\n\tlibsvml.so => /public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libsvml.so (0x0000149f28fe6000)\n\tlibirng.so => /public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libirng.so (0x0000149f28c7c000)\n\tlibintlc.so.5 => /public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libintlc.so.5 (0x0000149f28a04000)\n\tlibdl.so.2 => /lib64/libdl.so.2 (0x0000149f28800000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000149f2d1b7000)\n\tlibz.so.1 => /lib64/libz.so.1 (0x0000149f285e8000)\n",
+  "contract": "global",
+  "dependencies": [
+    {
+      "bytes": 31986,
+      "path": "/public/software/mathlib/fftw/intelmpi/3.3.9_double/include/fftw3.h",
+      "sha256": "0dd1b988b681d5797aaf10c2c57c107f7dca510695e4b94b3855eb52550d282c"
+    },
+    {
+      "bytes": 20671872,
+      "path": "/public/software/mathlib/fftw/intelmpi/3.3.9_double/lib/libfftw3.so",
+      "sha256": "a28b1d7502c5c58717cc8a9e8080233d353817514a1f0ecac9156eae8a786c42"
+    },
+    {
+      "bytes": 5084192,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libimf.so",
+      "sha256": "f03b551671a7024fa3b031c70a54a78c5ee9d6844c24afd9ae322a3dfa10d8c1"
+    },
+    {
+      "bytes": 28380600,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libsvml.so",
+      "sha256": "a140efd7480059cdfaf407cc61cf56b282dd0c115561a753af217312f5f1c76c"
+    },
+    {
+      "bytes": 1596688,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libirng.so",
+      "sha256": "a4752ce6745a1dde5a878be550adc3f9bf11d4e1b60cf339fcc2a34852d8fada"
+    },
+    {
+      "bytes": 519456,
+      "path": "/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin/libintlc.so.5",
+      "sha256": "331c582b8a04bee079ac80ca07ab64d74a40840b87022f9ae51dbf9d7fb11a55"
+    }
+  ],
+  "electron_contract_off": [],
+  "engine": {
+    "bytes": 1162064,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/avalanche_3d_v2c",
+    "sha256": "6314f62a95894a5366011e1274a36742fefe8af7ce9fb0ae4aa1557718f6f20b"
+  },
+  "fft_backend": "pocketfft",
+  "fft_compute_receipt": {
+    "bytes": 4286,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/avalanche_3d_v2b_bench/field/COMPUTE_FIELD_COMPARE.json",
+    "sha256": "c9055caabb8d78a1d7af7465e6085593c718b3e5344ce6177cccf182d4f7e68f"
+  },
+  "frozen_origin_manifest": {
+    "bytes": 4398,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/BASELINE_SOURCE_SHA256.txt",
+    "sha256": "6cd9066b335f9854193ee92ca2fa2201a5aa9fd61a27865e5310e95d2dc3fc14"
+  },
+  "gxx": "8.5.0",
+  "host_cpu_flags": [
+    "3dnowprefetch",
+    "abm",
+    "acpi",
+    "adx",
+    "aes",
+    "amx_bf16",
+    "amx_int8",
+    "amx_tile",
+    "aperfmperf",
+    "apic",
+    "arat",
+    "arch_capabilities",
+    "arch_lbr",
+    "arch_perfmon",
+    "art",
+    "avx",
+    "avx2",
+    "avx512_bf16",
+    "avx512_bitalg",
+    "avx512_fp16",
+    "avx512_vbmi2",
+    "avx512_vnni",
+    "avx512_vpopcntdq",
+    "avx512bw",
+    "avx512cd",
+    "avx512dq",
+    "avx512f",
+    "avx512ifma",
+    "avx512vbmi",
+    "avx512vl",
+    "avx_vnni",
+    "bmi1",
+    "bmi2",
+    "bts",
+    "bus_lock_detect",
+    "cat_l2",
+    "cat_l3",
+    "cdp_l2",
+    "cdp_l3",
+    "cldemote",
+    "clflush",
+    "clflushopt",
+    "clwb",
+    "cmov",
+    "constant_tsc",
+    "cpuid",
+    "cpuid_fault",
+    "cqm",
+    "cqm_llc",
+    "cqm_mbm_local",
+    "cqm_mbm_total",
+    "cqm_occup_llc",
+    "cx16",
+    "cx8",
+    "dca",
+    "de",
+    "ds_cpl",
+    "dtes64",
+    "dtherm",
+    "dts",
+    "enqcmd",
+    "epb",
+    "erms",
+    "est",
+    "f16c",
+    "flush_l1d",
+    "fma",
+    "fpu",
+    "fsgsbase",
+    "fsrm",
+    "fxsr",
+    "gfni",
+    "ht",
+    "ibpb",
+    "ibrs",
+    "ibrs_enhanced",
+    "ida",
+    "intel_ppin",
+    "intel_pt",
+    "invpcid",
+    "invpcid_single",
+    "la57",
+    "lahf_lm",
+    "lm",
+    "mba",
+    "mca",
+    "mce",
+    "md_clear",
+    "mmx",
+    "movbe",
+    "movdir64b",
+    "movdiri",
+    "msr",
+    "mtrr",
+    "nonstop_tsc",
+    "nopl",
+    "nx",
+    "ospke",
+    "pae",
+    "pat",
+    "pbe",
+    "pcid",
+    "pclmulqdq",
+    "pconfig",
+    "pdcm",
+    "pdpe1gb",
+    "pebs",
+    "pge",
+    "pku",
+    "pln",
+    "pni",
+    "popcnt",
+    "pse",
+    "pse36",
+    "pts",
+    "rdpid",
+    "rdrand",
+    "rdseed",
+    "rdt_a",
+    "rdtscp",
+    "rep_good",
+    "sdbg",
+    "sep",
+    "serialize",
+    "sha_ni",
+    "smap",
+    "smep",
+    "smx",
+    "split_lock_detect",
+    "ss",
+    "ssbd",
+    "sse",
+    "sse2",
+    "sse4_1",
+    "sse4_2",
+    "ssse3",
+    "stibp",
+    "syscall",
+    "tm",
+    "tm2",
+    "tme",
+    "tsc",
+    "tsc_adjust",
+    "tsc_deadline_timer",
+    "tsc_known_freq",
+    "tsxldtrk",
+    "umip",
+    "vaes",
+    "vme",
+    "vpclmulqdq",
+    "waitpkg",
+    "wbnoinvd",
+    "x2apic",
+    "xgetbv1",
+    "xsave",
+    "xsavec",
+    "xsaveopt",
+    "xsaves",
+    "xtopology",
+    "xtpr"
+  ],
+  "instruction_audit": {
+    "avx512_evex": 14910,
+    "decoded": 190400,
+    "fma": 4163,
+    "long_double_assessment": "symbol-table and x87 audit of generated ELF",
+    "long_double_symbol_hits": [],
+    "nm": [
+      "/usr/bin/nm",
+      "-C",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/avalanche_3d_v2c"
+    ],
+    "objdump": [
+      "/usr/bin/objdump",
+      "-dw",
+      "-Mintel",
+      "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/avalanche_3d_v2c"
+    ],
+    "unknown": 0,
+    "x87": 0
+  },
+  "required_cpu_flags": [
+    "avx2",
+    "avx512bw",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "fma",
+    "sse2"
+  ],
+  "rpath": "/public/software/mathlib/fftw/intelmpi/3.3.9_double/lib:/public/software/compiler/intel/2021.3.0/compiler/lib/intel64_lin",
+  "ruling": {
+    "bytes": 9291,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/RULING_AVALANCHE_3D_V2_STAGE1C_DUST_FLOOR_AND_DIFFUSION_20261202.md",
+    "sha256": "edd95ccf8666d654dc47d8bc25baa4c7dd79f5c9e3383dc81589a607fb818f1d"
+  },
+  "selected_isa": "avx512",
+  "source_inputs": [
+    {
+      "bytes": 929,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/axis_bracket_v02.hpp",
+      "sha256": "6df73c28161508e70ee340ca3d7c5ce33c85be9ae2c98b93a6e0702d20851974"
+    },
+    {
+      "bytes": 17982,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/electron_math_v01.cpp",
+      "sha256": "8dfb2b1f3492d9d1233fcb90753265427cad8f794f012857300730d165bdb15e"
+    },
+    {
+      "bytes": 4169,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/electron_math_v01.hpp",
+      "sha256": "da63aa0a9aa6cfa67fc8d46955f883948d8d02dcec3ffff619d411553a7026ef"
+    },
+    {
+      "bytes": 33982,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/electron_population_v01.cpp",
+      "sha256": "77e6f771ff1a68f097af68dff83ab3031075fa02f0eee5ba0771c94c8710ad4d"
+    },
+    {
+      "bytes": 7765,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/electron_population_v01.hpp",
+      "sha256": "ab5b21b1bbdfe9deb4a3b204c54d860dfaa3b22817d8bb420774b279f694d21f"
+    },
+    {
+      "bytes": 2979,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/evaluation_contract_v02.hpp",
+      "sha256": "c68f38422ae4d3c52f3f0eacb6e6876fbdb3cbc772c6b8e2b7171452b1a9dda7"
+    },
+    {
+      "bytes": 1278,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/failure_trace_v01.hpp",
+      "sha256": "0f4dbb6b5cafc59bde57be9b8533bfaa9be82146fa00e45114c39b9b7ea3e9ee"
+    },
+    {
+      "bytes": 18524,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/fv_field3d_v01.hpp",
+      "sha256": "b2457d4777cbcfe564ac84d5f752ea8228f7c8b9ab104453056f847323803eb0"
+    },
+    {
+      "bytes": 11961,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/fv_rz_field_v01.hpp",
+      "sha256": "b3bf471a1d6ff5249c0121802ca4accf6543ea66888fcdddbbab3f7599b9194f"
+    },
+    {
+      "bytes": 4458,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/grid_deposition_v01.cpp",
+      "sha256": "5bf68155948295f99f96b80be05fbd1557c173c0b038460412f67443deab54e2"
+    },
+    {
+      "bytes": 1194,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/grid_deposition_v01.hpp",
+      "sha256": "5fa5876089a9fc62898d241c9ad9733797d8a8128b013880a0f9157d2a36fc5e"
+    },
+    {
+      "bytes": 2340,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/impact_json_v02.hpp",
+      "sha256": "c839a2567c237e8195f170defd0df885413e0cbf492e5f87589d584db8b52eed"
+    },
+    {
+      "bytes": 1799,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_field_cache_v01.hpp",
+      "sha256": "713489e279ffe0f8ad999117bec528b7f6b4276114d449a84324b5aa373ced6b"
+    },
+    {
+      "bytes": 8919,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_fv_transport_gold_v01.cpp",
+      "sha256": "692f2651fbb227a6d8d025a3ce73484a027deef2b8403204ec7bea7ba676738a"
+    },
+    {
+      "bytes": 20379,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_fv_transport_v01.cpp",
+      "sha256": "dcdf8210a838a73a02fe429a38c790f9f4880f397ec66b2f7393a52e60b52260"
+    },
+    {
+      "bytes": 3341,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_fv_transport_v01.hpp",
+      "sha256": "ffb9707eeb7cb7bbe4bc77d898005d1057c4662f76bd0865a12228e13bd2eebb"
+    },
+    {
+      "bytes": 4968,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_policy_ruling01_v01.cpp",
+      "sha256": "00455aee172f2fb31c00a2b211d8ac5550aff9010ebc9e5dc45a0d6dd4d5256d"
+    },
+    {
+      "bytes": 2263,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_policy_ruling01_v01.hpp",
+      "sha256": "a2462379b1255b9db2cb86c127c4ef9e9c8be1228d955a6ea81fca8ccd177ed9"
+    },
+    {
+      "bytes": 4687,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_strang_v02.hpp",
+      "sha256": "f8a04e8d05b6afb6853df119237c0d8b444e52d4a4b94639630578e9b5e69532"
+    },
+    {
+      "bytes": 947,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/ion_timing_v02.hpp",
+      "sha256": "ff26f4e673a7b596e514d3a133206c25f5504f553fd2447b3104b5acfc1fc95f"
+    },
+    {
+      "bytes": 882,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/json_cold_v01.hpp",
+      "sha256": "85f347cb8332c8a408604588886f67bc3c8814adcbe159d7d106d2182b8034c9"
+    },
+    {
+      "bytes": 4515,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/limiter_measure_v02.hpp",
+      "sha256": "b08f0155a12a80b78600eadd34b424c8d26b3a10f4a7b0bff4d898c893fcc212"
+    },
+    {
+      "bytes": 4235,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/numeric_stop_v02.hpp",
+      "sha256": "c4dccf07614bd80af98efaccbf1a121a708030648b55a58b615f4295785578af"
+    },
+    {
+      "bytes": 12808,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/open_lattice_field_v02.hpp",
+      "sha256": "58438162e1744a6853736c7bd5d13f8c37188dfd00b77780f6d3d9acd7d8de3d"
+    },
+    {
+      "bytes": 8322,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/p1_engine_abi_draft_v03.hpp",
+      "sha256": "ed9f0ca260fa0fee7f162296589cbd8399219385e29b1224022110b1e762674b"
+    },
+    {
+      "bytes": 4017,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/p1_numeric_core_v01.hpp",
+      "sha256": "ef8145d10189914ac76f4e8ca16249342590b6d1e598d1e7f3eb27e5c9526e04"
+    },
+    {
+      "bytes": 15489,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/p1_numeric_core_v03.cpp",
+      "sha256": "73f14a024b02a7b56e046ec3f3e0310b296d4e2968fd892deeef76bf4eae0851"
+    },
+    {
+      "bytes": 14517,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/p3_compact_monotone_fv_v01.hpp",
+      "sha256": "45676c88a195deb5b460a0a38960cd801ec083d02302604ced0e03bda00c542e"
+    },
+    {
+      "bytes": 5119,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/periodic_fft_fftw.hpp",
+      "sha256": "9905699eeddfd74f1e58283d8a0522a79298f24b2c25741fca0a88b3c9204d6f"
+    },
+    {
+      "bytes": 2032,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/planar_readout_reference_v01.hpp",
+      "sha256": "794ba86b41ce7965db77f26dff69daacde57f58cfc87b903b6c6769e1d430921"
+    },
+    {
+      "bytes": 121881,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/pocketfft_double_v01.h",
+      "sha256": "31a8c5dc9b58ce33b60d6af6bfadcce0a8321d3cae5c76034a37fda21a043c69"
+    },
+    {
+      "bytes": 6549,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/positive_advection_v02.hpp",
+      "sha256": "da9ed710c9547c836354fc855d8dded35886dfcc227176f241084ee7b499aae3"
+    },
+    {
+      "bytes": 6517,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/positive_midpoint_v02.hpp",
+      "sha256": "998f53363c0ff6d7c3ef8dab32dec962fdba4db67c5f1c65def500e9b78e9017"
+    },
+    {
+      "bytes": 10029,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/r05_resampling_precheck_v01.hpp",
+      "sha256": "db7a6029317d9a38c19c42fd494db78126bc5ce6051869b08c8c63ef920f1386"
+    },
+    {
+      "bytes": 2388,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/r06_compact_policy_v01.hpp",
+      "sha256": "c88a7cab3e01415e14de5a743432fe52f781274402b851ce1455b3231be7d7aa"
+    },
+    {
+      "bytes": 6706,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/r06_compact_tail_precheck_v01.hpp",
+      "sha256": "faab37a00b3dd996a2d7316c655151c2ecaca476acdfd9f83f38a3fd4d72ea57"
+    },
+    {
+      "bytes": 6777,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/r09_coupled_cold_precheck_v01.hpp",
+      "sha256": "41c612218cec2966cda7bb54ce114acca3e77d9d389d9ad4f29c082fae53599c"
+    },
+    {
+      "bytes": 19682,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/r09_engine_full_tensor_methods.inc",
+      "sha256": "741ae4cbbbb1182703013132162b904381280bb5783b91aee04abea6712f7832"
+    },
+    {
+      "bytes": 3433,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/raw_json_v01.hpp",
+      "sha256": "e108d6e7d7b406fb482d839e2fabb2e0b064b91a0e9bebc8e5088c60c5c67982"
+    },
+    {
+      "bytes": 58511,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/sgrp_fast_cli_v01.cpp",
+      "sha256": "5e677cc2f4f80a4d0477766e4062f5a03f015e7928aec9a807e0b6782bd9bd80"
+    },
+    {
+      "bytes": 61031,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/sgrp_fast_engine_v01.cpp",
+      "sha256": "7eef3e036e8c02c5d4732919621a1da264ebe3973895642fd0d66207ee50ff54"
+    },
+    {
+      "bytes": 17549,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/structured_advection.hpp",
+      "sha256": "bb382680d89690cfb3567ccae9d4afc2215ab0f31a0b3e8311a43cc3ad7b047a"
+    },
+    {
+      "bytes": 34518,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/structured_midpoint.hpp",
+      "sha256": "5f5c0920273905dfc424457db80ecfa0b71db1c9eaeb951cc50ee867777990ec"
+    },
+    {
+      "bytes": 335,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/tail_ess_policy_v02.hpp",
+      "sha256": "80753834a227a434beb6ce212a4a402dddb12ff3c7745c81d447409fd3dd84b5"
+    },
+    {
+      "bytes": 7473,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/vendor/k31_artifact.hh",
+      "sha256": "7c54c85a10a47b75fc4c6043208452550614d50370d149dc8c687b3096d4140d"
+    },
+    {
+      "bytes": 16632,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/vendor/k31_joint.hh",
+      "sha256": "5cb6789e038493d31a59819a098b336e70b151cf6f1fa05dbf03c488f574d435"
+    },
+    {
+      "bytes": 303,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/workspace_equivalence_v01.hpp",
+      "sha256": "006c6b699b8f1fa605b866b03246a0ff7c6f12e17898bd69c800769726f77a12"
+    },
+    {
+      "bytes": 18072,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/xyz_full_tensor_transport_v01.cpp",
+      "sha256": "64d70220ef811bafdba3dea91eb59ac559bcd8e3fddeffd9ad89137bf7c52493"
+    },
+    {
+      "bytes": 2367,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/xyz_full_tensor_transport_v01.hpp",
+      "sha256": "c94e4557728d939ded0e0124d0e93a41f59e6416f5757559d1fa345ad9f92ef0"
+    },
+    {
+      "bytes": 10572,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_releases/avalanche_3d_v2_dev/v2c_source/xyz_ion_centre_cache_v01.hpp",
+      "sha256": "31abc9de3d99f5820d155def99895aa99d1c42f6aa2363aaa8959947d6b65f6d"
+    }
+  ]
+}

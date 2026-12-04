@@ -1,0 +1,105 @@
+{
+  "compact_cohorts": {
+    "inclined": 20000,
+    "vertical": 5000
+  },
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "covered_rows": 180,
+  "exact_all_summary_data": true,
+  "exact_csv": true,
+  "excluded_volatile_fields": [
+    "reduction_wall_s"
+  ],
+  "full_csv_reference": {
+    "bytes": 96407,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v2_cosmic/CALIBRATION_V2_SWEEP.csv",
+    "sha256": "0da136a263bd40640e4eb96926aa6dee688556a4e53654e6f44cc4c11d9fee16"
+  },
+  "full_csv_regenerated": {
+    "bytes": 96407,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/v2_compat_regression/CALIBRATION_V2_SWEEP.csv",
+    "sha256": "0da136a263bd40640e4eb96926aa6dee688556a4e53654e6f44cc4c11d9fee16"
+  },
+  "full_summary_reference": {
+    "bytes": 1701269,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v2_cosmic/CALIBRATION_V2_SUMMARY.json",
+    "sha256": "040433ff2dadefe8b0c7e25c4e3f74905204bce7bdbbafde5e8ae1572760435f"
+  },
+  "independent_audit_receipt": null,
+  "passed": true,
+  "physical_universal_accuracy_qualified": false,
+  "r43_lab_anomaly_fully_explained": false,
+  "raw_cache_index": {
+    "bytes": 121130,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v2_cosmic/V2_WAVEFORM_CACHE_INDEX.json",
+    "sha256": "01f5a12d39327036508ce01e2bc7729e9ab2f6e4ffae4c8ecf4e5d5e486ac29d"
+  },
+  "raw_prefix": [
+    {
+      "events": 5000,
+      "exact_fields": [
+        "obs",
+        "noise",
+        "peak",
+        "integral",
+        "id",
+        "x",
+        "z",
+        "theta_rad",
+        "phi_rad"
+      ],
+      "match": "r_43",
+      "settings": 9
+    },
+    {
+      "events": 5000,
+      "exact_fields": [
+        "obs",
+        "noise",
+        "peak",
+        "integral",
+        "id",
+        "x",
+        "z",
+        "theta_rad",
+        "phi_rad"
+      ],
+      "match": "r_100",
+      "settings": 9
+    },
+    {
+      "events": 5000,
+      "exact_fields": [
+        "obs",
+        "noise",
+        "peak",
+        "integral",
+        "id",
+        "x",
+        "z",
+        "theta_rad",
+        "phi_rad"
+      ],
+      "match": "r_200",
+      "settings": 9
+    },
+    {
+      "events": 5000,
+      "exact_fields": [
+        "obs",
+        "noise",
+        "peak",
+        "integral",
+        "id",
+        "x",
+        "z",
+        "theta_rad",
+        "phi_rad"
+      ],
+      "match": "r_inf",
+      "settings": 9
+    }
+  ],
+  "regression_runtime": "vendored byte-identical v2 Tanner modules under Python -E -S -B",
+  "science_complete": false
+}

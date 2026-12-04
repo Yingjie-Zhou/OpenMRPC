@@ -1,0 +1,282 @@
+{
+  "G10S_v3": {
+    "config": {
+      "arm": 0,
+      "base_gap": 1900.0,
+      "contact": 1,
+      "guard_s": 1e-07,
+      "local_enabled": 1,
+      "low_end_k": 7540.0,
+      "low_start_k": 1885.0,
+      "lx": 0.2,
+      "lz": 0.2,
+      "max_step_s": 0.25,
+      "near_merge_s": 0.001,
+      "nx": 512,
+      "nz": 512,
+      "reservoir_capacity": 100000,
+      "reservoir_seed": 94468052413,
+      "rho": 10000000000.0,
+      "selection_seed": 71280723510931
+    },
+    "epoch_s": 4.9999999999999996e-05,
+    "policy": {
+      "beam": "jam2_diag_grad",
+      "beamoff_s": 20.0,
+      "case": "g10s",
+      "cooperative_wall_s": 25200.0,
+      "duration_ms": 2000,
+      "events": 80000000,
+      "grid": 512,
+      "horizon_s": 2.0,
+      "length_m": 0.2,
+      "login_fixture": false,
+      "maps_ms": [
+        10,
+        50,
+        100,
+        250,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "mode": "RESERVOIR_AND_SUMMARY",
+      "period": 10000000,
+      "record_chain": false,
+      "reservoir_capacity": 100000,
+      "seeds": [
+        2103214541,
+        4432956184,
+        71280723510931,
+        94468052413
+      ]
+    },
+    "qualified_trial_control": {
+      "bytes": 12750,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_trial4_80m/G10S_v3/CONTROL.json",
+      "sha256": "0ca780a9d9abb4270f4ee764b55062ce2a73c72f92e70c02310563ed16c2bcc0"
+    },
+    "source": {
+      "bytes": 10676,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/runtime_sources/10000000000/manifest.json",
+      "sha256": "5307a1dfbf487979753fb131179cb2892ca0817a173ade0ab534b29a18a1a4ec"
+    },
+    "train_palette": {
+      "bytes": 120960,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/train_palette.bin",
+      "sha256": "5cb9397b6f102627bdfca5c8310074c42bbf654e89cc5757cf48682ce742f71c"
+    },
+    "width_channels": 3
+  },
+  "G8S_v3": {
+    "config": {
+      "arm": 0,
+      "base_gap": 1900.0,
+      "contact": 1,
+      "guard_s": 1e-07,
+      "local_enabled": 1,
+      "low_end_k": 7540.0,
+      "low_start_k": 1885.0,
+      "lx": 0.2,
+      "lz": 0.2,
+      "max_step_s": 0.25,
+      "near_merge_s": 0.001,
+      "nx": 512,
+      "nz": 512,
+      "reservoir_capacity": 100000,
+      "reservoir_seed": 94468052413,
+      "rho": 100000000.0,
+      "selection_seed": 71280723510931
+    },
+    "epoch_s": 2.4999999999999998e-05,
+    "policy": {
+      "beam": "jam2_diag_grad",
+      "beamoff_s": 20.0,
+      "case": "g8s",
+      "cooperative_wall_s": 25200.0,
+      "duration_ms": 2000,
+      "events": 80000000,
+      "grid": 512,
+      "horizon_s": 2.0,
+      "length_m": 0.2,
+      "login_fixture": false,
+      "maps_ms": [
+        10,
+        50,
+        100,
+        250,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "mode": "RESERVOIR_AND_SUMMARY",
+      "period": 10000000,
+      "record_chain": false,
+      "reservoir_capacity": 100000,
+      "seeds": [
+        2103214541,
+        4432956184,
+        71280723510931,
+        94468052413
+      ]
+    },
+    "qualified_trial_control": {
+      "bytes": 12721,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_trial4_80m/G8S_v3/CONTROL.json",
+      "sha256": "a7937a8c1bf01a3b1f161a5bcc35bca446537161113407c0e25acaf4132b1c11"
+    },
+    "source": {
+      "bytes": 10606,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/runtime_sources/100000000/manifest.json",
+      "sha256": "99ffd70ae15c8847d93041a46b4cf47feb8c625e2a2a0080ee75cd39aa186015"
+    },
+    "train_palette": {
+      "bytes": 120960,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/train_palette.bin",
+      "sha256": "5cb9397b6f102627bdfca5c8310074c42bbf654e89cc5757cf48682ce742f71c"
+    },
+    "width_channels": 3
+  },
+  "R1_v3": {
+    "config": {
+      "arm": 0,
+      "base_gap": 1900.0,
+      "contact": 2,
+      "guard_s": 1e-07,
+      "local_enabled": 1,
+      "low_end_k": 7540.0,
+      "low_start_k": 1885.0,
+      "lx": 0.2,
+      "lz": 0.2,
+      "max_step_s": 0.25,
+      "near_merge_s": 0.001,
+      "nx": 512,
+      "nz": 512,
+      "reservoir_capacity": 100000,
+      "reservoir_seed": 94468052413,
+      "rho": 10000000000.0,
+      "selection_seed": 71280723510931
+    },
+    "epoch_s": 5e-05,
+    "policy": {
+      "beam": "uniform",
+      "beamoff_s": 20.0,
+      "case": "r1",
+      "cooperative_wall_s": 25200.0,
+      "duration_ms": 2000,
+      "events": 80000000,
+      "grid": 512,
+      "horizon_s": 2.0,
+      "length_m": 0.2,
+      "login_fixture": false,
+      "maps_ms": [
+        10,
+        50,
+        100,
+        250,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "mode": "RESERVOIR_AND_SUMMARY",
+      "period": 10000000,
+      "record_chain": false,
+      "reservoir_capacity": 100000,
+      "seeds": [
+        2103214541,
+        4432956184,
+        71280723510931,
+        94468052413
+      ]
+    },
+    "qualified_trial_control": {
+      "bytes": 9323,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_trial4_80m/R1_v3/CONTROL.json",
+      "sha256": "e346926c9e3c30456a067a756fae39f23c5cf68227566972e1760874f1447dbe"
+    },
+    "source": {
+      "bytes": 10676,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/runtime_sources/10000000000/manifest.json",
+      "sha256": "5307a1dfbf487979753fb131179cb2892ca0817a173ade0ab534b29a18a1a4ec"
+    },
+    "train_palette": {
+      "bytes": 120960,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/train_palette.bin",
+      "sha256": "5cb9397b6f102627bdfca5c8310074c42bbf654e89cc5757cf48682ce742f71c"
+    },
+    "width_channels": 3
+  },
+  "U6D_v3": {
+    "config": {
+      "arm": 0,
+      "base_gap": 1900.0,
+      "contact": 2,
+      "guard_s": 1e-07,
+      "local_enabled": 1,
+      "low_end_k": 7540.0,
+      "low_start_k": 1885.0,
+      "lx": 0.2,
+      "lz": 0.2,
+      "max_step_s": 0.25,
+      "near_merge_s": 0.001,
+      "nx": 512,
+      "nz": 512,
+      "reservoir_capacity": 100000,
+      "reservoir_seed": 94468052413,
+      "rho": 1000000.0,
+      "selection_seed": 71280723510931
+    },
+    "epoch_s": 9.999999999999999e-06,
+    "policy": {
+      "beam": "uniform",
+      "beamoff_s": 20.0,
+      "case": "u6d",
+      "cooperative_wall_s": 25200.0,
+      "duration_ms": 2000,
+      "events": 80000000,
+      "grid": 512,
+      "horizon_s": 2.0,
+      "length_m": 0.2,
+      "login_fixture": false,
+      "maps_ms": [
+        10,
+        50,
+        100,
+        250,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "mode": "RESERVOIR_AND_SUMMARY",
+      "period": 10000000,
+      "record_chain": false,
+      "reservoir_capacity": 100000,
+      "seeds": [
+        2103214541,
+        4432956184,
+        71280723510931,
+        94468052413
+      ]
+    },
+    "qualified_trial_control": {
+      "bytes": 11332,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_v3_trial4_80m/U6D_v3/CONTROL.json",
+      "sha256": "f1e5ada64dd0b0dcf5ae4d45c2aaff8da9dd996e549f906a600b5c08cd37a27a"
+    },
+    "source": {
+      "bytes": 10545,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/runtime_sources/1000000/manifest.json",
+      "sha256": "ed48fd6b4b0eba20f2f5a51e4370595b2c6c3995928040ad4d0678d901b1dcae"
+    },
+    "train_palette": {
+      "bytes": 120960,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/p2c_step2_verify/train_palette.bin",
+      "sha256": "5cb9397b6f102627bdfca5c8310074c42bbf654e89cc5757cf48682ce742f71c"
+    },
+    "width_channels": 3
+  }
+}

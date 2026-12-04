@@ -1,0 +1,495 @@
+{
+  "actual_matrix": {
+    "G1_G2": {
+      "G1_r_100_rext28_z": {
+        "analog_right_touch_n": 0,
+        "comparators": 3482,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 289,
+        "new_valid_tot_gain": 191,
+        "old_core_ps": 35.21235383162836,
+        "old_valid_tot": 3291,
+        "v31_core_ps": 34.103052546554494,
+        "v31_valid_tot": 3482
+      },
+      "G1_r_100_rext28_zx": {
+        "analog_right_touch_n": 0,
+        "comparators": 3242,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 287,
+        "new_valid_tot_gain": 189,
+        "old_core_ps": 34.7220801699529,
+        "old_valid_tot": 3053,
+        "v31_core_ps": 33.22738937486305,
+        "v31_valid_tot": 3242
+      },
+      "G1_r_200_rext28_z": {
+        "analog_right_touch_n": 7,
+        "comparators": 3550,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 1764,
+        "new_valid_tot_gain": 916,
+        "old_core_ps": 42.36526661342394,
+        "old_valid_tot": 2634,
+        "v31_core_ps": 33.61536443256429,
+        "v31_valid_tot": 3550
+      },
+      "G1_r_200_rext28_zx": {
+        "analog_right_touch_n": 7,
+        "comparators": 3289,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 1734,
+        "new_valid_tot_gain": 891,
+        "old_core_ps": 41.1000445734325,
+        "old_valid_tot": 2398,
+        "v31_core_ps": 33.05752348247318,
+        "v31_valid_tot": 3289
+      },
+      "G1_r_43_rext28_z": {
+        "analog_right_touch_n": 0,
+        "comparators": 3315,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 1,
+        "new_valid_tot_gain": 1,
+        "old_core_ps": 36.21539636198851,
+        "old_valid_tot": 3314,
+        "v31_core_ps": 36.23103640125654,
+        "v31_valid_tot": 3315
+      },
+      "G1_r_43_rext28_zx": {
+        "analog_right_touch_n": 0,
+        "comparators": 3120,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 1,
+        "new_valid_tot_gain": 1,
+        "old_core_ps": 36.07979559070536,
+        "old_valid_tot": 3119,
+        "v31_core_ps": 36.07454459046956,
+        "v31_valid_tot": 3120
+      },
+      "G1_r_inf_rext28_z": {
+        "analog_right_touch_n": 233,
+        "comparators": 3618,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 5019,
+        "new_valid_tot_gain": 1871,
+        "old_core_ps": 71.72366137907399,
+        "old_valid_tot": 1747,
+        "v31_core_ps": 35.076998394035044,
+        "v31_valid_tot": 3618
+      },
+      "G1_r_inf_rext28_zx": {
+        "analog_right_touch_n": 231,
+        "comparators": 3331,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 4835,
+        "new_valid_tot_gain": 1752,
+        "old_core_ps": 69.99065573399452,
+        "old_valid_tot": 1579,
+        "v31_core_ps": 34.1088560089283,
+        "v31_valid_tot": 3331
+      },
+      "G2_r_100_rext50_z": {
+        "analog_right_touch_n": 0,
+        "comparators": 2721,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 77,
+        "new_valid_tot_gain": 61,
+        "old_core_ps": 88.85759598192396,
+        "old_valid_tot": 2658,
+        "v31_core_ps": 88.6086306894519,
+        "v31_valid_tot": 2719
+      },
+      "G2_r_100_rext50_zx": {
+        "analog_right_touch_n": 0,
+        "comparators": 2605,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 77,
+        "new_valid_tot_gain": 61,
+        "old_core_ps": 87.86071046173672,
+        "old_valid_tot": 2542,
+        "v31_core_ps": 84.90647808011025,
+        "v31_valid_tot": 2603
+      },
+      "G2_r_200_rext20_z": {
+        "analog_right_touch_n": 28,
+        "comparators": 3681,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 2579,
+        "new_valid_tot_gain": 948,
+        "old_core_ps": 37.94356328879178,
+        "old_valid_tot": 2733,
+        "v31_core_ps": 26.696941079716023,
+        "v31_valid_tot": 3681
+      },
+      "G2_r_200_rext20_zx": {
+        "analog_right_touch_n": 28,
+        "comparators": 3359,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 2519,
+        "new_valid_tot_gain": 906,
+        "old_core_ps": 36.786980322384416,
+        "old_valid_tot": 2453,
+        "v31_core_ps": 26.217221525656313,
+        "v31_valid_tot": 3359
+      },
+      "G2_r_200_rext28_z": {
+        "analog_right_touch_n": 7,
+        "comparators": 3550,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 1764,
+        "new_valid_tot_gain": 916,
+        "old_core_ps": 42.36526661342394,
+        "old_valid_tot": 2634,
+        "v31_core_ps": 33.61536443256429,
+        "v31_valid_tot": 3550
+      },
+      "G2_r_200_rext28_zx": {
+        "analog_right_touch_n": 7,
+        "comparators": 3289,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 1734,
+        "new_valid_tot_gain": 891,
+        "old_core_ps": 41.1000445734325,
+        "old_valid_tot": 2398,
+        "v31_core_ps": 33.05752348247318,
+        "v31_valid_tot": 3289
+      },
+      "G2_r_200_rext35_z": {
+        "analog_right_touch_n": 5,
+        "comparators": 3397,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 1382,
+        "new_valid_tot_gain": 809,
+        "old_core_ps": 51.497485102349785,
+        "old_valid_tot": 2588,
+        "v31_core_ps": 42.4846115418642,
+        "v31_valid_tot": 3397
+      },
+      "G2_r_200_rext35_zx": {
+        "analog_right_touch_n": 5,
+        "comparators": 3179,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 1368,
+        "new_valid_tot_gain": 796,
+        "old_core_ps": 51.058787260964564,
+        "old_valid_tot": 2383,
+        "v31_core_ps": 41.70493187457924,
+        "v31_valid_tot": 3179
+      },
+      "G2_r_200_rext50_z": {
+        "analog_right_touch_n": 4,
+        "comparators": 2961,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 791,
+        "new_valid_tot_gain": 546,
+        "old_core_ps": 95.99501278569433,
+        "old_valid_tot": 2413,
+        "v31_core_ps": 83.5525264067184,
+        "v31_valid_tot": 2959
+      },
+      "G2_r_200_rext50_zx": {
+        "analog_right_touch_n": 4,
+        "comparators": 2826,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 788,
+        "new_valid_tot_gain": 543,
+        "old_core_ps": 95.74755381773072,
+        "old_valid_tot": 2281,
+        "v31_core_ps": 83.77783173291122,
+        "v31_valid_tot": 2824
+      },
+      "G2_r_43_rext50_z": {
+        "analog_right_touch_n": 0,
+        "comparators": 2130,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 9,
+        "new_valid_tot_gain": 0,
+        "old_core_ps": 92.60906963432812,
+        "old_valid_tot": 2128,
+        "v31_core_ps": 91.6642404545972,
+        "v31_valid_tot": 2128
+      },
+      "G2_r_43_rext50_zx": {
+        "analog_right_touch_n": 0,
+        "comparators": 2063,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 9,
+        "new_valid_tot_gain": 0,
+        "old_core_ps": 90.66526236156909,
+        "old_valid_tot": 2061,
+        "v31_core_ps": 90.88113670026222,
+        "v31_valid_tot": 2061
+      },
+      "G2_r_inf_rext50_z": {
+        "analog_right_touch_n": 58,
+        "comparators": 3216,
+        "diagnostic_channel_denominator": 68904,
+        "digital_tot_over_window_n": 3425,
+        "new_valid_tot_gain": 1765,
+        "old_core_ps": 139.77557575532387,
+        "old_valid_tot": 1449,
+        "v31_core_ps": 78.26837332378436,
+        "v31_valid_tot": 3214
+      },
+      "G2_r_inf_rext50_zx": {
+        "analog_right_touch_n": 58,
+        "comparators": 3038,
+        "diagnostic_channel_denominator": 61254,
+        "digital_tot_over_window_n": 3331,
+        "new_valid_tot_gain": 1702,
+        "old_core_ps": 141.65474633836243,
+        "old_valid_tot": 1334,
+        "v31_core_ps": 77.5343579546803,
+        "v31_valid_tot": 3036
+      }
+    },
+    "G5_exact_original_counts": {
+      "per_load": {
+        "r_100": {
+          "z": {
+            "dual_n": 2471,
+            "n": 3828,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 1262
+          },
+          "zx": {
+            "dual_n": 2382,
+            "n": 3403,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 1217
+          }
+        },
+        "r_200": {
+          "z": {
+            "dual_n": 2705,
+            "n": 3828,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 1357
+          },
+          "zx": {
+            "dual_n": 2590,
+            "n": 3403,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 1299
+          }
+        },
+        "r_43": {
+          "z": {
+            "dual_n": 1885,
+            "n": 3828,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 960
+          },
+          "zx": {
+            "dual_n": 1828,
+            "n": 3403,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 930
+          }
+        },
+        "r_inf": {
+          "z": {
+            "dual_n": 2954,
+            "n": 3828,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 1246
+          },
+          "zx": {
+            "dual_n": 2819,
+            "n": 3403,
+            "noise_only_dual_n": 0,
+            "test_odd_tot_valid_n": 1186
+          }
+        }
+      },
+      "scope": "direct original event-ID paired compact record count and noise-only and signal threshold flags",
+      "signed_source": {
+        "bytes": 2452,
+        "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v2_cosmic/production_v3/production/segments/group_0/inclined/observations/ELECTRONICS_OBSERVATIONS.json",
+        "sha256": "5291eeba1c319ffa21f612e54214177dc0b4ea51958fa4ab94ebcf5a145f8b15"
+      }
+    },
+    "active_ruling": {
+      "bytes": 13781,
+      "mode": 420,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/RULING_ACTIVE.md",
+      "sha256": "1ae3bfaae9404a1768af0ae09e92172a47b7d5d236c1d3d0c6b67231cf8cc6c6"
+    },
+    "csv": {
+      "bytes": 20344,
+      "mode": 384,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/SUMMARY_V3_1_LU_NINO.csv",
+      "sha256": "adfe071a23ee004da48ec03b31b553308afd3c4b7d45245aa9e79e14053ffa8e"
+    },
+    "exact_case_count": 21,
+    "exact_csv_rows": 42,
+    "exact_sample_input_coverage": {
+      "bytes": 8983,
+      "mode": 420,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/workf/FROZEN_V2_RAW_COVERAGE_READBACK.json",
+      "sha256": "cde7a8c08aa49888b3a6bf8eb64c52aa911bb25a65c15f1425e6ae8feeda2426"
+    },
+    "prior_v3_summary": {
+      "bytes": 3546606,
+      "mode": 384,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_verify/SUMMARY_V3_LU_NINO.json",
+      "sha256": "e49b726ff4982de63f235d2b06877cfd9038e71ac65588fd240f226e97bedbc0"
+    },
+    "selected_denominators": {
+      "z": 3828,
+      "zx": 3403
+    },
+    "summary": {
+      "bytes": 1764993,
+      "mode": 384,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/SUMMARY_V3_1_LU_NINO.json",
+      "sha256": "c07c539d88165c01cd52ae8824ba4cd3dbad8c3a2dae2a71d7bc3cc6330a1c31"
+    }
+  },
+  "archived_v2_strict_replay": {
+    "full_v2_reduced_summary": {
+      "bytes": 1701270,
+      "mode": 420,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/v2_compat_regression/CALIBRATION_V2_SUMMARY.json",
+      "sha256": "0007a481f3a0b08c0eaf2b044bf35159a223d2cc356ef977dd8b8e16cbe4a294"
+    },
+    "prior_source_summary": {
+      "bytes": 1701269,
+      "mode": 420,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v2_cosmic/CALIBRATION_V2_SUMMARY.json",
+      "sha256": "040433ff2dadefe8b0c7e25c4e3f74905204bce7bdbbafde5e8ae1572760435f"
+    },
+    "strict_regression": {
+      "bytes": 2685,
+      "mode": 384,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/V2_STRICT_REGRESSION.json",
+      "sha256": "dbc4df17afe23fbf03e1c95301bb9e155abf9811eedab5089daedfa52a995281"
+    }
+  },
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "files": {
+    "apparent_bytes": 5351710,
+    "max_single_file_bytes": 1764993,
+    "regular_files_pre_final_signature": 46
+  },
+  "full_20000_raw_replayed": false,
+  "holdout_waveform_reads": 0,
+  "immutable_originals": {
+    "bytes": 4059,
+    "mode": 420,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/workf/V3_1_FROZEN_INPUT_FINAL_READBACK.json",
+    "sha256": "412d07692b2ad24cfd480aa69f93e4fe2cd52529a6dcae65f2b59c5ee708cfd1"
+  },
+  "independent_analog_digital_probes": {
+    "bytes": 13190,
+    "mode": 420,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/workf/V3_1_INDEPENDENT_ANALOG_DIGITAL_WAVEFORM_PROBES.json",
+    "sha256": "1eb9a83c020284b415b6dfcfcc682131f7703e6286c6c7877a88c22d11aa838e"
+  },
+  "native_solver_reruns": 0,
+  "no_right_based_tot_discard_qualified": true,
+  "numeric_patch_source_scope": {
+    "bytes": 4371,
+    "mode": 420,
+    "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/workf/V3_1_INDEPENDENT_PATCH_STATIC_SCOPE.json",
+    "sha256": "cc667e70f97828722e1b2d3c9ffba74dc2d6bea4ffbc69212e66548712a2973d"
+  },
+  "passed": true,
+  "physical_universal_accuracy_qualified": false,
+  "production_imports": 0,
+  "r43_lab_anomaly_fully_explained": false,
+  "right_touch_is_analog_width_lower_bound": true,
+  "schema": "MRPC_SIGNALS_V3_1_4STACK_LU_NINO_INDEPENDENT",
+  "science_complete": false,
+  "scope": "21 case matrix with complete 5,000 common archived waveform IDs; independently reconstructed fixed probes at five unique G1/G2 settings; full matrix and declared diagnostic denominators verified.",
+  "scope_limit": "Standalone synthetic behavior checks and raw representative samples support bounded engineering qualification; the complete waveform-channel tally is reported by the production replay, not reconstructed by Work F.",
+  "terminal": {
+    "actual_bare_parent": {
+      "AllocCPUS": "1",
+      "AllocTRES": "billing=1,cpu=1,mem=4G,node=1",
+      "CPUTimeRAW": "287",
+      "DerivedExitCode": "0:0",
+      "ElapsedRaw": "287",
+      "ExitCode": "0:0",
+      "JobIDRaw": "909404",
+      "JobName": "signals4_lu_v31",
+      "MaxRSS": "",
+      "NodeList": "comput6",
+      "Partition": "comput",
+      "State": "COMPLETED",
+      "TotalCPU": "04:43.426"
+    },
+    "actual_step_rows_not_billed_again": [
+      {
+        "AllocCPUS": "1",
+        "AllocTRES": "cpu=1,mem=4G,node=1",
+        "CPUTimeRAW": "287",
+        "DerivedExitCode": "",
+        "ElapsedRaw": "287",
+        "ExitCode": "0:0",
+        "JobIDRaw": "909404.batch",
+        "JobName": "batch",
+        "MaxRSS": "1368K",
+        "NodeList": "comput6",
+        "Partition": "",
+        "State": "COMPLETED",
+        "TotalCPU": "00:00.052"
+      },
+      {
+        "AllocCPUS": "1",
+        "AllocTRES": "billing=1,cpu=1,mem=4G,node=1",
+        "CPUTimeRAW": "287",
+        "DerivedExitCode": "",
+        "ElapsedRaw": "287",
+        "ExitCode": "0:0",
+        "JobIDRaw": "909404.extern",
+        "JobName": "extern",
+        "MaxRSS": "928K",
+        "NodeList": "comput6",
+        "Partition": "",
+        "State": "COMPLETED",
+        "TotalCPU": "00:00:00"
+      },
+      {
+        "AllocCPUS": "1",
+        "AllocTRES": "cpu=1,mem=4G,node=1",
+        "CPUTimeRAW": "286",
+        "DerivedExitCode": "",
+        "ElapsedRaw": "286",
+        "ExitCode": "0:0",
+        "JobIDRaw": "909404.0",
+        "JobName": "python3",
+        "MaxRSS": "1100K",
+        "NodeList": "comput6",
+        "Partition": "",
+        "State": "COMPLETED",
+        "TotalCPU": "04:43.373"
+      }
+    ],
+    "author_ledger": {
+      "bytes": 3082,
+      "mode": 384,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/BARE_SACCT_LEDGER.json",
+      "sha256": "f227ec59b1ffd2170646a655dc0091925701e9d5e3288025b562dfb54efbbb4c"
+    },
+    "cleanup": {
+      "bytes": 278,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/execution/CLEANUP_909404.json",
+      "sha256": "c801be6299afc652100f57e6f16ef83bea9d050fc03c09fe06e36692e87fb2f2"
+    },
+    "preflight": {
+      "bytes": 5046,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/VALIDATION_PREFLIGHT.json",
+      "sha256": "9a1bb055eb8b70811355f23b61e1628e55da9a6786a4ebaa418afd113316f020"
+    },
+    "submission": {
+      "bytes": 2437,
+      "mode": 384,
+      "path": "/public/home/zhouyingjie/software/macro/MRPCSim/mrpcsim_runs/signals_v3_4stack_v3_1_verify/execution/SUBMISSION.json",
+      "sha256": "55f278da2fbcb866594a4fa868fecad4230f3fb384a93c39b5adc0dbfe04dfbf"
+    },
+    "total_allocation_core_seconds": 287
+  },
+  "workf_new_slurm_jobs": 0
+}
