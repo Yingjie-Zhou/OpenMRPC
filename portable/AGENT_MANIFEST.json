@@ -1,0 +1,178 @@
+{
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "components": {
+    "avalanche": {
+      "commands": [
+        "doctor",
+        "build",
+        "plan",
+        "run",
+        "resume",
+        "publish",
+        "quickstart",
+        "schema",
+        "presets"
+      ],
+      "default_backend": "local",
+      "externally_optional": [
+        "Garfield++",
+        "ROOT"
+      ],
+      "launch": "avalanche_3d_v3/launch.py",
+      "library_index_schema": "AVALANCHE_3D_V3_LIBRARY_V1",
+      "manual": "avalanche_3d_v3/AI_MANUAL.md",
+      "other_backends": [
+        "slurm"
+      ],
+      "run_modes": [
+        "prompt_electron_clear",
+        "full_ion_drift"
+      ]
+    },
+    "signals": {
+      "commands": [
+        "doctor",
+        "verify",
+        "quickstart",
+        "run",
+        "schema",
+        "presets"
+      ],
+      "full_grid_frequency_points": 4097,
+      "full_grid_preset": "itof_4stack_v32",
+      "launch": "signals_v3_4stack/launch.py",
+      "library_binding": "avalanche_v3_library",
+      "manual": "signals_v3_4stack/AI_MANUAL.md"
+    }
+  },
+  "discovery": [
+    [
+      "schema",
+      "--json"
+    ],
+    [
+      "presets",
+      "--json"
+    ]
+  ],
+  "first_run": [
+    {
+      "argv": [
+        "doctor",
+        "--json"
+      ],
+      "readiness": "Probe completion returns exit 0; proceed only if ready=true or take remediation from problems.",
+      "success_fields": [
+        "ready",
+        "runtime",
+        "dependencies",
+        "cxx",
+        "python_version",
+        "python_executable",
+        "cpu_capabilities",
+        "optional_tools",
+        "problems"
+      ]
+    },
+    {
+      "argv": [
+        "deploy",
+        "--build-dir",
+        "{build_dir}",
+        "--json"
+      ],
+      "idempotent": true,
+      "optional": [
+        "--create-venv",
+        "{external_dir}",
+        "--isa",
+        "{auto|avx512|avx2|sse2|portable}"
+      ],
+      "success_fields": [
+        "engine",
+        "python",
+        "build"
+      ]
+    },
+    {
+      "argv": [
+        "quickstart",
+        "--build-dir",
+        "{build_dir}",
+        "--output",
+        "{new_output_dir}",
+        "--json"
+      ],
+      "artifacts": [
+        "QUICKSTART.json",
+        "avalanche/library/LIBRARY_INDEX.json",
+        "signals/SIGNALS_RESULT.json"
+      ],
+      "elapsed_limit_after_deploy_s": 90,
+      "frequency_grid": "demo_fast_grid",
+      "nino_hit_required": false,
+      "success_fields": [
+        "avalanche",
+        "signals",
+        "seconds"
+      ],
+      "threads": 1,
+      "timing": "raw terminal 50% constant fraction after causal flight lower bound"
+    },
+    {
+      "argv": [
+        "verify",
+        "--build-dir",
+        "{build_dir}",
+        "--quickstart-output",
+        "{new_output_dir}",
+        "--json"
+      ],
+      "success_fields": [
+        "engine",
+        "inventory",
+        "quickstart"
+      ]
+    }
+  ],
+  "independent_audit_receipt": null,
+  "invocation": [
+    "python3",
+    "-B",
+    "launch.py"
+  ],
+  "machine_output": {
+    "encoding": "UTF-8",
+    "error_fields": [
+      "status",
+      "code",
+      "cause",
+      "remediation"
+    ],
+    "exit_codes": {
+      "0": "ok",
+      "130": "interrupted",
+      "2": "error"
+    },
+    "option": "--json",
+    "stdout_objects": 1
+  },
+  "manual": "AI_MANUAL.md",
+  "physical_universal_accuracy_qualified": false,
+  "platform": {
+    "arch": "x86_64",
+    "cxx": [
+      "g++ >= 7",
+      "clang++ >= 7"
+    ],
+    "minimum_cpython": "3.6.8",
+    "python_packages": [
+      "numpy",
+      "scipy"
+    ],
+    "system": "Linux"
+  },
+  "revision": 3,
+  "schema": "mrpcsim.agent_manifest.v1",
+  "science_complete": false
+}

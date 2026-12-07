@@ -1,0 +1,102 @@
+{
+  "core/copper.py": {
+    "byte_identical": true,
+    "original": "runtime/legacy_v2/copper.py",
+    "original_sha256": "50a2e71bb767944d8b06a621a977a681ce9a014a7887e91df70b50d4f77b404f"
+  },
+  "core/electronics_lp2.py": {
+    "byte_identical": true,
+    "original": "runtime/electronics_lp2.py",
+    "original_sha256": "61dacdd97f688c75a2f28e6cc4f980763c2047ec555f6b61492d9ef1e7b77b5e"
+  },
+  "core/electronics_lu_nino.py": {
+    "byte_identical": true,
+    "original": "runtime/electronics_lu_nino.py",
+    "original_sha256": "a738155f7c33241e1d1f06bb87dca3f2b1f26c02221aa561cd874fbef33fcaa7"
+  },
+  "core/electronics_phase1b.py": {
+    "byte_identical": true,
+    "original": "runtime/electronics_phase1b.py",
+    "original_sha256": "b22761b58af4b416d955929214402c2a84335d89dbc6dcada6afced63b3b61f0"
+  },
+  "core/electronics_reference.py": {
+    "byte_identical": false,
+    "original": "runtime/electronics_reference.py",
+    "original_sha256": "eaf87f5ea468068348144e209ccb4af3cbff21c196128a97e1da1d4c939a751b"
+  },
+  "core/em4.py": {
+    "byte_identical": false,
+    "original": "runtime/legacy_v2/em4.py",
+    "original_sha256": "b201f218b7f4f87e0cc04be71e9fb69dd68350fa5e1e9c7718282993bfd0657c"
+  },
+  "core/inclined.py": {
+    "byte_identical": false,
+    "original": "runtime/legacy_v2/inclined.py",
+    "original_sha256": "c8c5911e8b9b4b9f43eb23d97cc0410db33407bb5a0a3f606c2c8343d640d9ba"
+  },
+  "core/lead_bergeron.py": {
+    "byte_identical": true,
+    "original": "runtime/lead_bergeron.py",
+    "original_sha256": "94b5015967ec560fe0fc190d21098e29b0c439125f260be652826685343fa051"
+  },
+  "core/lead_line.py": {
+    "byte_identical": true,
+    "original": "runtime/legacy_v2/lead_line.py",
+    "original_sha256": "eb2c8122d7f0dc41d0c146040998a2011f41fccb3f0dd3dddced111b3578250b"
+  },
+  "core/mtl4.py": {
+    "byte_identical": true,
+    "original": "runtime/legacy_v2/mtl4.py",
+    "original_sha256": "690b28405d37720ff542fb25f89879d6a99b882411b1ceeeabce869166d67b7b"
+  },
+  "core/stage2_synthesis.py": {
+    "byte_identical": false,
+    "original": "runtime/legacy_v2/stage2_synthesis.py",
+    "original_sha256": "b9d19b331f4833e271db885814a5b9b0e268d0b71ade6bf8214597f15b5bade6"
+  },
+  "core/tracks.py": {
+    "byte_identical": false,
+    "original": "runtime/legacy_v2/tracks.py",
+    "original_sha256": "4909a6aaa957a5101b4d9460c52689403614dbf70e8a739ed310c9fdcb199003"
+  },
+  "core/tune_electronics.py": {
+    "byte_identical": false,
+    "original": "runtime/tune_electronics.py",
+    "original_sha256": "c5dbe05897cda46dc05b19b85e206d09da646c5150832996a443551b7f30c81a"
+  },
+  "core/twin_pins.py": {
+    "byte_identical": true,
+    "original": "runtime/legacy_v2/twin_pins.py",
+    "original_sha256": "b8e5e278a85446dfabd7b7cb10e7a36fd179435b8af6c7887cbf216ddb41c809"
+  },
+  "core/wave_opt.py": {
+    "byte_identical": false,
+    "original": "opt_zero_risk/wave_opt.py",
+    "original_sha256": "5f0a1fc2fdb34f116235d5da0746aa17cf79b8f2e7755cee88d738c73650abe6"
+  },
+  "detector_config.py": {
+    "byte_identical": false,
+    "original": "runtime/detector_config.py",
+    "original_sha256": "956c8d5bef3bd9d2a10923cdd65da3e8d096dda650e75be208e65ca1ce0a1dfc"
+  },
+  "geometry_compile.py": {
+    "byte_identical": true,
+    "original": "runtime/geometry_compile.py",
+    "original_sha256": "c458ffddc8aedc6d8941d6307d9b145481da7e3789311a37539c56fe8dadda86"
+  },
+  "port_topology.py": {
+    "byte_identical": true,
+    "original": "runtime/port_topology.py",
+    "original_sha256": "83d9a23b59a375680da18b10b8476a0b55bd8a0b00b9d6bf3ffc0ea76dba3eaa"
+  },
+  "presets.py": {
+    "byte_identical": true,
+    "original": "runtime/presets.py",
+    "original_sha256": "0630d76736d626827f3e562ddb5256ccd110a301081fc5b51a121b40b83f0dba"
+  },
+  "source_contract.py": {
+    "byte_identical": false,
+    "original": "runtime/source_contract.py",
+    "original_sha256": "a49ae3826fadd5915c645601f7687c9e2200d6c08c707f211349a7e2c4fbe638"
+  }
+}

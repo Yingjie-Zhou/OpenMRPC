@@ -1,0 +1,530 @@
+{
+  "complete_four_canonical_body_reconstruction_qualified": false,
+  "files": [
+    {
+      "bytes": 3702,
+      "path": "AGENT_MANIFEST.json",
+      "sha256": "682f62e7999785278dc88fc676339f7a163149ab32dcbc7455c5964ac7b07ea5"
+    },
+    {
+      "bytes": 6139,
+      "path": "AI_MANUAL.md",
+      "sha256": "a287c1adcabdd95dd52908762f52aa80196e881fc12ad858bfb234db226557d4"
+    },
+    {
+      "bytes": 4675,
+      "path": "avalanche_3d_v3/AI_MANUAL.md",
+      "sha256": "5171fabeed3c972eea311e28b459e1ae49f9f3721f3ac66028839845f82d3386"
+    },
+    {
+      "bytes": 15263,
+      "path": "avalanche_3d_v3/avalanche_config.py",
+      "sha256": "77681d3ad1e52f28ee22a6c7ec204255ee63eea27eb57258cca81a90834ad8df"
+    },
+    {
+      "bytes": 37628,
+      "path": "avalanche_3d_v3/campaign_runner.py",
+      "sha256": "be3230272cd6cd5e113dfd199224f38ce1eb9fa592cbefac57e44803033ca509"
+    },
+    {
+      "bytes": 831,
+      "path": "avalanche_3d_v3/fixtures/PRIMARY_FIXTURES.json",
+      "sha256": "a715d68e2d726fbd916de4b3d02a11df981299f136233885fc90cec8bd708f97"
+    },
+    {
+      "bytes": 4439,
+      "path": "avalanche_3d_v3/fixtures/angle_00.jsonl",
+      "sha256": "ea0090cce61f3326d7100ea33964de0a2d3bd76f0d533cbc1d1c86ab8f7fc906"
+    },
+    {
+      "bytes": 8294,
+      "path": "avalanche_3d_v3/fixtures/angle_20.jsonl",
+      "sha256": "0a07ed3850bac4c243606ded1dca248114844bfe6066a1a202af41262db49b35"
+    },
+    {
+      "bytes": 2575,
+      "path": "avalanche_3d_v3/fixtures/transport/TRANSPORT.json",
+      "sha256": "f77076fb378766c42d19d1259fa84213e14018d5649935c7d5c48c2d99e5ea92"
+    },
+    {
+      "bytes": 1790,
+      "path": "avalanche_3d_v3/fixtures/transport/channels.tsv.gz",
+      "sha256": "8811fe84120da21319e2f3f4c30def39bd88a981da1a045ee1b3b0893d24c165"
+    },
+    {
+      "bytes": 883,
+      "path": "avalanche_3d_v3/fixtures/transport/descriptions.json.gz",
+      "sha256": "7f838e58f03ee20301360f8b026dfd62ef8560d728f1e21a78b5ef189a82b19b"
+    },
+    {
+      "bytes": 293,
+      "path": "avalanche_3d_v3/fixtures/transport/gases.tsv.gz",
+      "sha256": "8f21f96b650857d8b87d1b1393782f40f81088036375d05ebb788f807db20f19"
+    },
+    {
+      "bytes": 17059,
+      "path": "avalanche_3d_v3/fixtures/transport/joint_coefficients.csv",
+      "sha256": "678715a05c657077f59b78abe7ac3fd105d6a6f2ef7befde79ad1f60824cdda1"
+    },
+    {
+      "bytes": 2264982,
+      "path": "avalanche_3d_v3/fixtures/transport/linear_cdf.bin.gz",
+      "sha256": "16bd594c436191bf15fa49c450ee0cc00c0a8d1e0b1fea0774b22d6e8a44ea83"
+    },
+    {
+      "bytes": 4740,
+      "path": "avalanche_3d_v3/fixtures/transport/linear_cut.bin.gz",
+      "sha256": "4e17f6de0bbeba9d5347d8e92b698d6ed6d5fabe53f5c5f67fe2b0cfeaa0d366"
+    },
+    {
+      "bytes": 552539,
+      "path": "avalanche_3d_v3/fixtures/transport/linear_par.bin.gz",
+      "sha256": "5a6c03cc008cf0522a4db5baa1b16bf4c4d0a5a0cc26ee660a2c94dd1f864e41"
+    },
+    {
+      "bytes": 28762,
+      "path": "avalanche_3d_v3/fixtures/transport/linear_total.bin.gz",
+      "sha256": "1f29e5ada1428493bd503a544fd629c34549b439cdf2e7c52207d90dc8b0540b"
+    },
+    {
+      "bytes": 423,
+      "path": "avalanche_3d_v3/fixtures/transport/meta.tsv.gz",
+      "sha256": "afe76ef8a1615684989a7b2be67a5988dd69c12dc009faa9c7f1df12b2eb635e"
+    },
+    {
+      "bytes": 15964,
+      "path": "avalanche_3d_v3/launch.py",
+      "sha256": "96351a74de538f0d346c7aeee2caefe40401cbbaad20bad69a2980743ca7244c"
+    },
+    {
+      "bytes": 18881,
+      "path": "avalanche_3d_v3/library_contract.py",
+      "sha256": "8d9b6511a77b927cd10b878503be07075ba67561dc0529c0622cfce9f03696bf"
+    },
+    {
+      "bytes": 9645,
+      "path": "avalanche_3d_v3/library_reader.py",
+      "sha256": "d0534259394ff6ff74572c28ebdc0a5854a55b55bec5545b148a30a6d11718bc"
+    },
+    {
+      "bytes": 9991,
+      "path": "avalanche_3d_v3/native/build_portable.py",
+      "sha256": "09caefeebdd4579a07e594fbd9e60179f8002100e9f22ec28ac89f0a32468dd2"
+    },
+    {
+      "bytes": 1612,
+      "path": "avalanche_3d_v3/native/capture.hpp",
+      "sha256": "ef109c02411caf6666576da2a48ccc20b9cb81f483d413649ff4b52ed3b18a54"
+    },
+    {
+      "bytes": 929,
+      "path": "avalanche_3d_v3/native/core/axis_bracket_v02.hpp",
+      "sha256": "6df73c28161508e70ee340ca3d7c5ce33c85be9ae2c98b93a6e0702d20851974"
+    },
+    {
+      "bytes": 17982,
+      "path": "avalanche_3d_v3/native/core/electron_math_v01.cpp",
+      "sha256": "8dfb2b1f3492d9d1233fcb90753265427cad8f794f012857300730d165bdb15e"
+    },
+    {
+      "bytes": 4169,
+      "path": "avalanche_3d_v3/native/core/electron_math_v01.hpp",
+      "sha256": "da63aa0a9aa6cfa67fc8d46955f883948d8d02dcec3ffff619d411553a7026ef"
+    },
+    {
+      "bytes": 34204,
+      "path": "avalanche_3d_v3/native/core/electron_population_v01.cpp",
+      "sha256": "53a843efabc03819256d0f5bb2655d359b3b3d5aba3da18b2f7c392240b203c1"
+    },
+    {
+      "bytes": 7828,
+      "path": "avalanche_3d_v3/native/core/electron_population_v01.hpp",
+      "sha256": "828b505288bf5aa96f075017214a9240ac8e9db75b5768ed3fd882fc9a74700a"
+    },
+    {
+      "bytes": 2979,
+      "path": "avalanche_3d_v3/native/core/evaluation_contract_v02.hpp",
+      "sha256": "c68f38422ae4d3c52f3f0eacb6e6876fbdb3cbc772c6b8e2b7171452b1a9dda7"
+    },
+    {
+      "bytes": 1278,
+      "path": "avalanche_3d_v3/native/core/failure_trace_v01.hpp",
+      "sha256": "0f4dbb6b5cafc59bde57be9b8533bfaa9be82146fa00e45114c39b9b7ea3e9ee"
+    },
+    {
+      "bytes": 19927,
+      "path": "avalanche_3d_v3/native/core/fv_field3d_v01.hpp",
+      "sha256": "045d5e35cd9379e6ee39dfb5afc4f09a45e077c2c740506ea657328e0025ae80"
+    },
+    {
+      "bytes": 11975,
+      "path": "avalanche_3d_v3/native/core/fv_rz_field_v01.hpp",
+      "sha256": "e76f20a4e773790265631dbb7dd8397eb0fb721ae6bd47b2870baad97372e4be"
+    },
+    {
+      "bytes": 4458,
+      "path": "avalanche_3d_v3/native/core/grid_deposition_v01.cpp",
+      "sha256": "5bf68155948295f99f96b80be05fbd1557c173c0b038460412f67443deab54e2"
+    },
+    {
+      "bytes": 1194,
+      "path": "avalanche_3d_v3/native/core/grid_deposition_v01.hpp",
+      "sha256": "5fa5876089a9fc62898d241c9ad9733797d8a8128b013880a0f9157d2a36fc5e"
+    },
+    {
+      "bytes": 2340,
+      "path": "avalanche_3d_v3/native/core/impact_json_v02.hpp",
+      "sha256": "c839a2567c237e8195f170defd0df885413e0cbf492e5f87589d584db8b52eed"
+    },
+    {
+      "bytes": 1799,
+      "path": "avalanche_3d_v3/native/core/ion_field_cache_v01.hpp",
+      "sha256": "713489e279ffe0f8ad999117bec528b7f6b4276114d449a84324b5aa373ced6b"
+    },
+    {
+      "bytes": 8919,
+      "path": "avalanche_3d_v3/native/core/ion_fv_transport_gold_v01.cpp",
+      "sha256": "692f2651fbb227a6d8d025a3ce73484a027deef2b8403204ec7bea7ba676738a"
+    },
+    {
+      "bytes": 20379,
+      "path": "avalanche_3d_v3/native/core/ion_fv_transport_v01.cpp",
+      "sha256": "dcdf8210a838a73a02fe429a38c790f9f4880f397ec66b2f7393a52e60b52260"
+    },
+    {
+      "bytes": 3341,
+      "path": "avalanche_3d_v3/native/core/ion_fv_transport_v01.hpp",
+      "sha256": "ffb9707eeb7cb7bbe4bc77d898005d1057c4662f76bd0865a12228e13bd2eebb"
+    },
+    {
+      "bytes": 4968,
+      "path": "avalanche_3d_v3/native/core/ion_policy_ruling01_v01.cpp",
+      "sha256": "00455aee172f2fb31c00a2b211d8ac5550aff9010ebc9e5dc45a0d6dd4d5256d"
+    },
+    {
+      "bytes": 2263,
+      "path": "avalanche_3d_v3/native/core/ion_policy_ruling01_v01.hpp",
+      "sha256": "a2462379b1255b9db2cb86c127c4ef9e9c8be1228d955a6ea81fca8ccd177ed9"
+    },
+    {
+      "bytes": 4687,
+      "path": "avalanche_3d_v3/native/core/ion_strang_v02.hpp",
+      "sha256": "f8a04e8d05b6afb6853df119237c0d8b444e52d4a4b94639630578e9b5e69532"
+    },
+    {
+      "bytes": 947,
+      "path": "avalanche_3d_v3/native/core/ion_timing_v02.hpp",
+      "sha256": "ff26f4e673a7b596e514d3a133206c25f5504f553fd2447b3104b5acfc1fc95f"
+    },
+    {
+      "bytes": 886,
+      "path": "avalanche_3d_v3/native/core/json_cold_v01.hpp",
+      "sha256": "7ebf5aec65b3e23d7de7a0098ff066215751ee23279ad9d64bb052d979a07bce"
+    },
+    {
+      "bytes": 4515,
+      "path": "avalanche_3d_v3/native/core/limiter_measure_v02.hpp",
+      "sha256": "b08f0155a12a80b78600eadd34b424c8d26b3a10f4a7b0bff4d898c893fcc212"
+    },
+    {
+      "bytes": 4235,
+      "path": "avalanche_3d_v3/native/core/numeric_stop_v02.hpp",
+      "sha256": "c4dccf07614bd80af98efaccbf1a121a708030648b55a58b615f4295785578af"
+    },
+    {
+      "bytes": 12808,
+      "path": "avalanche_3d_v3/native/core/open_lattice_field_v02.hpp",
+      "sha256": "58438162e1744a6853736c7bd5d13f8c37188dfd00b77780f6d3d9acd7d8de3d"
+    },
+    {
+      "bytes": 8322,
+      "path": "avalanche_3d_v3/native/core/p1_engine_abi_draft_v03.hpp",
+      "sha256": "ed9f0ca260fa0fee7f162296589cbd8399219385e29b1224022110b1e762674b"
+    },
+    {
+      "bytes": 4017,
+      "path": "avalanche_3d_v3/native/core/p1_numeric_core_v01.hpp",
+      "sha256": "ef8145d10189914ac76f4e8ca16249342590b6d1e598d1e7f3eb27e5c9526e04"
+    },
+    {
+      "bytes": 15489,
+      "path": "avalanche_3d_v3/native/core/p1_numeric_core_v03.cpp",
+      "sha256": "73f14a024b02a7b56e046ec3f3e0310b296d4e2968fd892deeef76bf4eae0851"
+    },
+    {
+      "bytes": 14517,
+      "path": "avalanche_3d_v3/native/core/p3_compact_monotone_fv_v01.hpp",
+      "sha256": "45676c88a195deb5b460a0a38960cd801ec083d02302604ced0e03bda00c542e"
+    },
+    {
+      "bytes": 5834,
+      "path": "avalanche_3d_v3/native/core/periodic_fft_fftw.hpp",
+      "sha256": "94555630a37b8391ee233c05cfcafd4312da690c29878e5654c047df91fb23dc"
+    },
+    {
+      "bytes": 2030,
+      "path": "avalanche_3d_v3/native/core/planar_readout_reference_v01.hpp",
+      "sha256": "b838d734b326880846031cf2489b1f455642e70e9d3ea758a74da7d77ef1b7e8"
+    },
+    {
+      "bytes": 121881,
+      "path": "avalanche_3d_v3/native/core/pocketfft_double_v01.h",
+      "sha256": "31a8c5dc9b58ce33b60d6af6bfadcce0a8321d3cae5c76034a37fda21a043c69"
+    },
+    {
+      "bytes": 6549,
+      "path": "avalanche_3d_v3/native/core/positive_advection_v02.hpp",
+      "sha256": "da9ed710c9547c836354fc855d8dded35886dfcc227176f241084ee7b499aae3"
+    },
+    {
+      "bytes": 6517,
+      "path": "avalanche_3d_v3/native/core/positive_midpoint_v02.hpp",
+      "sha256": "998f53363c0ff6d7c3ef8dab32dec962fdba4db67c5f1c65def500e9b78e9017"
+    },
+    {
+      "bytes": 10033,
+      "path": "avalanche_3d_v3/native/core/r05_resampling_precheck_v01.hpp",
+      "sha256": "d25e8c805d6ce6a245a20263b23726da719537d38d42ec3868edf794efde6dfa"
+    },
+    {
+      "bytes": 2388,
+      "path": "avalanche_3d_v3/native/core/r06_compact_policy_v01.hpp",
+      "sha256": "c88a7cab3e01415e14de5a743432fe52f781274402b851ce1455b3231be7d7aa"
+    },
+    {
+      "bytes": 6710,
+      "path": "avalanche_3d_v3/native/core/r06_compact_tail_precheck_v01.hpp",
+      "sha256": "2b2e39ab25303cc6c62bdb887a91f1ace4903423184e1aa50c4120bb6f5369d3"
+    },
+    {
+      "bytes": 6777,
+      "path": "avalanche_3d_v3/native/core/r09_coupled_cold_precheck_v01.hpp",
+      "sha256": "41c612218cec2966cda7bb54ce114acca3e77d9d389d9ad4f29c082fae53599c"
+    },
+    {
+      "bytes": 20431,
+      "path": "avalanche_3d_v3/native/core/r09_engine_full_tensor_methods.inc",
+      "sha256": "8a8d56831c356698167903e7be4f4feb289757c0ea60018f6f3c7ccf3f43ca4e"
+    },
+    {
+      "bytes": 3305,
+      "path": "avalanche_3d_v3/native/core/raw_json_v01.hpp",
+      "sha256": "e6e9a7bf3077da8b9dcd1c5187cee175412a40e49dda52d7178e9049153ee597"
+    },
+    {
+      "bytes": 61135,
+      "path": "avalanche_3d_v3/native/core/sgrp_fast_engine_v01.cpp",
+      "sha256": "fd179027bfb6ee3d6696eef8fa2cf295f6d34b478000b1630f806daac47d8ed8"
+    },
+    {
+      "bytes": 17549,
+      "path": "avalanche_3d_v3/native/core/structured_advection.hpp",
+      "sha256": "bb382680d89690cfb3567ccae9d4afc2215ab0f31a0b3e8311a43cc3ad7b047a"
+    },
+    {
+      "bytes": 34914,
+      "path": "avalanche_3d_v3/native/core/structured_midpoint.hpp",
+      "sha256": "688129f8ef3bfddd88a90fd4dd901aceb3e7931f4d07f126ebbc2207385299ac"
+    },
+    {
+      "bytes": 335,
+      "path": "avalanche_3d_v3/native/core/tail_ess_policy_v02.hpp",
+      "sha256": "80753834a227a434beb6ce212a4a402dddb12ff3c7745c81d447409fd3dd84b5"
+    },
+    {
+      "bytes": 7473,
+      "path": "avalanche_3d_v3/native/core/vendor/k31_artifact.hh",
+      "sha256": "7c54c85a10a47b75fc4c6043208452550614d50370d149dc8c687b3096d4140d"
+    },
+    {
+      "bytes": 16632,
+      "path": "avalanche_3d_v3/native/core/vendor/k31_joint.hh",
+      "sha256": "5cb6789e038493d31a59819a098b336e70b151cf6f1fa05dbf03c488f574d435"
+    },
+    {
+      "bytes": 303,
+      "path": "avalanche_3d_v3/native/core/workspace_equivalence_v01.hpp",
+      "sha256": "006c6b699b8f1fa605b866b03246a0ff7c6f12e17898bd69c800769726f77a12"
+    },
+    {
+      "bytes": 18072,
+      "path": "avalanche_3d_v3/native/core/xyz_full_tensor_transport_v01.cpp",
+      "sha256": "64d70220ef811bafdba3dea91eb59ac559bcd8e3fddeffd9ad89137bf7c52493"
+    },
+    {
+      "bytes": 2367,
+      "path": "avalanche_3d_v3/native/core/xyz_full_tensor_transport_v01.hpp",
+      "sha256": "c94e4557728d939ded0e0124d0e93a41f59e6416f5757559d1fa345ad9f92ef0"
+    },
+    {
+      "bytes": 10578,
+      "path": "avalanche_3d_v3/native/core/xyz_ion_centre_cache_v01.hpp",
+      "sha256": "9e219aaead7617130351bc5e616a56e6bd69c5aa08029392e23a89e1714688ca"
+    },
+    {
+      "bytes": 38967,
+      "path": "avalanche_3d_v3/native/driver.cpp",
+      "sha256": "43b196a4af0a0cdd6cc0d65fab452367686b81caa4eaea86ec4d872b328e69cb"
+    },
+    {
+      "bytes": 6053,
+      "path": "avalanche_3d_v3/native/g2_field.cpp",
+      "sha256": "babfd9180ff6188942b4f5d7b8a38b2aaed1e2d06f7a85072087ad03236d2e4b"
+    },
+    {
+      "bytes": 206,
+      "path": "avalanche_3d_v3/native/portable_fs.hpp",
+      "sha256": "f268c93e4fe409603eca90ffb64415c0df01c9c5a1bbb2ce6f460f88bbdce4d0"
+    },
+    {
+      "bytes": 11419,
+      "path": "avalanche_3d_v3/native/portable_json.hpp",
+      "sha256": "c04a23f701d8d360e9a282a29bad38e33c720a76c39b5b65a4f1013fa5ffd0fc"
+    },
+    {
+      "bytes": 4105,
+      "path": "avalanche_3d_v3/native/portable_sha256.hpp",
+      "sha256": "49c5904b459fbdb46149cea314289a3beb9161f8ce6ea45b5e9690aa432c318d"
+    },
+    {
+      "bytes": 10474,
+      "path": "avalanche_3d_v3/primary_pipeline.py",
+      "sha256": "1841db9ffe3915c2254630fea57273e5e116f6a25b503737ddb2b6ac2a5618f7"
+    },
+    {
+      "bytes": 22083,
+      "path": "launch.py",
+      "sha256": "e36c8f7d80a81c0823c3f722920a56c1a9b94a58320c2b1f78e9cc339fc63443"
+    },
+    {
+      "bytes": 7137,
+      "path": "portable_runtime.py",
+      "sha256": "307686b9e70609bb466161df30727edef6608b91edcc85c27b0955263e8d6bdd"
+    },
+    {
+      "bytes": 5006,
+      "path": "signals_v3_4stack/AI_MANUAL.md",
+      "sha256": "8df9ddea25394fea3e5ff11564ad06868e0669aadeb6de9fe52ab4c5563949ea"
+    },
+    {
+      "bytes": 3949,
+      "path": "signals_v3_4stack/SOURCE_LINEAGE.json",
+      "sha256": "dd70720f678c46eb3ff5e53f32e289d27012f3ac2246bc648db14416971c9457"
+    },
+    {
+      "bytes": 6509,
+      "path": "signals_v3_4stack/core/copper.py",
+      "sha256": "50a2e71bb767944d8b06a621a977a681ce9a014a7887e91df70b50d4f77b404f"
+    },
+    {
+      "bytes": 2263,
+      "path": "signals_v3_4stack/core/electronics_lp2.py",
+      "sha256": "61dacdd97f688c75a2f28e6cc4f980763c2047ec555f6b61492d9ef1e7b77b5e"
+    },
+    {
+      "bytes": 23308,
+      "path": "signals_v3_4stack/core/electronics_lu_nino.py",
+      "sha256": "a738155f7c33241e1d1f06bb87dca3f2b1f26c02221aa561cd874fbef33fcaa7"
+    },
+    {
+      "bytes": 14369,
+      "path": "signals_v3_4stack/core/electronics_phase1b.py",
+      "sha256": "b22761b58af4b416d955929214402c2a84335d89dbc6dcada6afced63b3b61f0"
+    },
+    {
+      "bytes": 132,
+      "path": "signals_v3_4stack/core/electronics_reference.py",
+      "sha256": "1a04fc6eb2d32b9c87165344edff9b3b16a8f6b6bb2484cbcca3551f5c7e92e6"
+    },
+    {
+      "bytes": 44400,
+      "path": "signals_v3_4stack/core/em4.py",
+      "sha256": "7416704bfda3f55d3da7d276c6a3d39736046e8b8b8410a4134033899c368358"
+    },
+    {
+      "bytes": 1580,
+      "path": "signals_v3_4stack/core/inclined.py",
+      "sha256": "b8bfd0992464e69fe2f8a2adde0c31f000d9b22e11381e48a99da94882634b96"
+    },
+    {
+      "bytes": 8556,
+      "path": "signals_v3_4stack/core/lead_bergeron.py",
+      "sha256": "94b5015967ec560fe0fc190d21098e29b0c439125f260be652826685343fa051"
+    },
+    {
+      "bytes": 12507,
+      "path": "signals_v3_4stack/core/lead_line.py",
+      "sha256": "eb2c8122d7f0dc41d0c146040998a2011f41fccb3f0dd3dddced111b3578250b"
+    },
+    {
+      "bytes": 24925,
+      "path": "signals_v3_4stack/core/mtl4.py",
+      "sha256": "690b28405d37720ff542fb25f89879d6a99b882411b1ceeeabce869166d67b7b"
+    },
+    {
+      "bytes": 6910,
+      "path": "signals_v3_4stack/core/stage2_synthesis.py",
+      "sha256": "8a971b72bcbb0de385290554d6e8f6e1293ef1d44200b436bb2710f6e88b3c08"
+    },
+    {
+      "bytes": 3234,
+      "path": "signals_v3_4stack/core/tracks.py",
+      "sha256": "4d630e1d3df82edaf800665d98519dadfb7f13346fa9039dfe4b16cf989a181f"
+    },
+    {
+      "bytes": 932,
+      "path": "signals_v3_4stack/core/tune_electronics.py",
+      "sha256": "9ed1a11d4e392f8307dc3bd2160fcea5485d94b1160e970fcebc11da13263506"
+    },
+    {
+      "bytes": 11907,
+      "path": "signals_v3_4stack/core/twin_pins.py",
+      "sha256": "b8e5e278a85446dfabd7b7cb10e7a36fd179435b8af6c7887cbf216ddb41c809"
+    },
+    {
+      "bytes": 17390,
+      "path": "signals_v3_4stack/core/wave_engine.py",
+      "sha256": "658444ba13225e31427d776aed8cd335bd7def6e5d35def0606ce7ec10726f63"
+    },
+    {
+      "bytes": 797,
+      "path": "signals_v3_4stack/core/wave_opt.py",
+      "sha256": "f4075d99613ab65e6967feb3a5c21310063d436c634c7d1305d4b0330844f549"
+    },
+    {
+      "bytes": 27966,
+      "path": "signals_v3_4stack/detector_config.py",
+      "sha256": "f3d4f19699855c57616556b96d07f2ebc400cdfbb6f5e47e0a301f870c5ae864"
+    },
+    {
+      "bytes": 16627,
+      "path": "signals_v3_4stack/geometry_compile.py",
+      "sha256": "c458ffddc8aedc6d8941d6307d9b145481da7e3789311a37539c56fe8dadda86"
+    },
+    {
+      "bytes": 15492,
+      "path": "signals_v3_4stack/launch.py",
+      "sha256": "f5ffb176ba744b534685d26749c77f7f6469a20449b629b1bd6ef1c877c46c88"
+    },
+    {
+      "bytes": 12391,
+      "path": "signals_v3_4stack/port_topology.py",
+      "sha256": "83d9a23b59a375680da18b10b8476a0b55bd8a0b00b9d6bf3ffc0ea76dba3eaa"
+    },
+    {
+      "bytes": 13480,
+      "path": "signals_v3_4stack/presets.py",
+      "sha256": "0630d76736d626827f3e562ddb5256ccd110a301081fc5b51a121b40b83f0dba"
+    },
+    {
+      "bytes": 39394,
+      "path": "signals_v3_4stack/source_contract.py",
+      "sha256": "095b4001b16fa920028d5dd2d61e8f2d07369e2cee45530127e44e4dc60a5ee1"
+    }
+  ],
+  "independent_audit_receipt": null,
+  "physical_universal_accuracy_qualified": false,
+  "schema": "mrpcsim.portable.bundle.v1",
+  "science_complete": false,
+  "source_fixture_bytes": 4008746
+}

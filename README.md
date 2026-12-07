@@ -4,11 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Language](https://img.shields.io/badge/C%2B%2B17%20%7C%20Python%203-00599C.svg)](#repository-structure)
+[![AI Ready](https://img.shields.io/badge/AI--Agent%20Ready-AI__MANUAL.md-8A2BE2.svg)](AI_MANUAL.md)
 [![Docs](https://img.shields.io/badge/Docs-English%20%7C%20%E4%B8%AD%E6%96%87-brightgreen.svg)](README_CN.md)
 
-**[English](README.md) | [简体中文](README_CN.md)**
+**[English](README.md) | [简体中文](README_CN.md) | [Zero-Context AI Manual](AI_MANUAL.md)**
 
-> **OpenMRPC** is a clean, modular, first-principles multi-scale simulation framework for high-rate and multi-stack MRPC timing detectors (developed and benchmarked against the CEE-iTOF 6-gap and 4-stack 24-gap MRPC prototypes). It spans **three coupled physical scales**—from 3D self-consistent avalanche & ion transport, through large-area 2D resistive-plate count-rate field collapse & recovery, to 45-conductor electromagnetic transmission-line readout and experimentally anchored nonlinear NINO front-end electronics.
+> **OpenMRPC** is a clean, modular, first-principles multi-scale simulation framework for high-rate and multi-stack MRPC/RPC timing detectors (developed and benchmarked against the CEE-iTOF 6-gap and 4-stack 24-gap MRPC prototypes). It spans **three coupled physical scales**—from 3D self-consistent avalanche & ion transport, through large-area 2D resistive-plate count-rate field collapse & recovery, to 45-conductor electromagnetic transmission-line readout and experimentally anchored nonlinear NINO front-end electronics.
+>
+> **New in v2.0 ([`portable/`](portable/) & [`AI_MANUAL.md`](AI_MANUAL.md))**:
+> - **Zero-Context AI-Agent-Ready Generic Linux Suite (`mrpcsim_portable_v1`, Rev.4)**: Self-contained `105`-file portable bundle combining **`avalanche_3d_v3`** (arbitrary gap/glass thickness, asymmetric resistive plates & single/double-sided `metal_dirichlet` electrodes, 2D `V × θ` grid sweep with cross-voltage TrackHeed primary reuse, atomic `K`-event checkpointing + `--resume`, header-only PocketFFT with **zero external C++ libraries**) and **`signals_v3_4stack`** (`v3_2` 5-module generic detector config + `0.15/0.57 mm` hardware alignment + `0°–30°` oblique source contract + `2.09×` zero-physical-risk optimization + `20 ns` Bromwich valid window). Verified across 3 Linux toolchains (`GCC 7.5 AVX2`, `GCC 8.5 AVX-512`, `Clang 17 SSE2`, `Python 3.6–3.12`) and 3 rounds of blind zero-context AI deployment testing!
 >
 > *(For the earlier Garfield++/ROOT single-avalanche toolkit, see the separate legacy repository [`Yingjie-Zhou/MRPCSim`](https://github.com/Yingjie-Zhou/MRPCSim).)*
 
@@ -26,21 +30,24 @@ flowchart LR
     A -- "Induced current waveforms" --> C
 ```
 
-| Scale & Directory | Sealed Engine ID | Primary Physics & Numerics | Audited Benchmark Highlight | Detailed Manual |
+| Scale & Directory | Sealed / Verified Engine ID | Primary Physics & Numerics | Audited Benchmark Highlight | Detailed Manual |
 | :--- | :--- | :--- | :--- | :--- |
-| **[`micro/`](micro/)** | `avalanche_3d_v2` (`v2c`) | 3D coupled electron avalanche + space-charge Poisson + finite-volume MUSCL/Strang/Midpoint ion transport (`N=1`), header-only `PocketFFT` | **`12.12×`** vs `v02` / **`9.01×`** vs reference (`max \|ΔQ\| = 0.033%`, `\|ΔR\| = 0.077%`) | [docs/MICRO_AVALANCHE.md](docs/MICRO_AVALANCHE.md) |
+| **[`portable/`](portable/)** *(v2.0 Recommended)* | `mrpcsim_portable_v1` (`avalanche_3d_v3` + `signals_v3_4stack` v3.2/v3.3) | Generic x86-64 Linux self-contained suite with **zero external C++ deps** (header-only PocketFFT), arbitrary gap/asymmetric/metal-Dirichlet 3D avalanche (`V × θ` grid, `K`-checkpoint/`--resume`), 5-module generic MRPC/RPC config, `0°–30°` oblique source contract, `2.09×` zero-risk wave engine & AI-agent JSON CLI | End-to-end `quickstart` **`29–51 s`** across `GCC 7.5/8.5` & `Clang 17` (`Python 3.6–3.12`); `0.15/0.57 mm` dual-board `200 Ω` **`42.20 / 43.40 ps`** vs lab **`42.10 / 43.05 ps`**; `0°–30°` `7×1,000` oblique library + 3-arm readout benchmark | [AI_MANUAL.md](AI_MANUAL.md) / [portable/AI_MANUAL.md](portable/AI_MANUAL.md) |
+| **[`micro/`](micro/)** *(v1.0 Snapshot)* | `avalanche_3d_v2` (`v2c`) | 3D coupled electron avalanche + space-charge Poisson + finite-volume MUSCL/Strang/Midpoint ion transport (`N=1`), header-only `PocketFFT` | **`12.12×`** vs `v02` / **`9.01×`** vs reference (`max \|ΔQ\| = 0.033%`, `\|ΔR\| = 0.077%`) | [docs/MICRO_AVALANCHE.md](docs/MICRO_AVALANCHE.md) |
 | **[`macro/`](macro/)** | `p2c_large_v3` (`S2b`) | Large-area `200×200 mm` resistive-glass + `1 MΩ/□` graphite-layer 2D RC/modal field collapse (`10⁵–10¹⁰ Ω·m`), beam-on transient & 20 s recovery, `FFTW3f` Makhoul | **`2.112×`** vs `v2` on `4×80M` MIPs (`-36.8%` RSS, `-45.8%` checkpoint, diff `≤ 0.020 pp / ≤ 0.143 ps`); identifies **`10⁸ Ω·m`** optimal sweet spot (`91.05% / 26.71 ps`) | [docs/MACRO_COUNTRATE.md](docs/MACRO_COUNTRATE.md) |
-| **[`readout/`](readout/)** | `signals_v3_4stack_v3_1` | 4-Stack 24-gap 5-PCB **45-conductor** edge-aligned Galerkin EM + Riegler graphite shielding + causal `35 µm` Cu skin impedance + 3D inclined tracks (`θ ≤ 30°`) + Lu-thesis nonlinear NINO (`Z_in(V; R_ext)`, `L_pin/C_pad`, log TOT, uncensored digital width) + `max_tot` & adaptive CDF slewing | Zero-free-parameter match to lab TDR **`30.8 Ω`**, **`1.581×10⁸ m/s`**, **`200 Ω`** global optimum (`33.06 ps`), **`R_ext 28→50 Ω` `2.53×`** degradation (`33.06→83.78 ps`), and **`max_tot` > `earliest`** (`33.06 vs 34.03 ps`) | [docs/READOUT_4STACK_NINO.md](docs/READOUT_4STACK_NINO.md) |
+| **[`readout/`](readout/)** *(v1.0 Snapshot)* | `signals_v3_4stack_v3_1` | 4-Stack 24-gap 5-PCB **45-conductor** edge-aligned Galerkin EM + Riegler graphite shielding + causal `35 µm` Cu skin impedance + 3D inclined tracks (`θ ≤ 30°`) + Lu-thesis nonlinear NINO (`Z_in(V; R_ext)`, `L_pin/C_pad`, log TOT, uncensored digital width) + `max_tot` & adaptive CDF slewing | Zero-free-parameter match to lab TDR **`30.8 Ω`**, **`1.581×10⁸ m/s`**, **`200 Ω`** global optimum (`33.06 ps`), **`R_ext 28→50 Ω` `2.53×`** degradation (`33.06→83.78 ps`), and **`max_tot` > `earliest`** (`33.06 vs 34.03 ps`) | [docs/READOUT_4STACK_NINO.md](docs/READOUT_4STACK_NINO.md) |
 
 ---
 
 ## Visual Highlights
 
-| Macro-Scale 5-Decade Scaling (`10⁵–10¹⁰ Ω·m`) | Large-Area `200×200 mm` `JAM2` 2D Maps |
+| Oblique `0°–30°` Single-Gap 3D Avalanche (`7×1,000`, `1900 V`) | `0°–30°` 4-Stack 24-Gap Three-Arm Readout Benchmark (`v3.3`) |
 | :---: | :---: |
-| ![5-Decade Scaling](docs/figures/fig_macro_5decade_scaling.png) | ![JAM2 2D Maps](docs/figures/fig_macro_jam2_2d_maps.png) |
-| **4-Stack 24-Gap 10 ps Reflection Waveforms** | **3D Inclined + Copper Skin vs Real Lab `5700 V` Data** |
-| ![4-Stack Waveforms](docs/figures/fig_readout_4stack_waveforms.png) | ![Lab 5700V vs Sim](docs/figures/fig_readout_lab5700v_vs_sim.png) |
+| ![Oblique Single Gap 0-30](docs/figures/fig_oblique_single_gap_1900v_0to30deg.png) | ![Oblique 4-Stack Benchmark](docs/figures/fig_oblique_signals_v3_0to30deg_benchmark.png) |
+| **Hardware-Aligned `v3.2` vs Real Lab 4-Resistor Benchmark** | **Macro-Scale 5-Decade Scaling (`10⁵–10¹⁰ Ω·m`)** |
+| ![Phase 1E Lab Benchmark](docs/figures/fig_phase1e_sim_vs_lab_4r_benchmark.png) | ![5-Decade Scaling](docs/figures/fig_macro_5decade_scaling.png) |
+| **`200×200 mm` `JAM2` 2D Field Maps** | **4-Stack 24-Gap 10 ps Reflection Waveforms** |
+| ![JAM2 2D Maps](docs/figures/fig_macro_jam2_2d_maps.png) | ![4-Stack Waveforms](docs/figures/fig_readout_4stack_waveforms.png) |
 
 ---
 
@@ -50,7 +57,15 @@ flowchart LR
 OpenMRPC/
 ├── README.md                          # This file (English)
 ├── README_CN.md                       # 简体中文完整说明
+├── AI_MANUAL.md                       # Zero-context AI agent entrypoint
 ├── LICENSE                            # MIT License
+├── portable/                          # v2.0 Self-contained Linux & AI-ready suite (105 files, SHA-pinned)
+│   ├── AI_MANUAL.md                   # Complete AI operations manual
+│   ├── AGENT_MANIFEST.json            # Machine-readable CLI & exit-code manifest
+│   ├── BUNDLE_MANIFEST.json           # 104-file SHA256 integrity manifest
+│   ├── launch.py                      # Unified CLI: doctor | deploy | quickstart | verify | schema | presets
+│   ├── avalanche_3d_v3/               # Configurable 3D avalanche suite (arbitrary gap/asymmetric/metal/V×θ)
+│   └── signals_v3_4stack/             # Generic 5-module MRPC/RPC config + oblique + 2.09x zero-risk engine
 ├── docs/
 │   ├── ARCHITECTURE.md                # Multi-scale coupling, units, ABI & data contracts
 │   ├── MICRO_AVALANCHE.md             # micro/ build, CLI & algorithm manual
@@ -85,7 +100,23 @@ OpenMRPC/
 
 ## Quick Start
 
-### Prerequisites
+### 0. Recommended v2.0 One-Command Generic Linux Deploy & End-to-End Quickstart (`portable/`)
+
+Works on any standard `x86_64` Linux machine (`g++ >= 7` or `clang++ >= 7`, `Python >= 3.6.8`) with **zero external C++ libraries** (header-only PocketFFT bundled):
+
+```bash
+cd portable
+python3 -B launch.py doctor --json
+python3 -B launch.py deploy --create-venv /tmp/openmrpc_venv --build-dir /tmp/openmrpc_build --json
+/tmp/openmrpc_venv/bin/python -B launch.py quickstart \
+    --build-dir /tmp/openmrpc_build --output /tmp/openmrpc_runs/quickstart --json
+/tmp/openmrpc_venv/bin/python -B launch.py verify \
+    --build-dir /tmp/openmrpc_build --quickstart-output /tmp/openmrpc_runs/quickstart --json
+```
+
+See [`AI_MANUAL.md`](AI_MANUAL.md) and [`portable/AI_MANUAL.md`](portable/AI_MANUAL.md) for custom `avalanche_3d_v3` (`V × θ` grids, asymmetric plates, `metal_dirichlet` electrodes) and `signals_v3_4stack` workflows.
+
+### Prerequisites (Legacy `micro/` & `macro/` Standalone Builds)
 - **OS**: Linux (x86-64 recommended for `micro/` and `macro/`; `readout/` is pure Python and runs on Linux, macOS, and Windows).
 - **C++ Toolchain** (for `micro/` and `macro/`): `g++` with C++17 + OpenMP support, `libfftw3` (`double` for `micro/`) & `libfftw3f` (`float` for `macro/`), `libjson-c`, `libcrypto` (OpenSSL).
 - **Python**: Python `3.6.8+` with `numpy >= 1.19` and `scipy`.

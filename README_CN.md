@@ -4,11 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Language](https://img.shields.io/badge/C%2B%2B17%20%7C%20Python%203-00599C.svg)](#仓库目录结构)
+[![AI Ready](https://img.shields.io/badge/AI--Agent%20Ready-AI__MANUAL.md-8A2BE2.svg)](AI_MANUAL.md)
 [![Docs](https://img.shields.io/badge/Docs-English%20%7C%20%E4%B8%AD%E6%96%87-brightgreen.svg)](README.md)
 
-**[English](README.md) | [简体中文](README_CN.md)**
+**[English](README.md) | [简体中文](README_CN.md) | [零上下文 AI 操作手册](AI_MANUAL.md)**
 
-> **OpenMRPC** 是一套简洁、模块化、面向高计数率与多叠层 MRPC 定时探测器的第一性原理多尺度模拟框架（围绕 CEE-iTOF 6 气隙与 4-Stack 24 气隙原型探测器构建并完成独立审计与实验对标）。套件完整打通**三大耦合物理尺度**：微观三维自洽雪崩与离子输运、宏观大面积电阻板高计数率电场压降与恢复、以及 45 导体电磁传输线读出与实测非线性 NINO 前端电子学。
+> **OpenMRPC** 是一套简洁、模块化、面向高计数率与多叠层 MRPC/RPC 定时探测器的第一性原理多尺度模拟框架（围绕 CEE-iTOF 6 气隙与 4-Stack 24 气隙原型探测器构建并完成独立审计与实验对标）。套件完整打通**三大耦合物理尺度**：微观三维自洽雪崩与离子输运、宏观大面积电阻板高计数率电场压降与恢复、以及 45 导体电磁传输线读出与实测非线性 NINO 前端电子学。
+>
+> **v2.0 重大升级（[`portable/`](portable/) 与 [`AI_MANUAL.md`](AI_MANUAL.md)）**：
+> - **通用 Linux 泛化 + 零上下文 AI 自部署套件（`mrpcsim_portable_v1`, Rev.4）**：`105` 文件自包含，整合 **`avalanche_3d_v3`**（任意气隙/玻璃厚度、非对称电阻板与单/双侧金属直贴 `metal_dirichlet` 电极、多电压×多角度二维扫参跨压原初复用、每 `K` 事例原子检查点与 `--resume`、内置单头文件 PocketFFT **零外部 C++ 库依赖**）及 **`signals_v3_4stack`**（`v3_2` 五模块通用探测器配置架构 + `0.15/0.57 mm` 硬件实测对齐 + `0°–30°` 斜入射源合同 + `2.09×` 零物理风险优化 + `20 ns` Bromwich 有效时间窗）。已在 3 套迥异 Linux 工具链（`GCC 7.5 AVX2`、`GCC 8.5 AVX-512`、`Clang 17 SSE2`，`Python 3.6–3.12`）及 3 轮真实零上下文 AI 盲测中全绿验证！
 >
 > *（早期的 Garfield++/ROOT 单雪崩模拟代码位于独立旧仓库 [`Yingjie-Zhou/MRPCSim`](https://github.com/Yingjie-Zhou/MRPCSim)，本仓库为全新多尺度架构。）*
 
@@ -26,21 +30,24 @@ flowchart LR
     A -- "感应电流波形" --> C
 ```
 
-| 尺度与目录 | 封版引擎标识 | 核心物理与数值方法 | 独立审计基准亮点 | 详细手册 |
+| 尺度与目录 | 封版 / 验收引擎标识 | 核心物理与数值方法 | 独立审计基准亮点 | 详细手册 |
 | :--- | :--- | :--- | :--- | :--- |
-| **[`micro/`](micro/)** | `avalanche_3d_v2` (`v2c`) | 三维耦合电子雪崩 + 空间电荷泊松场 + 有限体积 MUSCL/Strang/中点离子输运（`N=1`），内置单头文件 `PocketFFT` | 实测提速 **`12.12×`**（对比 `v02`）/ **`9.01×`**（对比基准），`max \|ΔQ\| = 0.033%`，`\|ΔR\| = 0.077%` | [docs/MICRO_AVALANCHE.md](docs/MICRO_AVALANCHE.md) |
+| **[`portable/`](portable/)** *（v2.0 推荐）* | `mrpcsim_portable_v1`（`avalanche_3d_v3` + `signals_v3_4stack` v3.2/v3.3） | 通用 x86-64 Linux 自包含套件，**零外部 C++ 库依赖**（内置 PocketFFT），支持任意气隙/非对称板/金属 Dirichlet 3D 雪崩（`V × θ` 扫参、`K` 检查点/`--resume`）、五模块通用 MRPC/RPC 配置、`0°–30°` 斜入射合同、`2.09×` 零风险波形引擎与 AI 原生 JSON CLI | 端到端 `quickstart` **`29–51 s`**（`GCC 7.5/8.5` 与 `Clang 17`、`Python 3.6–3.12`）；`0.15/0.57 mm` 双板 `200 Ω` **`42.20 / 43.40 ps`** 吻合实测 **`42.10 / 43.05 ps`**；完成 `0°–30°` `7×1,000` 斜入射库与三臂读出对标 | [AI_MANUAL.md](AI_MANUAL.md) / [portable/AI_MANUAL.md](portable/AI_MANUAL.md) |
+| **[`micro/`](micro/)** *（v1.0 快照）* | `avalanche_3d_v2` (`v2c`) | 三维耦合电子雪崩 + 空间电荷泊松场 + 有限体积 MUSCL/Strang/中点离子输运（`N=1`），内置单头文件 `PocketFFT` | 实测提速 **`12.12×`**（对比 `v02`）/ **`9.01×`**（对比基准），`max \|ΔQ\| = 0.033%`，`\|ΔR\| = 0.077%` | [docs/MICRO_AVALANCHE.md](docs/MICRO_AVALANCHE.md) |
 | **[`macro/`](macro/)** | `p2c_large_v3` (`S2b`) | `200×200 mm` 浮法玻璃 + `1 MΩ/□` 石墨层大面积二维高计数率场压降（`10⁵–10¹⁰ Ω·m`）、束流瞬态与 20 s 撤束恢复、`FFTW3f` Makhoul 变换 | `4×80M` MIPs 实测提速 **`2.112×`**（内存 `-36.8%`、检查点 `-45.8%`，差值 `≤ 0.020 pp / ≤ 0.143 ps`）；定量锁定 **`10⁸ Ω·m`** 最优甜点（`91.05% / 26.71 ps`） | [docs/MACRO_COUNTRATE.md](docs/MACRO_COUNTRATE.md) |
-| **[`readout/`](readout/)** | `signals_v3_4stack_v3_1` | 4-Stack 24 气隙 5-PCB **45 导体**变分 Galerkin EM + Riegler 石墨屏蔽 + 因果 `35 µm` 铜趋肤阻抗 + 3D 倾斜径迹（`θ ≤ 30°`）+ 鲁佳鸣论文实测非线性 NINO（$Z_{\text{in}}(V;R_{\text{ext}})$、`L_pin/C_pad`、无截断对数 TOT）+ `max_tot` 与自适应分箱 CDF Slewing | 零自由参数复现实测 TDR **`30.8 Ω`**、相速 **`1.581×10⁸ m/s`**、**`200 Ω`** 全局最优（`33.06 ps`）、**`R_ext 28→50 Ω` 恶化 `2.53×`**（`33.06→83.78 ps`）以及 **`max_tot` 优于 `earliest`**（`33.06 vs 34.03 ps`） | [docs/READOUT_4STACK_NINO.md](docs/READOUT_4STACK_NINO.md) |
+| **[`readout/`](readout/)** *（v1.0 快照）* | `signals_v3_4stack_v3_1` | 4-Stack 24 气隙 5-PCB **45 导体**变分 Galerkin EM + Riegler 石墨屏蔽 + 因果 `35 µm` 铜趋肤阻抗 + 3D 倾斜径迹（`θ ≤ 30°`）+ 鲁佳鸣论文实测非线性 NINO（$Z_{\text{in}}(V;R_{\text{ext}})$、`L_pin/C_pad`、无截断对数 TOT）+ `max_tot` 与自适应分箱 CDF Slewing | 零自由参数复现实测 TDR **`30.8 Ω`**、相速 **`1.581×10⁸ m/s`**、**`200 Ω`** 全局最优（`33.06 ps`）、**`R_ext 28→50 Ω` 恶化 `2.53×`**（`33.06→83.78 ps`）以及 **`max_tot` 优于 `earliest`**（`33.06 vs 34.03 ps`） | [docs/READOUT_4STACK_NINO.md](docs/READOUT_4STACK_NINO.md) |
 
 ---
 
 ## 代表性物理结果图览
 
-| 宏观五量级体电阻率标度律（`10⁵–10¹⁰ Ω·m`） | `200×200 mm` 大板 `JAM2` 对角束流梯度二维分布 |
+| 斜入射 `0°–30°` 单气隙 3D 雪崩库（`7×1,000`, `1900 V`） | `0°–30°` 4-Stack 24 气隙三臂全波形读出对标（`v3.3`） |
 | :---: | :---: |
-| ![五量级标度律](docs/figures/fig_macro_5decade_scaling.png) | ![JAM2 二维图](docs/figures/fig_macro_jam2_2d_maps.png) |
-| **4-Stack 24 气隙 10 ps 典型多反射波形** | **3D 倾角 + 铜趋肤损耗 vs 实验室 `5700 V` 实测** |
-| ![4-Stack 典型波形](docs/figures/fig_readout_4stack_waveforms.png) | ![5700V 实测对比](docs/figures/fig_readout_lab5700v_vs_sim.png) |
+| ![斜入射单气隙 0-30](docs/figures/fig_oblique_single_gap_1900v_0to30deg.png) | ![斜入射多气隙三臂对标](docs/figures/fig_oblique_signals_v3_0to30deg_benchmark.png) |
+| **硬件对齐 `v3.2` vs 实验室 4 阻值同口径对标** | **宏观五量级体电阻率标度律（`10⁵–10¹⁰ Ω·m`）** |
+| ![Phase 1E 实测对标](docs/figures/fig_phase1e_sim_vs_lab_4r_benchmark.png) | ![五量级标度律](docs/figures/fig_macro_5decade_scaling.png) |
+| **`200×200 mm` 大板 `JAM2` 对角束流二维图** | **4-Stack 24 气隙 10 ps 典型多反射波形** |
+| ![JAM2 二维图](docs/figures/fig_macro_jam2_2d_maps.png) | ![4-Stack 典型波形](docs/figures/fig_readout_4stack_waveforms.png) |
 
 ---
 
@@ -50,7 +57,15 @@ flowchart LR
 OpenMRPC/
 ├── README.md                          # 英文主说明
 ├── README_CN.md                       # 本文件（简体中文主说明）
+├── AI_MANUAL.md                       # 面向零上下文 AI Agent 的根入口手册
 ├── LICENSE                            # MIT 开源协议
+├── portable/                          # v2.0 通用 Linux 泛化自包含套件（105 件，全 SHA256 校验）
+│   ├── AI_MANUAL.md                   # 完整 AI 操作手册
+│   ├── AGENT_MANIFEST.json            # 机器可读 CLI 与退出码清单
+│   ├── BUNDLE_MANIFEST.json           # 104 件 SHA256 完整性清单
+│   ├── launch.py                      # 统一入口：doctor | deploy | quickstart | verify | schema | presets
+│   ├── avalanche_3d_v3/               # 通用 3D 雪崩库套件（任意气隙/非对称/金属 Dirichlet/V×θ 扫参）
+│   └── signals_v3_4stack/             # 五模块通用 MRPC/RPC 配置 + 斜入射合同 + 2.09× 零风险引擎
 ├── docs/
 │   ├── ARCHITECTURE.md                # 三尺度物理耦合、单位/坐标口径与工程不变量
 │   ├── MICRO_AVALANCHE.md             # micro/ 编译、CLI 与三维雪崩算法手册
@@ -85,7 +100,23 @@ OpenMRPC/
 
 ## 快速上手
 
-### 环境依赖
+### 0. 推荐 v2.0 通用 Linux 一键部署与端到端快启（`portable/`）
+
+适用于任意标准 `x86_64` Linux 主机（`g++ >= 7` 或 `clang++ >= 7`，`Python >= 3.6.8`），内置单头文件 PocketFFT **零外部 C++ 库依赖**：
+
+```bash
+cd portable
+python3 -B launch.py doctor --json
+python3 -B launch.py deploy --create-venv /tmp/openmrpc_venv --build-dir /tmp/openmrpc_build --json
+/tmp/openmrpc_venv/bin/python -B launch.py quickstart \
+    --build-dir /tmp/openmrpc_build --output /tmp/openmrpc_runs/quickstart --json
+/tmp/openmrpc_venv/bin/python -B launch.py verify \
+    --build-dir /tmp/openmrpc_build --quickstart-output /tmp/openmrpc_runs/quickstart --json
+```
+
+自定义 `avalanche_3d_v3`（`V × θ` 二维扫参、非对称板、单/双侧金属直贴电极）与 `signals_v3_4stack` 用法详见 [`AI_MANUAL.md`](AI_MANUAL.md) 与 [`portable/AI_MANUAL.md`](portable/AI_MANUAL.md)。
+
+### 环境依赖（旧版 `micro/` 与 `macro/` 独立编译）
 - **操作系统**：Linux（`micro/` 与 `macro/` 推荐 x86-64；`readout/` 为纯 Python，支持 Linux / macOS / Windows）。
 - **C++ 编译环境**（用于 `micro/` 与 `macro/`）：支持 C++17 与 OpenMP 的 `g++`、`libfftw3`（双精度，供 `micro/`）与 `libfftw3f`（单精度，供 `macro/`）、`libjson-c`、`libcrypto`（OpenSSL）。
 - **Python 环境**：Python `3.6.8+`，依赖 `numpy >= 1.19`、`scipy`。
