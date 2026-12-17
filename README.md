@@ -11,8 +11,11 @@
 
 > **OpenMRPC** is a clean, modular, first-principles multi-scale simulation framework for high-rate and multi-stack MRPC/RPC timing detectors (developed and benchmarked against the CEE-iTOF 6-gap and 4-stack 24-gap MRPC prototypes). It spans **three coupled physical scales**—from 3D self-consistent avalanche & ion transport, through large-area 2D resistive-plate count-rate field collapse & recovery, to 45-conductor electromagnetic transmission-line readout and experimentally anchored nonlinear NINO front-end electronics.
 >
-> **New in v2.0 ([`portable/`](portable/) & [`AI_MANUAL.md`](AI_MANUAL.md))**:
-> - **Zero-Context AI-Agent-Ready Generic Linux Suite (`mrpcsim_portable_v1`, Rev.4)**: Self-contained `105`-file portable bundle combining **`avalanche_3d_v3`** (arbitrary gap/glass thickness, asymmetric resistive plates & single/double-sided `metal_dirichlet` electrodes, 2D `V × θ` grid sweep with cross-voltage TrackHeed primary reuse, atomic `K`-event checkpointing + `--resume`, header-only PocketFFT with **zero external C++ libraries**) and **`signals_v3_4stack`** (`v3_2` 5-module generic detector config + `0.15/0.57 mm` hardware alignment + `0°–30°` oblique source contract + `2.09×` zero-physical-risk optimization + `20 ns` Bromwich valid window). Verified across 3 Linux toolchains (`GCC 7.5 AVX2`, `GCC 8.5 AVX-512`, `Clang 17 SSE2`, `Python 3.6–3.12`) and 3 rounds of blind zero-context AI deployment testing!
+> **New in v3.0 ([`portable/`](portable/), [`AI_MANUAL.md`](AI_MANUAL.md) & [`docs/ROUTE_A_VALIDATION_AND_BENCHMARKS.md`](docs/ROUTE_A_VALIDATION_AND_BENCHMARKS.md))**:
+> - **Route A First-Principles Physics & Numerical Upgrades (`portable/`, `AGENT_MANIFEST.json` rev. 4, `105` SHA-pinned files)**:
+>   - **`avalanche_3d_v3`**: Bit-exact explicit ion-drift optimization (`Stage 12B`, `60.51 → 30.55 ms` on sparse sweeps, SHA `02b6e361…`), configurable representative cap (`--rep-cap 2..65536`; `2048/4096` suppresses `14.69 → 2.75 E₀` sparse-grid spikes per `Stage 17 M08`), de-physicalized live-electron numerical guard (`--live-electron-cap`, tagged `NUMERIC_STOP_LIVE_ELECTRON_CAP`, never mislabeled as streamer), topology-consistent `E_ref` / high-side weighting gradient (`M01`), and provenance-only `M10_P03` Penning metadata.
+>   - **`signals_v3_4stack`**: **11 presets** (all 9 legacy v2 presets bit-exact preserved + new FastPrint pressed PCB **`itof_4stack_v12_em6`** with real `0.125 mm × 2` Kapton & `ε_r = 6.589`, and beam-calibrated mass-production **`itof_4stack_v12_qc`** with `0.151 mm` gap, `0.06 mm/stack` air clearance & `ε_r = 6.348` anchored to `268` clean `B=0` beam runs `T425 = 2.6815 ns, v_eff = 158.49 mm/ns`); true **unity-gain (`1.0×`)** RK4 front-ends (**`usenko2018_u18`** default for `v12` presets + opt-in **`itof055_bench_diag`** anchored to `200–2000 fC` mass-production FEE bench with explicit `diagnostic_only=true` & `low_charge_below_200fC_uncalibrated=true`); **`0°–45°`** portable oblique contract (`~97%` cosmic coverage, `50°` rejected).
+> - **Zero External C++ Libraries & AI-Ready**: Header-only PocketFFT bundled; verified across `Python 3.6.8+` (`GCC 7.5/8.5`, `Clang 17`) with machine-readable JSON CLI, `2.09×` zero-risk wave engine, and `20 ns` Bromwich valid window.
 >
 > *(For the earlier Garfield++/ROOT single-avalanche toolkit, see the separate legacy repository [`Yingjie-Zhou/MRPCSim`](https://github.com/Yingjie-Zhou/MRPCSim).)*
 
@@ -32,7 +35,7 @@ flowchart LR
 
 | Scale & Directory | Sealed / Verified Engine ID | Primary Physics & Numerics | Audited Benchmark Highlight | Detailed Manual |
 | :--- | :--- | :--- | :--- | :--- |
-| **[`portable/`](portable/)** *(v2.0 Recommended)* | `mrpcsim_portable_v1` (`avalanche_3d_v3` + `signals_v3_4stack` v3.2/v3.3) | Generic x86-64 Linux self-contained suite with **zero external C++ deps** (header-only PocketFFT), arbitrary gap/asymmetric/metal-Dirichlet 3D avalanche (`V × θ` grid, `K`-checkpoint/`--resume`), 5-module generic MRPC/RPC config, `0°–30°` oblique source contract, `2.09×` zero-risk wave engine & AI-agent JSON CLI | End-to-end `quickstart` **`29–51 s`** across `GCC 7.5/8.5` & `Clang 17` (`Python 3.6–3.12`); `0.15/0.57 mm` dual-board `200 Ω` **`42.20 / 43.40 ps`** vs lab **`42.10 / 43.05 ps`**; `0°–30°` `7×1,000` oblique library + 3-arm readout benchmark | [AI_MANUAL.md](AI_MANUAL.md) / [portable/AI_MANUAL.md](portable/AI_MANUAL.md) |
+| **[`portable/`](portable/)** *(v3.0 Recommended)* | `OpenMRPC v3.0` (`avalanche_3d_v3` + `signals_v3_4stack`, rev. 4) | Generic x86-64 Linux self-contained suite with **zero external C++ deps** (header-only PocketFFT), bit-exact ion-drift speedup, configurable `--rep-cap`/`--live-electron-cap`, FastPrint `itof_4stack_v12_em6` & beam-calibrated `itof_4stack_v12_qc`, `1.0×` `usenko2018_u18` & diagnostic `itof055_bench_diag`, `0°–45°` oblique contract, `2.09×` zero-risk wave engine & AI JSON CLI | End-to-end `quickstart` **`29–51 s`** (`GCC 7.5/8.5`, `Clang 17`, `Python 3.6.8+`); `268`-run beam velocity **`2.6815 ns` (`158.49 mm/ns`)**; 18-pt `ITOF055` RK4 bench parity **`≤ 3.56e-15 ns`**; `11/11` preset round-trips & `9/9` v2 canonical SHA unchanged | [AI_MANUAL.md](AI_MANUAL.md) / [docs/ROUTE_A_VALIDATION_AND_BENCHMARKS.md](docs/ROUTE_A_VALIDATION_AND_BENCHMARKS.md) |
 | **[`micro/`](micro/)** *(v1.0 Snapshot)* | `avalanche_3d_v2` (`v2c`) | 3D coupled electron avalanche + space-charge Poisson + finite-volume MUSCL/Strang/Midpoint ion transport (`N=1`), header-only `PocketFFT` | **`12.12×`** vs `v02` / **`9.01×`** vs reference (`max \|ΔQ\| = 0.033%`, `\|ΔR\| = 0.077%`) | [docs/MICRO_AVALANCHE.md](docs/MICRO_AVALANCHE.md) |
 | **[`macro/`](macro/)** | `p2c_large_v3` (`S2b`) | Large-area `200×200 mm` resistive-glass + `1 MΩ/□` graphite-layer 2D RC/modal field collapse (`10⁵–10¹⁰ Ω·m`), beam-on transient & 20 s recovery, `FFTW3f` Makhoul | **`2.112×`** vs `v2` on `4×80M` MIPs (`-36.8%` RSS, `-45.8%` checkpoint, diff `≤ 0.020 pp / ≤ 0.143 ps`); identifies **`10⁸ Ω·m`** optimal sweet spot (`91.05% / 26.71 ps`) | [docs/MACRO_COUNTRATE.md](docs/MACRO_COUNTRATE.md) |
 | **[`readout/`](readout/)** *(v1.0 Snapshot)* | `signals_v3_4stack_v3_1` | 4-Stack 24-gap 5-PCB **45-conductor** edge-aligned Galerkin EM + Riegler graphite shielding + causal `35 µm` Cu skin impedance + 3D inclined tracks (`θ ≤ 30°`) + Lu-thesis nonlinear NINO (`Z_in(V; R_ext)`, `L_pin/C_pad`, log TOT, uncensored digital width) + `max_tot` & adaptive CDF slewing | Zero-free-parameter match to lab TDR **`30.8 Ω`**, **`1.581×10⁸ m/s`**, **`200 Ω`** global optimum (`33.06 ps`), **`R_ext 28→50 Ω` `2.53×`** degradation (`33.06→83.78 ps`), and **`max_tot` > `earliest`** (`33.06 vs 34.03 ps`) | [docs/READOUT_4STACK_NINO.md](docs/READOUT_4STACK_NINO.md) |
@@ -41,8 +44,12 @@ flowchart LR
 
 ## Visual Highlights
 
-| Oblique `0°–30°` Single-Gap 3D Avalanche (`7×1,000`, `1900 V`) | `0°–30°` 4-Stack 24-Gap Three-Arm Readout Benchmark (`v3.3`) |
+| **Stage 14: `268`-Run Beam Velocity & Glass `ε_r` Calibration (`EM6_QC`)** | **Stage 15: Full `24`-Module iTOF Wall Survey (`416.5M` Hits)** |
 | :---: | :---: |
+| ![Stage 14 Beam Velocity](docs/figures/fig_stage14_beam_velocity_glass_er.png) | ![Stage 15 All-24 Wall](docs/figures/fig_stage15_all24_position_flip.png) |
+| **Stage 18: `ITOF055` Hardware Bench Front-End & `V06` Ruler Check** | **Stage 19: 4-Layer Cosmic Stand & 4-Floor Geant4/CRY Overburden** |
+| ![Stage 18 ITOF055 Bench](docs/figures/fig_stage18_itof055_bench_frontend.png) | ![Stage 19 4-Layer Overburden](docs/figures/fig_stage19_4layer_cosmic_overburden.png) |
+| Oblique `0°–30°` Single-Gap 3D Avalanche (`7×1,000`, `1900 V`) | `0°–30°` 4-Stack 24-Gap Three-Arm Readout Benchmark (`v3.3`) |
 | ![Oblique Single Gap 0-30](docs/figures/fig_oblique_single_gap_1900v_0to30deg.png) | ![Oblique 4-Stack Benchmark](docs/figures/fig_oblique_signals_v3_0to30deg_benchmark.png) |
 | **Hardware-Aligned `v3.2` vs Real Lab 4-Resistor Benchmark** | **Macro-Scale 5-Decade Scaling (`10⁵–10¹⁰ Ω·m`)** |
 | ![Phase 1E Lab Benchmark](docs/figures/fig_phase1e_sim_vs_lab_4r_benchmark.png) | ![5-Decade Scaling](docs/figures/fig_macro_5decade_scaling.png) |
@@ -59,15 +66,16 @@ OpenMRPC/
 ├── README_CN.md                       # 简体中文完整说明
 ├── AI_MANUAL.md                       # Zero-context AI agent entrypoint
 ├── LICENSE                            # MIT License
-├── portable/                          # v2.0 Self-contained Linux & AI-ready suite (105 files, SHA-pinned)
+├── portable/                          # v3.0 Self-contained Linux & AI-ready suite (105 SHA-pinned files)
 │   ├── AI_MANUAL.md                   # Complete AI operations manual
-│   ├── AGENT_MANIFEST.json            # Machine-readable CLI & exit-code manifest
-│   ├── BUNDLE_MANIFEST.json           # 104-file SHA256 integrity manifest
+│   ├── AGENT_MANIFEST.json            # Machine-readable CLI & exit-code manifest (rev. 4)
+│   ├── BUNDLE_MANIFEST.json           # 105-file SHA256 integrity manifest (< 5 MB total)
 │   ├── launch.py                      # Unified CLI: doctor | deploy | quickstart | verify | schema | presets
-│   ├── avalanche_3d_v3/               # Configurable 3D avalanche suite (arbitrary gap/asymmetric/metal/V×θ)
-│   └── signals_v3_4stack/             # Generic 5-module MRPC/RPC config + oblique + 2.09x zero-risk engine
+│   ├── avalanche_3d_v3/               # Configurable 3D avalanche (bit-exact ion drift, --rep-cap, M01/M08)
+│   └── signals_v3_4stack/             # 11 presets (v12_em6/v12_qc), 1.0x U18/ITOF055 diag, 0-45 deg oblique
 ├── docs/
 │   ├── ARCHITECTURE.md                # Multi-scale coupling, units, ABI & data contracts
+│   ├── ROUTE_A_VALIDATION_AND_BENCHMARKS.md  # Route A Stages 1-19 validation, v3.0 upgrades & boundaries
 │   ├── MICRO_AVALANCHE.md             # micro/ build, CLI & algorithm manual
 │   ├── MACRO_COUNTRATE.md             # macro/ build, C ABI, cases.json & physics manual
 │   ├── READOUT_4STACK_NINO.md         # readout/ EM/MTL, Lu-NINO front-end & tuner manual
@@ -100,7 +108,7 @@ OpenMRPC/
 
 ## Quick Start
 
-### 0. Recommended v2.0 One-Command Generic Linux Deploy & End-to-End Quickstart (`portable/`)
+### 0. Recommended v3.0 One-Command Generic Linux Deploy & End-to-End Quickstart (`portable/`)
 
 Works on any standard `x86_64` Linux machine (`g++ >= 7` or `clang++ >= 7`, `Python >= 3.6.8`) with **zero external C++ libraries** (header-only PocketFFT bundled):
 
@@ -211,12 +219,14 @@ All sealed manifests and benchmark outputs explicitly preserve strict scientific
 - `complete_four_canonical_body_reconstruction_qualified = false`
 - `physical_universal_accuracy_qualified = false`
 - `science_complete = false`
+- `absolute_microscopic_charge_calibrated = false`: No independent bare-charge spectrum or low-charge (`8–200 fC`) post-capacitor FEE bench scan is yet available to jointly close near-threshold turn-on and high-charge compression (`itof055_bench_diag` is therefore strictly opt-in with `diagnostic_only=true`).
 - `r43_lab_anomaly_fully_explained = false`: While the suite accurately reproduces `100 / 200 / 1000 / ∞ Ω` timing, 3D cluster multiplicity, `2.5 ns` multi-reflection TOT structure, `12.5 ns` slewing step, and `R_ext = 28 → 50 Ω` `~2.5×` degradation, smooth passive/nonlinear-`Z_in(V)` front-ends plus `L_pin/C_pad` yield only `+3–6 ps` at `R_match = 43 Ω` vs `200 Ω`—not the full `+21–25 ps` lab degradation observed at `5700–5750 V` (which is **never** hidden behind ad-hoc fudge factors).
 
 ---
 
 ## Documentation Index
 
+- [docs/ROUTE_A_VALIDATION_AND_BENCHMARKS.md](docs/ROUTE_A_VALIDATION_AND_BENCHMARKS.md) — **New in v3.0**: Route A Stages 1–19 beam, 24-module wall, `ITOF055` bench, 4-layer Geant4 overburden & boundaries
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Three-scale physics coupling, units, coordinate frames & invariants
 - [docs/MICRO_AVALANCHE.md](docs/MICRO_AVALANCHE.md) — `micro/` 3D self-consistent avalanche solver manual
 - [docs/MACRO_COUNTRATE.md](docs/MACRO_COUNTRATE.md) — `macro/` large-area high-rate field-collapse solver manual

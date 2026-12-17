@@ -48,6 +48,8 @@ def _parser():
             cfg = sub.add_mutually_exclusive_group(required=True)
             cfg.add_argument("--preset")
             cfg.add_argument("--config", type=Path)
+            sub.add_argument("--frontend",choices=("usenko2018_u18","itof055_bench_diag"),
+                             help="Explicit unit-gain circuit for a named preset")
             sub.add_argument("--cell", help="exact cell ID; required if the index has multiple cells")
             sub.add_argument("--event-id", action="append",
                              help="admitted library event ID; repeat for a named cohort of at most 12")
@@ -69,7 +71,7 @@ def _presets():
     for name in sorted(PRESET_NAMES):
         cfg = get_preset(name)
         geo = compile_geometry(cfg.geometry, cfg.operating)
-        rows[name] = dict(gaps=len(geo.gaps), conductors=len(geo.conductors),
+        rows[name] = dict(frontend=cfg.experiment.frontend.model,gaps=len(geo.gaps), conductors=len(geo.conductors),
                           declared_scope=cfg.qualification, compatibility=cfg.simulation.compatibility,
                           capability=geo.capability.code,
                           configured_frequency_points=cfg.simulation.numerical.fft_length//2+1)
@@ -91,6 +93,8 @@ def _schema(name):
                               x_m="transverse centre-plane coordinate in metres",
                               z_m="longitudinal centre-plane coordinate in metres",
                               phi_deg="azimuth in degrees; polar angle comes from the exact source cell"))
+    result.update(frontend_models=["lu_nino","usenko2018_u18","itof055_bench_diag"],
+                  portable_angle_deg=[0,45],angle_policy="exact published cells, no extrapolation")
     if name is not None:
         result["preset"] = name
         result["config"] = get_preset(name).to_dict()
@@ -139,7 +143,54 @@ def _verify(np):
     expected = np.stack(((f*a*u).sum(axis=1), (g*a*u).sum(axis=1)), axis=1)
     if not np.array_equal(actual[..., 0], expected):
         raise ValueError("zero-risk modal contraction no longer matches the direct fixture")
-    return dict(preset_roundtrips=len(PRESET_NAMES), portable_source_admission_checked=True,
+    from source_contract import angle_node, ARCHIVED_NODES
+    from detector_config import FrontendSpec
+    from electronics_u18 import response
+    from presets import V12
+    for theta in range(0,46,5):
+        if angle_node(theta)!=theta or _portable_gap_reasons(cfg,portable.with_updates(angle_deg=theta)):
+            raise ValueError("supported exact angle rejected")
+    for bad in (lambda:angle_node(50),lambda:portable.with_updates(angle_deg=50.),
+                lambda:angle_node(35,nodes=ARCHIVED_NODES)):
+        try:
+            bad()
+        except ValueError as e:
+            if "EXTRAPOLATION_REJECTED" not in str(e):
+                raise
+        else:
+            raise ValueError("angle extrapolation was accepted")
+    if cfg.experiment.frontend.with_updates(threshold_uA=22.).threshold_A!=22.*1.e-6:
+        raise ValueError("legacy threshold alias differs")
+    for gain in (10.8108,1.):
+        if cfg.experiment.frontend.with_updates(charge_gain=gain).amp_scale!=gain:
+            raise ValueError("Lu gain alias differs")
+    for profile,gap,er in zip(V12,(.00015,.000151),(6.589,6.348)):
+        v=get_preset(profile)
+        geo=v.geometry
+        if (v.experiment.frontend.model!="usenko2018_u18" or geo.materials["glass"].er!=er
+            or [x.thickness_m for x in geo.bulk_layers if x.gap_id]!=[gap]*24
+            or [x.thickness_m for x in geo.bulk_layers if x.kind=="kapton"]!=[.000125]*8
+            or len(geo.readout_planes)!=5 or any(x.pattern!="strip" for x in geo.readout_planes)
+            or v.experiment.network.r_match_ohm!=200.):
+            raise ValueError("FastPrint geometry or default changed")
+    # Independent frozen post-cap triangular test vectors from the Stage 18 solver.
+    expected={'usenko2018_u18': [15.466077637022911, 15.837540260105769, 16.098978892772486, 16.50889502345107, 16.889561992719152, 17.286091562691674, 17.68504443724399, 18.472347463209857, 19.25508042644227],
+              'itof055_bench_diag': [13.969266933627438, 14.30346095800888, 14.53636814717609, 14.871784460800898, 15.141217460020952, 15.41103378148697, 15.707182825244278, 16.33472773423017, 16.970699524818826]}
+    t=np.arange(800)*.025
+    pulse=np.clip(np.minimum((t-2.5)/.5,(4.5-t)/1.5),0.,1.)
+    drive=np.outer([200,300,400,600,800,1000,1200,1600,2000],pulse)
+    errors={}
+    for model,ref in expected.items():
+        spec=FrontendSpec(model=model)
+        test=response(np,drive,model)
+        if (not test["tot_valid"].all() or spec.amp_scale!=1.
+                or spec.diagnostic_only!=(model=="itof055_bench_diag")):
+            raise ValueError("invalid unity bench response")
+        errors[model]=float(np.max(np.abs(test["tot_ns"]-ref)))
+        if not errors[model]<1.e-9:
+            raise ValueError("Stage 18 triangular TOT reference differs")
+    return dict(bench_max_abs_error_ns=errors,angle_limit_deg=45,extrapolation_rejected=True,
+                preset_roundtrips=len(PRESET_NAMES), portable_source_admission_checked=True,
                 nino_fixture_leading_ns=lead.tolist(),
                 modal_factorization_exact=True)
 
@@ -203,6 +254,11 @@ def _calculate(options, np, environment):
         config = RunConfig.from_json(options.config.read_text(encoding="utf-8"))
     else:
         config = get_preset(options.preset)
+    if not demo and options.frontend:
+        if options.config is not None:
+            raise ValueError("set the frontend inside the typed configuration or use --preset")
+        front=config.experiment.frontend.with_updates(model=options.frontend)
+        config=config.with_updates(experiment=config.experiment.with_updates(frontend=front))
     contract = library.contract(plans[0][0])
     if (options.command == "run" and options.config is not None
             and getattr(config.simulation.source_contract, "index_sha256", None) is not None
@@ -217,6 +273,18 @@ def _calculate(options, np, environment):
                     for row in result["events"]):
         raise AgentError("DEMO_MISSING_PULSE", "No unambiguous double-ended terminal CFD pulse for one source.",
                          "Check the source provenance and re-run the named avalanche quickstart.")
+    if config.experiment.frontend.model!="lu_nino":
+        result.update(diagnostic_only=config.experiment.frontend.diagnostic_only,
+                      low_charge_below_200fC_uncalibrated=config.experiment.frontend.low_charge_below_200fC_uncalibrated,
+                      independent_bare_charge_spectrum_available=False)
+    from presets import V12, FASTPRINT
+    if config.simulation.compatibility in V12:
+        result["stackup"]=dict(board_thickness_pickup_mm=FASTPRINT,
+             copper_m=.425,graphite_active_m=.416,glass_m=config.geometry.glass_length_m,
+             single_glass_broadband_measurement=False,
+             er_basis="conditional beam inversion" if config.simulation.compatibility==V12[1] else "EDX sample reference",
+             shunt="differential",r_match_ohm=config.experiment.network.r_match_ohm,
+             domain="nine-strip uniform section, longitudinal acceptance set by HV footprint")
     result.update(flags=FLAGS, runtime=environment, status="ok", operation=options.command, **FLAGS)
     result.update(
                   proof_scope="demo_fast_grid" if demo else "configured_grid",
@@ -303,7 +371,8 @@ def main(argv=None):
         print(_dump(response), end="")
         return 2
     except Exception as exc:
-        err = AgentError("SIGNALS_INPUT_OR_SOLVER_ERROR", str(exc) or type(exc).__name__,
+        code="EXTRAPOLATION_REJECTED" if str(exc).startswith("EXTRAPOLATION_REJECTED") else "SIGNALS_INPUT_OR_SOLVER_ERROR"
+        err = AgentError(code, str(exc) or type(exc).__name__,
                          "Inspect the config, source identity, and dependency doctors. "
                          "Use schema --json to obtain a canonical configuration.")
         print(_dump(err.as_json()), end="")

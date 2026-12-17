@@ -113,7 +113,13 @@ def _freeze(value):
 
 def _encode(v):
     if isinstance(v,_Record):
-        return {"$type":type(v).__name__,"fields":{k:_encode(getattr(v,k)) for k in v.__slots__}}
+        fields={k:_encode(getattr(v,k)) for k in v.__slots__}
+        if isinstance(v,DetectorGeometry) and v.glass_length_m is None:
+            del fields["glass_length_m"]
+        if isinstance(v,FrontendSpec) and v.model=="lu_nino":
+            for k in ("model","diagnostic_only","low_charge_below_200fC_uncalibrated"):
+                del fields[k]  # canonical v2 wire
+        return {"$type":type(v).__name__,"fields":fields}
     if type(v) is float:
         return {"$f64":v.hex()}
     if isinstance(v,Mapping):
@@ -143,7 +149,12 @@ def _decode(v):
                 or v["$type"] not in _TYPES or type(v["fields"]) is not dict):
             raise ValueError("unrecognized configuration type")
         cls=_TYPES[v["$type"]]
-        if set(v["fields"])!=set(cls.__slots__):
+        keys=set(cls.__slots__)
+        if cls is DetectorGeometry and "glass_length_m" not in v["fields"]:
+            keys.remove("glass_length_m")
+        if cls is FrontendSpec and "model" not in v["fields"]:
+            keys.difference_update(("model","diagnostic_only","low_charge_below_200fC_uncalibrated"))
+        if set(v["fields"])!=keys:
             raise ValueError("missing or unknown fields for {}".format(v["$type"]))
         return cls(**{k:_decode(x) for k,x in v["fields"].items()})
     return {k:_decode(x) for k,x in v.items()}
@@ -262,7 +273,7 @@ class MaterialSpec(_Record):
     __slots__=("id","er","material_model_id","loss_model","loss_definition","frequency_band_hz",
                "sigma_S_m","tan_delta","reference_frequency_hz")
     _fields = dict(id=_text,er=_positive,material_model_id=_text,
-                   loss_model=_enum("lossless","conductivity","legacy_fr4_relaxation"),loss_definition=_text,
+                   loss_model=_enum("lossless","conductivity","legacy_fr4_relaxation","v12_glass_debye"),loss_definition=_text,
                    frequency_band_hz=_vector(2,_nonnegative),sigma_S_m=_nonnegative,
                    tan_delta=_nonnegative,reference_frequency_hz=_optional(_positive))
     _defaults=dict(material_model_id="isotropic_dielectric_v1",loss_model="lossless",loss_definition="none",
@@ -277,7 +288,8 @@ class MaterialSpec(_Record):
         elif self.loss_model=="conductivity":
             ok=self.tan_delta==0. and self.reference_frequency_hz is None and self.loss_definition!="none"
         else:
-            ok=(self.sigma_S_m==0. and self.tan_delta>0. and self.reference_frequency_hz is not None
+            ok=((self.sigma_S_m>0. if self.loss_model=="v12_glass_debye" else self.sigma_S_m==0.)
+                and self.tan_delta>0. and self.reference_frequency_hz is not None
                 and lo<=self.reference_frequency_hz<=hi and self.loss_definition!="none")
         if not ok:
             raise ValueError("loss terms contradict declared model or count the same mechanism twice")
@@ -415,12 +427,13 @@ class FixedConnection(_Record):
 
 class DetectorGeometry(_Record):
     __slots__=("id","materials","bulk_layers","graphite","readout_planes","active_area","readout_outline",
-               "mechanical_outline","fixed_connections","dc_boundary_model")
+               "mechanical_outline","fixed_connections","dc_boundary_model","glass_length_m")
     _fields=dict(id=_text,materials=_instance(MaterialLibrary),bulk_layers=_seq(_instance(BulkLayer)),
                  graphite=_seq(_instance(SheetSpec)),readout_planes=_seq(_instance(ReadoutPlaneSpec)),
                  active_area=_polygon,readout_outline=_polygon,mechanical_outline=_polygon,
-                 fixed_connections=_seq(_instance(FixedConnection)),dc_boundary_model=_text)
-    _defaults=dict(id="detector",graphite=(),fixed_connections=(),dc_boundary_model="unspecified")
+                 fixed_connections=_seq(_instance(FixedConnection)),dc_boundary_model=_text,
+                 glass_length_m=_optional(_positive))
+    _defaults=dict(id="detector",graphite=(),fixed_connections=(),dc_boundary_model="unspecified",glass_length_m=None)
 
     def _check(self):
         if not self.bulk_layers or not self.readout_planes:
@@ -556,12 +569,13 @@ class ReadoutNetwork(_Record):
 
 class FrontendSpec(_Record):
     """Post-load signal processing. Convenience input aliases convert to SI."""
-    __slots__=("tau_s","threshold_A","noise_A","jitter_s","gm_exponent","noise_gm_exponent","rext_ohm",
+    __slots__=("model","diagnostic_only","low_charge_below_200fC_uncalibrated","tau_s","threshold_A","noise_A","jitter_s","gm_exponent","noise_gm_exponent","rext_ohm",
                "amp_scale","tot_mode","strip_select","allow_analog_right_touch")
-    _fields=dict(tau_s=_positive,threshold_A=_positive,noise_A=_nonnegative,jitter_s=_nonnegative,
+    _fields=dict(model=_enum("lu_nino","usenko2018_u18","itof055_bench_diag"),tau_s=_positive,
+                 diagnostic_only=_bool,low_charge_below_200fC_uncalibrated=_bool,threshold_A=_optional(_positive),noise_A=_nonnegative,jitter_s=_nonnegative,
                  gm_exponent=_nonnegative,noise_gm_exponent=_real,rext_ohm=_positive,amp_scale=_positive,
                  tot_mode=_text,strip_select=_enum("max_tot","earliest"),allow_analog_right_touch=_bool)
-    _defaults=dict(tau_s=.28*1.e-9,threshold_A=18.*1.e-6,noise_A=4.5*1.e-6,jitter_s=6.5*1.e-12,
+    _defaults=dict(model="lu_nino",diagnostic_only=False,low_charge_below_200fC_uncalibrated=False,tau_s=.28*1.e-9,threshold_A=18.*1.e-6,noise_A=4.5*1.e-6,jitter_s=6.5*1.e-12,
                    gm_exponent=.5,noise_gm_exponent=.5,rext_ohm=28.,amp_scale=20.,
                    tot_mode="retrigger_union",strip_select="max_tot",allow_analog_right_touch=False)
     _unit_aliases=(("tau_ns","tau_s",1.e-9),("threshold_uA","threshold_A",1.e-6),
@@ -569,6 +583,10 @@ class FrontendSpec(_Record):
 
     @classmethod
     def _si(cls,kwargs):
+        if "charge_gain" in kwargs:
+            if "amp_scale" in kwargs:
+                raise TypeError("declare only one of charge_gain or amp_scale")
+            kwargs["amp_scale"]=kwargs.pop("charge_gain")
         for alias,si,scale in cls._unit_aliases:
             if alias in kwargs:
                 if si in kwargs:
@@ -577,10 +595,41 @@ class FrontendSpec(_Record):
         return kwargs
 
     def __init__(self,**kwargs):
-        super().__init__(**self._si(kwargs))
+        kwargs=self._si(kwargs)
+        if kwargs.get("model")=="itof055_bench_diag":
+            kwargs.setdefault("diagnostic_only",True)
+            kwargs.setdefault("low_charge_below_200fC_uncalibrated",True)
+        if kwargs.get("model","lu_nino")!="lu_nino":
+            # LP2 controls have no meaning for the locked charge-state chain.
+            for key,value in self._unity().items():
+                kwargs.setdefault(key,value)
+        super().__init__(**kwargs)
+
+    @staticmethod
+    def _unity():
+        return dict(amp_scale=1.,rext_ohm=28.,tau_s=.16e-9,threshold_A=None,
+                    noise_A=0.,jitter_s=0.,gm_exponent=0.,noise_gm_exponent=0.,
+                    tot_mode="retrigger_union",allow_analog_right_touch=False)
+
+    def _check(self):
+        if self.model!="lu_nino" and any(getattr(self,k)!=v for k,v in self._unity().items()):
+            raise ValueError("locked unit-gain frontend, use FrontendSpec(model=...)")
+
+        diag=self.model=="itof055_bench_diag"
+        if self.diagnostic_only!=diag or self.low_charge_below_200fC_uncalibrated!=diag:
+            raise ValueError("inconsistent diagnostic classification")
+        if self.model=="lu_nino" and self.threshold_A is None:
+            raise ValueError("LP2 needs a positive threshold")
 
     def with_updates(self,**kwargs):
+        if "model" in kwargs and kwargs["model"]!=self.model:
+            kwargs.setdefault("strip_select",self.strip_select)
+            return type(self)(**kwargs)
         return super().with_updates(**self._si(kwargs))
+
+    @property
+    def charge_gain(self):
+        return self.amp_scale
 
     @property
     def tau_ns(self):
@@ -588,7 +637,7 @@ class FrontendSpec(_Record):
 
     @property
     def threshold_uA(self):
-        return self.threshold_A/1.e-6
+        return None if self.threshold_A is None else self.threshold_A/1.e-6
 
     @property
     def noise_uA(self):

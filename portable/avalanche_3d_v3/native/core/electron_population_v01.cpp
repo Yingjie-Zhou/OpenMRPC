@@ -66,7 +66,7 @@ bool canonicalize_final_horizon_time(double begin,double horizon,double requeste
 }
 Population::Population(PopulationConfig c,const p1core::CollisionModel& model,p1::FieldServices field,p1::TransportSeeds seeds)
  :config_(c),model_(model),field_(field),seeds_(seeds),prefix_rng_(seeds.collision),resample_rng_(seeds.resample){
-  if(c.representatives<2||c.representatives>2048||(c.integer_limit<1024||c.integer_limit>UINT32_MAX)||!field.sample||!seeds.namespace_seed||!seeds.collision||!seeds.mean||!seeds.resample||!seeds.tail)throw std::invalid_argument("POPULATION_CONFIG_OR_UNBOUND_SEED");
+  if(c.representatives<2||c.representatives>65536||(c.integer_limit<1024||c.integer_limit>UINT32_MAX)||!field.sample||!seeds.namespace_seed||!seeds.collision||!seeds.mean||!seeds.resample||!seeds.tail)throw std::invalid_argument("POPULATION_CONFIG_OR_UNBOUND_SEED");
   const auto& t=model_.tables();
   auto build=[&](bool logarithmic,std::vector<double>& cdf,std::vector<double>& factors){const std::size_t rows=logarithmic?t.n_log:t.n_linear;const auto& original=logarithmic?t.cdf_log:t.cdf_linear;cdf.resize(rows*t.channels.size());factors.resize(rows);
     for(std::size_t i=0;i<rows;++i){double previous=0.,sum=0.;for(std::size_t j=0;j<t.channels.size();++j){double p=original[i*t.channels.size()+j]-previous;previous=original[i*t.channels.size()+j];const auto& ch=t.channels[j];const auto type=ch.cs_type%7;

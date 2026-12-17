@@ -182,6 +182,7 @@ class Model:
         self.sinc[self.nb+1:] *= -1.
         self.theta_ref = 2 * np.pi * fr4_ref_hz
         self.fr4_delta = fr4_tan_delta
+        self.source_field = E_LIB
         self.fr4_infty = FR4_E_R * (1. - fr4_tan_delta)
         self.rho = float(rho)
         self.rs = float(rs)
@@ -232,13 +233,13 @@ class Model:
                 dtn[0, i, i] += series
                 dtn[0, i+1, i+1] += series
                 dtn[0, i, i+1] = dtn[0, i+1, i] = -series
-                e = series / EPS0 / E_LIB
+                e = series / EPS0 / self.source_field
                 gap_fields[0, 6*i:6*(i+1), i] = e
                 gap_fields[0, 6*i:6*(i+1), i+1] = -e
                 continue
             local, v = _branch(self.k, widths[lo:hi], eps[lo:hi], sheets, sheet_term)
             dtn[:, i:i + 2, i:i + 2] += local
-            factor = 1. / (widths[gaps] * E_LIB)
+            factor = 1. / (widths[gaps] * self.source_field)
             gap_fields[:, 6*i:6*(i+1), i:i+2] = ((v[:, gaps-lo-1] - v[:, gaps-lo]) *
                                                 factor[None, :, None])
         return dtn, gap_fields
@@ -743,8 +744,8 @@ class _LegacyAffine:
         self.conductor_ids = tuple(topology.conductor_ids)
         self.compiled_geometry = geometry
         self._identity = np.array_equal(self._permutation,np.arange(original.port_count))
-        self.e_reference = E_LIB
-        self.reference_weighting_field_per_m = E_LIB
+        self.e_reference = original.source_field
+        self.reference_weighting_field_per_m = original.source_field
 
     def __getattr__(self,name):
         return getattr(self._original,name)
@@ -779,11 +780,35 @@ class _LegacyAffine:
             result["mode_voltage"] = result["mode_voltage"][p]
         result.update(conductor_ids=self.conductor_ids,basis_signature=self.basis_signature,
                       reference_weighting_field_per_m=self.e_reference,
-                      em_backend="itof_4stack_aligned_dual_v1")
+                      em_backend="fastprint_v12" if isinstance(self._original,_FastPrint) else "itof_4stack_aligned_dual_v1")
         return result
 
 
-def _legacy_compatibility(legacy_class, geometry, topology, numerical, e_reference, glass_m):
+class _FastPrint(Model):
+    """Same Galerkin lattice, with the measured PCB cuts and causal glass band."""
+    def _material(self, s, vacuum, nominal_lossless=False):
+        if vacuum:
+            return np.full(len(self.geometry.layers), EPS0)
+        import cmath
+        er=dict(self.permittivity)
+        if not nominal_lossless:
+            pole=1.-self.fr4_delta
+            if s is not None:
+                pole+=2.*self.fr4_delta/(1.+s/self.theta_ref)
+            er["fr4"]*=pole
+            lo,hi=2.*np.pi*1.e6,2.*np.pi*2.e11
+            anchor=cmath.log((1j*self.theta_ref+hi)/(1j*self.theta_ref+lo))
+            strength=-er["glass"]*.02/anchor.imag
+            er["glass"]-=strength*anchor.real
+            if s is not None:
+                value=strength*cmath.log((s+hi)/(s+lo))
+                er["glass"]+=value if s else value.real
+                if s:
+                    er["glass"]+=1./(EPS0*self.rho*s)
+        return np.asarray([EPS0*er[layer.kind] for layer in self.geometry.layers])
+
+
+def _legacy_compatibility(legacy_class, geometry, topology, numerical, e_reference, glass_m, profile=None):
     frame = geometry.require_uniform_mtl()
     layers = geometry.layers
     kinds = tuple(layer.kind for layer in layers)
@@ -792,6 +817,20 @@ def _legacy_compatibility(legacy_class, geometry, topology, numerical, e_referen
     outer_fr4 = layers[lo].thickness_m if kinds[lo:lo+2]==("fr4","fr4") else 0.
     shield = layers[0].thickness_m
     original = StackGeometry(shield,honeycomb,outer_fr4,glass_m)
+    if profile:
+        from presets import get_preset
+        expected=get_preset(profile).geometry
+        if geometry.source_geometry!=expected:
+            raise ValueError("FASTPRINT_PROFILE_GEOMETRY_MISMATCH")
+        original.layers=[Layer(v.kind,v.thickness_m) for v in expected.bulk_layers]
+        original.copper=[v.interface_index for v in expected.readout_planes]
+        original.graphite=[v.interface_index for v in expected.graphite]
+        original.gas=[i for i,v in enumerate(original.layers) if v.kind=="gas"]
+        original.top=original.graphite[-1]
+        y=original.y_m=np.r_[0.,np.cumsum([v.thickness_m for v in original.layers])]
+        original.gap_y_m=.5*(y[original.gas]+y[np.asarray(original.gas)+1])
+        original.tof_s=(y[original.top]-original.gap_y_m)/C_LIGHT
+    length=.425 if profile else STRIP_LENGTH_M
     fr4 = [lay.material for lay in layers if lay.kind=="fr4"]
     glass = [lay.material for lay in layers if lay.kind=="glass"]
     sheet_r = {sheet.sheet_resistance_ohm_sq for sheet in geometry.sheets}
@@ -803,17 +842,20 @@ def _legacy_compatibility(legacy_class, geometry, topology, numerical, e_referen
             or not np.array_equal([g.layer_index for g in geometry.gaps],original.gas)
             or not np.allclose(frame.axis,(0.,1.),rtol=0.,atol=2.e-14)
             or not np.allclose(frame.transverse_m,(-.5*GLASS_WIDTH_M,.5*GLASS_WIDTH_M),rtol=0.,atol=2.e-14)
-            or not np.allclose(frame.longitudinal_m,(-.5*STRIP_LENGTH_M,.5*STRIP_LENGTH_M),rtol=0.,atol=2.e-14)
-            or not abs(e_reference/E_LIB-1.)<=1.e-15
+            or not np.allclose(frame.longitudinal_m,(-.5*length,.5*length),rtol=0.,atol=2.e-14)
+            or (not profile and not abs(e_reference/E_LIB-1.)<=1.e-15)
             or numerical.edge_integral_grid_m is not None):
         raise ValueError("ITOF_4STACK_GEOMETRY_OR_NORMALIZATION_MISMATCH")
     constants = {"air":1.,"honeycomb":1.1,"fr4":4.4,"kapton":3.4,"glass":5.5,"gas":1.}
+    if profile:
+        constants={l.kind:l.material.er for l in layers}
+        legacy_class=_FastPrint
     if any(l.material.er!=constants.get(l.kind) for l in layers):
         raise ValueError("ITOF_4STACK_MATERIAL_MISMATCH")
     if (any(x.loss_model!="legacy_fr4_relaxation" or x.tan_delta!=fr4[0].tan_delta
             or x.reference_frequency_hz!=fr4[0].reference_frequency_hz or x.sigma_S_m!=0. for x in fr4)
-            or any(x.loss_model!="conductivity" or x.sigma_S_m!=glass[0].sigma_S_m
-                   or x.sigma_S_m<=0. or x.tan_delta!=0. for x in glass)
+            or any(x.loss_model!=("v12_glass_debye" if profile else "conductivity") or x.sigma_S_m!=glass[0].sigma_S_m
+                   or x.sigma_S_m<=0. or x.tan_delta!=(.02 if profile else 0.) for x in glass)
             or any(l.kind not in ("fr4","glass") and l.material.loss_model!="lossless" for l in layers)):
         raise ValueError("ITOF_4STACK_MATERIAL_MISMATCH")
     conductors = {c.id:c for c in geometry.conductors}
@@ -837,6 +879,10 @@ def _legacy_compatibility(legacy_class, geometry, topology, numerical, e_referen
     solver = legacy_class(n=numerical.em_nodes,box_m=numerical.transverse_box_m,shield_m=shield,
         honeycomb=honeycomb,outer_fr4_m=outer_fr4,rho=1./glass[0].sigma_S_m,rs=next(iter(sheet_r)),
         fr4_ref_hz=fr4[0].reference_frequency_hz,fr4_tan_delta=fr4[0].tan_delta,_glass_m=glass_m)
+    if profile:
+        solver.geometry=original
+        solver.permittivity=constants
+        solver.source_field=e_reference
     return _LegacyAffine(solver,geometry,topology,permutation)
 
 
@@ -857,6 +903,13 @@ def _configured_model(legacy_class, geometry, topology, operating, numerical, so
     # DC and exact-lattice Galerkin path. Selecting this explicitly named
     # geometry family never changes the frozen microscopic normalization.
     itof = geometry.source_geometry.dc_boundary_model=="legacy_itof_4stack_v1"
+    if compatibility in ("itof_4stack_v12_em6","itof_4stack_v12_qc"):
+        if source_contract is None:
+            layers=geometry.source_geometry
+            gap=next(v.thickness_m for v in layers.bulk_layers if v.gap_id)
+            er=layers.materials["glass"].er
+            e_reference=1./(gap+.00057/er+.00057/er)
+        return _legacy_compatibility(legacy_class,geometry,topology,numerical,e_reference,.00057,compatibility)
     if legacy or itof or compatibility=="itof_4stack_v32":
         if not itof or compatibility not in (None,"none","itof_4stack_v32",
                 "legacy_v31_055mm","itof_4stack_phase1e_055mm"):

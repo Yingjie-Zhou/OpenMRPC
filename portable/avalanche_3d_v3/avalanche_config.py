@@ -126,10 +126,16 @@ class GridSpec(_Spec):
 
 
 class GasSpec(_Spec):
-    __slots__ = ("composition","temperature_K","pressure_Torr","collision_dir","collision_manifest_sha256")
+    __slots__ = ("composition","temperature_K","pressure_Torr","collision_dir","collision_manifest_sha256",
+                 "penning_probability","penning_source_version")
 
     def __init__(self, composition=DEFAULT_COMPOSITION, temperature_K=293.15, pressure_Torr=760.,
-                 collision_dir=None, collision_manifest_sha256=None):
+                 collision_dir=None, collision_manifest_sha256=None,
+                 penning_probability=None, penning_source_version=None):
+        if penning_probability is not None or penning_source_version is not None:
+            require(number(penning_probability,"Penning probability",inclusive=True)<=1.
+                    and isinstance(penning_source_version,str) and penning_source_version.strip(),
+                    "Penning metadata needs a probability and source version")
         mixture = tuple((name,number(fraction,"gas mole fraction")) for name,fraction in composition)
         require(1<=len(mixture)<=6 and all(isinstance(n,str) and re.fullmatch(r"[A-Za-z0-9+_.-]{1,32}",n)
                                                for n,_ in mixture)
@@ -140,7 +146,11 @@ class GasSpec(_Spec):
             absolute_text(collision_dir)
             sha256_text(collision_manifest_sha256)
         self._initialize(mixture,number(temperature_K,"gas temperature"),number(pressure_Torr,"gas pressure"),
-                         collision_dir,collision_manifest_sha256)
+                         collision_dir,collision_manifest_sha256,penning_probability,penning_source_version)
+
+    def to_dict(self):
+        return {k:v for k,v in super().to_dict().items()
+                if not (k.startswith("penning_") and v is None)}
 
     def heed_dict(self):
         return {k:_convert(getattr(self,k)) for k in ("composition","temperature_K","pressure_Torr")}
@@ -187,17 +197,27 @@ class SweepGridSpec(_Spec):
 
 
 class RunPolicySpec(_Spec):
-    __slots__ = ("run_mode","post_clear_ion_s","max_time_s","checkpoint_events","lateral_guard_m")
+    __slots__ = ("run_mode","post_clear_ion_s","max_time_s","checkpoint_events","lateral_guard_m",
+                 "rep_cap","live_electron_cap")
 
     def __init__(self, run_mode="prompt_electron_clear", post_clear_ion_s=10.e-12, max_time_s=5.e-9,
-                 checkpoint_events=10, lateral_guard_m=200.e-6):
+                 checkpoint_events=10, lateral_guard_m=200.e-6, rep_cap=1024, live_electron_cap=50000000):
         require(run_mode in MODES,"Unknown avalanche run mode")
         tail=number(post_clear_ion_s,"post-clear ion time",inclusive=True)
         end=number(max_time_s,"maximum time")
         require((0.<=tail<end) if run_mode==MODES[0] else tail==0.,
                 "Prompt window must fit within max_time; full ion drift has no post-clear stop")
         self._initialize(run_mode,tail,end,count(checkpoint_events,"checkpoint events",1),
-                         number(lateral_guard_m,"lateral guard",inclusive=True))
+                         number(lateral_guard_m,"lateral guard",inclusive=True),
+                         count(rep_cap,"rep_cap",2,65536),
+                         count(live_electron_cap,"live_electron_cap",0,2**53))
+
+    def to_dict(self):
+        result=super().to_dict()
+        for k,v in (("rep_cap",1024),("live_electron_cap",50000000)):
+            if result[k]==v:
+                del result[k]  # retain the v2 default config hash
+        return result
 
     @property
     def phase_scope(self):
@@ -246,7 +266,8 @@ class AvalancheLibraryConfig(_Spec):
                   voltage_V=float(voltage_V),bottom=native_electrode(self.geometry.bottom),top=native_electrode(self.geometry.top),
                   collision_dir=path,collision_manifest_sha256=sha,
                   run_mode=self.run.run_mode,post_clear_ion_s=self.run.post_clear_ion_s,
-                  max_time_s=self.run.max_time_s)
+                  max_time_s=self.run.max_time_s,rep_cap=self.run.rep_cap,
+                  live_electron_cap=self.run.live_electron_cap)
         if ion_scenario is not None:
             data["ion_scenario"]=ion_scenario
         if axial_interpolation is not None:

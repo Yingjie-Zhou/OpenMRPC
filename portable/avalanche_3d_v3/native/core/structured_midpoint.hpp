@@ -500,12 +500,12 @@ struct StructuredDiffusion {
 
   p1::Status solve(const StencilGrid& g, const Counts& N,double dt,p1compact::Step& result,
                    p1compact::Diagnostics& observed,p1compact::RuntimeGuard guard,
-                   const IndexBox* trusted_support=nullptr);
+                   const IndexBox* trusted_support=nullptr,Counts* private_copy=nullptr);
 };
 
 inline p1::Status StructuredDiffusion::solve(const StencilGrid& g,const Counts& N,double dt,
     p1compact::Step& output,p1compact::Diagnostics& observed,p1compact::RuntimeGuard guard,
-    const IndexBox* trusted_support) {
+    const IndexBox* trusted_support,Counts* private_copy) {
   const auto& volume=g.geometry->volume_m3;
   const auto n=volume.size();
   if ((!tensor && !soa) || N.size()!=n || !p1compact::finite_nonnegative(dt))
@@ -529,7 +529,10 @@ inline p1::Status StructuredDiffusion::solve(const StencilGrid& g,const Counts& 
   });
   if (!valid_counts) return p1::Status::negative_population;
   p1compact::Step result;
-  result.counts=N;
+  if(private_copy){
+      if(private_copy!=&N)return p1::Status::invalid_layout;
+      result.counts.swap(*private_copy);
+    }else result.counts=N;
   result.bottom_n.assign(g.dims[0]*g.dims[1],0.);
   result.top_n=result.bottom_n;
   observed=p1compact::Diagnostics{};

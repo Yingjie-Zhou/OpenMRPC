@@ -227,6 +227,11 @@ Status run_live_refine(double deadline,StepReceipt&receipt){
   try{while(now<deadline&&phase!=Phase::finished){
     operation="numeric_wall_guard";if(numeric_wall+std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()>max_wall)throw p1v02::stop(Status::resource_stop,p1v02::StopReason::wall_budget,"live/outer_numeric_wall");
     const double mass=electrons->live_number(),ion_mass=sum(plus)+sum(minus);const bool pending=std::isfinite(primaries->next_time_s());
+    // Resource guard on weighted population, never a streamer criterion.
+    if(live_electron_cap>0. && mass>=live_electron_cap){
+      operation="NUMERIC_STOP_LIVE_ELECTRON_CAP";
+      throw Status::resource_stop;
+    }
     if(!pending&&mass==0.&&ion_mass<=config.residual_mass_relative_bound*std::max(1.,primary_p+primary_e+2.*ionization)){final_unresolved_bounds();phase=Phase::finished;break;}
     const bool electron_phase=mass>0.||pending_primary_electrons>0;double proposed;
     if(electron_phase){while(double(fine_field_tick)*field_dt<=now)++fine_field_tick;proposed=double(fine_field_tick)*field_dt;}else{double tail=ion_dt;if(v02_higher_order)need(v02_ramp.propose(now,false,field_dt,tail));proposed=now+tail;}if(electron_phase&&v02_higher_order){double ignored;need(v02_ramp.propose(now,true,field_dt,ignored));}

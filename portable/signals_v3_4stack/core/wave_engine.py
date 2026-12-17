@@ -170,6 +170,9 @@ def _frontend(np, config, wave, policy):
     sampled = _subsample(np, wave, policy.sample_period_s)
     if ends != 2 or channels > 9:
         raise ValueError("LP2/NINO supports 1 to 9 corresponding end channels")
+    if spec.model!="lu_nino":
+        from electronics_u18 import frontend as unity
+        return unity(np,sampled,spec,config.experiment.network.frontend_input_impedance_ohm)
     if channels < 9:
         sampled = np.pad(sampled, ((0, 0), (0, 9-channels), (0, 0), (0, 0)))
     nominal_match = config.experiment.network.r_match_ohm

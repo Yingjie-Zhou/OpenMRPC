@@ -158,7 +158,7 @@ p1::Status strang_structured(const p1ion::Geometry& g,const std::vector<Cell>& c
       AdvectionDiagnostics diag;
       auto& solver=w.advection[s];
       auto code=solver.solve(w.grid,state(s),h,step,diag,guard,
-                             options.sampled_cells,options.drift_rate_upper,&result.support[s]);
+                             options.sampled_cells,options.drift_rate_upper,&result.support[s],&state(s));
       if(code!=p1::Status::ok) return code;
       state(s).swap(step.counts);
       result.support[s]=solver.output_support;
@@ -186,7 +186,7 @@ p1::Status strang_structured(const p1ion::Geometry& g,const std::vector<Cell>& c
     }
     p1compact::Step step;
     auto& solver=w.diffusion[s];
-    status=solver.solve(w.grid,state(s),dt,step,observed[s],guard,&result.support[s]);
+    status=solver.solve(w.grid,state(s),dt,step,observed[s],guard,&result.support[s],&state(s));
     if(status!=p1::Status::ok) return status;
     state(s).swap(step.counts);
     result.support[s]=solver.output_support;

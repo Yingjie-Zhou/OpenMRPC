@@ -70,6 +70,7 @@ struct Engine {
   std::array<std::vector<Stencil>,6> refine_wall_stencils;
   std::array<std::vector<double>,6> refine_wall_normals[2];
   p1v02::TailRamp v02_ramp;p1v02::LimiterMeasure v02_impact[2];std::uint64_t v02_adv_substeps=0;double v02_adv_max_fe_fraction=0.;
+  double live_electron_cap=50000000.;
   bool refine_live=false;std::vector<p1full::Cell> refine_full_cells;std::string full_last_stage="not_called";std::uint64_t full_wall_observations=0,full_tensor_steps=0,full_last_status=0,full_zero_front_reconstructions=0,full_ratio_cap_reconstructions=0,full_max_Picard_iterations=0,full_residual_observations=0;double full_max_true_NL=0.,full_drift_s=0.,full_diffusion_s=0.,full_reaction_s=0.;
   bool multirate=false;double ion_electron_dt=1e-12,ion_last_time=0.,ion_history_time=0.,max_ion_lag=0.,max_source_out_fraction=0.,tail_max_dt=1e-9;std::uint64_t ion_sync_calls=0,max_interval_samples=0,max_interval_epoch_span=0,ion_history_samples=0,ion_first_epoch=0,ion_last_epoch=0,ion_fv_calls=0,source_fold_calls=0,tail_large_steps=0,fine_field_tick=1;
   std::vector<double> pending_plus,pending_minus,pending_plus_age,pending_minus_age,step_source_plus,step_source_minus,step_source_plus_age,step_source_minus_age;std::vector<Vec3> ion_E_time,ion_first_E;std::vector<p1ion::CellProperties> averaged_properties;

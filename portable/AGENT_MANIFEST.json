@@ -11,7 +11,8 @@
         "publish",
         "quickstart",
         "schema",
-        "presets"
+        "presets",
+        "verify"
       ],
       "default_backend": "local",
       "externally_optional": [
@@ -20,10 +21,29 @@
       ],
       "launch": "avalanche_3d_v3/launch.py",
       "library_index_schema": "AVALANCHE_3D_V3_LIBRARY_V1",
+      "live_electron_cap": {
+        "classification": "NUMERIC_STOP_LIVE_ELECTRON_CAP",
+        "cli": "--live-electron-cap",
+        "default": 50000000,
+        "disabled": 0
+      },
       "manual": "avalanche_3d_v3/AI_MANUAL.md",
+      "optional_penning_metadata": [
+        "penning_probability",
+        "penning_source_version"
+      ],
       "other_backends": [
         "slurm"
       ],
+      "penning_metadata_changes_transport": false,
+      "rep_cap": {
+        "cli": "--rep-cap",
+        "default": 1024,
+        "range": [
+          2,
+          65536
+        ]
+      },
       "run_modes": [
         "prompt_electron_clear",
         "full_ion_drift"
@@ -38,11 +58,90 @@
         "schema",
         "presets"
       ],
+      "default_fastprint_frontend": "usenko2018_u18",
+      "extrapolation": "EXTRAPOLATION_REJECTED",
+      "fastprint_board_total_pickup_from_bot_mm": [
+        [
+          "B",
+          3.9539926,
+          3.3032827,
+          "L2"
+        ],
+        [
+          "M1",
+          1.072007,
+          0.5711571,
+          "L2"
+        ],
+        [
+          "M2",
+          1.1709908,
+          0.6101334,
+          "L2"
+        ],
+        [
+          "M3",
+          1.0700004,
+          0.6090666,
+          "L2"
+        ],
+        [
+          "T",
+          3.9649908,
+          0.655574,
+          "L3"
+        ]
+      ],
+      "fastprint_presets": [
+        "itof_4stack_v12_em6",
+        "itof_4stack_v12_qc"
+      ],
+      "frontends": {
+        "itof055_bench_diag": {
+          "Q50_hypothesis_fC": 12.1,
+          "charge_gain": 1.0,
+          "diagnostic_only": true,
+          "hold_ns": 8.49575574733031,
+          "low_charge_below_200fC_uncalibrated": true
+        },
+        "lu_nino": {
+          "amp_scale_default": 20.0,
+          "explicit_charge_gains": [
+            10.8108,
+            1.0
+          ],
+          "legacy": true
+        },
+        "usenko2018_u18": {
+          "charge_gain": 1.0
+        }
+      },
       "full_grid_frequency_points": 4097,
       "full_grid_preset": "itof_4stack_v32",
+      "independent_bare_charge_spectrum_available": false,
       "launch": "signals_v3_4stack/launch.py",
       "library_binding": "avalanche_v3_library",
-      "manual": "signals_v3_4stack/AI_MANUAL.md"
+      "manual": "signals_v3_4stack/AI_MANUAL.md",
+      "named_oblique_archive_max_deg": 30,
+      "portable_exact_angle_deg": [
+        0,
+        45
+      ],
+      "presets": [
+        "itof_4stack_v32",
+        "legacy_v31_055mm",
+        "itof_4stack_phase1e_055mm",
+        "single_stack_6gap_mrpc",
+        "double_stack_12gap_mrpc",
+        "single_gap_bakelite_rpc",
+        "crossed_xy_rpc_template",
+        "stereo_60deg_mrpc_template",
+        "pad_mrpc_template",
+        "itof_4stack_v12_em6",
+        "itof_4stack_v12_qc"
+      ],
+      "single_glass_broadband_measurement": false,
+      "valid_window_s": 2e-08
     }
   },
   "discovery": [
@@ -158,6 +257,7 @@
     "stdout_objects": 1
   },
   "manual": "AI_MANUAL.md",
+  "openmrpc_version": "3.0",
   "physical_universal_accuracy_qualified": false,
   "platform": {
     "arch": "x86_64",
@@ -172,7 +272,7 @@
     ],
     "system": "Linux"
   },
-  "revision": 3,
+  "revision": 4,
   "schema": "mrpcsim.agent_manifest.v1",
   "science_complete": false
 }

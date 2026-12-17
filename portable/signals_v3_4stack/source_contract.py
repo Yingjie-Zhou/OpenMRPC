@@ -267,7 +267,8 @@ OBLIQUE_MANIFEST=OBLIQUE_REL+"/OBLIQUE_WAVEFORM_MANIFEST.json"
 OBLIQUE_MANIFEST_SHA="0144a4b3b83211a721353163c0c0c7f96e14c9ff79daa0024afd25cd130ffd65"
 OBLIQUE_MANIFEST_BYTES=281342
 OBLIQUE_ENGINE_SHA="02945842f966a5112dcb1509703772c6c5f43267bc0e246ff4d9e9b4a9d5c567"
-ANGLE_NODES=(0,5,10,15,20,25,30)
+ARCHIVED_NODES=(0,5,10,15,20,25,30)
+ANGLE_NODES=ARCHIVED_NODES+(35,40,45)
 EXACT_ANGLE="exact_angle_node"
 NEAREST_ANGLE="nearest_angle_node_within_half_step"
 PROMPT_PHASE="electron_clear_prompt_signal_only"
@@ -294,7 +295,7 @@ class ObliquePromptSource(_Record):
         raise AttributeError(name)
 
     def _check(self):
-        if (self.angle_nodes_deg!=ANGLE_NODES or self.angle_lookup!=EXACT_ANGLE
+        if (self.angle_nodes_deg!=ARCHIVED_NODES or self.angle_lookup!=EXACT_ANGLE
                 or self.phase_scope!=PROMPT_PHASE or self.ion_tail_simulated or self.macro_count_rate_qualified
                 or self.admissible_count!=6980 or self.train_runtime_count!=self.admissible_count):
             raise ValueError("wrong prompt source physics or angle contract")
@@ -307,21 +308,23 @@ def oblique1900v_prompt():
         manifest_bytes=OBLIQUE_MANIFEST_BYTES,engine_sha256=OBLIQUE_ENGINE_SHA,
         voltage_nodes_V=(1900.,),runtime_voltage_nodes_V=(1900.,),train_runtime_count=6980)
     return ObliquePromptSource(contract=contract,index_relpath=OBLIQUE_INDEX,index_sha256=OBLIQUE_INDEX_SHA,
-        index_bytes=OBLIQUE_INDEX_BYTES,angle_nodes_deg=ANGLE_NODES,angle_lookup=EXACT_ANGLE,
+        index_bytes=OBLIQUE_INDEX_BYTES,angle_nodes_deg=ARCHIVED_NODES,angle_lookup=EXACT_ANGLE,
         phase_scope=PROMPT_PHASE,ion_tail_simulated=False,macro_count_rate_qualified=False,admissible_count=6980)
 
 
-def angle_node(value,lookup=EXACT_ANGLE):
+def angle_node(value,lookup=EXACT_ANGLE,*,nodes=ANGLE_NODES):
     """Choose an exact declared node or an explicitly nearest node; ties downward."""
     from numbers import Real
-    if isinstance(value,bool) or not isinstance(value,Real) or not math.isfinite(value) or not 0<=value<=30:
-        raise ValueError("inclination must be between 0 and 30 degrees")
+    if isinstance(value,bool) or not isinstance(value,Real) or not math.isfinite(value) or not 0<=value<=45:
+        raise ValueError("EXTRAPOLATION_REJECTED: inclination outside 0..45 degrees")
+    if value>nodes[-1] or value<nodes[0]:
+        raise ValueError("EXTRAPOLATION_REJECTED: outside library angle support")
     if lookup==EXACT_ANGLE:
-        if value not in ANGLE_NODES:
+        if value not in nodes:
             raise ValueError("a declared exact angle node is required")
         return int(value)
     if lookup==NEAREST_ANGLE:
-        node=min(ANGLE_NODES,key=lambda n:(abs(value-n),n))
+        node=min(nodes,key=lambda n:(abs(value-n),n))
         if abs(value-node)<=2.5:
             return node
     raise ValueError("outside the explicitly supported angle lookup")
@@ -407,7 +410,7 @@ class ObliquePromptLibrary:
         self.proof=dict(library_id=src.library_id,index_sha256=src.index_sha256,
             manifest_sha256=src.manifest_sha256,event_denominator=7000,admissible_count=src.admissible_count,
             by_status=dict(total),angle_nodes_deg=list(src.angle_nodes_deg),
-            admitted_by_angle={k:len(self._eligible[k]) for k in ANGLE_NODES},
+            admitted_by_angle={k:len(self._eligible[k]) for k in ARCHIVED_NODES},
             excluded_ids=sorted(name for name,state in self._status.items() if state in SOURCE_REJECTIONS),
             phase_scope=src.phase_scope,source_clock_origin=index["source_clock_origin"],
             ion_tail_simulated=False,macro_count_rate_qualified=False)
@@ -423,7 +426,7 @@ class ObliquePromptLibrary:
         return _body(self._path(pin),pin["sha256"],pin["bytes"])
 
     def members(self,theta,lookup=EXACT_ANGLE):
-        return self._eligible[angle_node(theta,lookup)]
+        return self._eligible[angle_node(theta,lookup,nodes=ARCHIVED_NODES)]
 
     def _shard_records(self,pin,include_native):
         import io
@@ -471,7 +474,7 @@ class ObliquePromptLibrary:
                     raise ValueError("unchecked waveform stream tail")
 
     def read(self,theta,member,lookup=EXACT_ANGLE,include_native=False):
-        node=angle_node(theta,lookup)
+        node=angle_node(theta,lookup,nodes=ARCHIVED_NODES)
         if member not in self._status or not member.startswith("th{:02d}_".format(node)):
             raise KeyError("exact angle and member identity required")
         if self._status[member] not in ADMITTED_STATES:
@@ -481,7 +484,7 @@ class ObliquePromptLibrary:
 
     def rows(self,theta,include_native=False,verify_rejected=False):
         """Yield admitted records in numeric ID order; optionally audit rejected bytes."""
-        node=angle_node(theta)
+        node=angle_node(theta,nodes=ARCHIVED_NODES)
         block=sorted(self._angles[node],key=lambda p:p["events"][0])
         seen=[]
         for shard in block:
@@ -518,9 +521,11 @@ class PortableAvalancheSource(_Record):
                    field_model=_text, phase_scope=_text, train_runtime_count=_nat)
 
     def _check(self):
+        if self.angle_deg>45.:
+            raise ValueError("EXTRAPOLATION_REJECTED: portable angle outside 0..45 degrees")
         if (Path(self.index_name).name != self.index_name or self.index_name in (".", "..")
                 or "\\" in self.index_name or ":" in self.index_name
-                or self.angle_deg >= 90. or self.train_runtime_count < 1
+                or self.train_runtime_count < 1
                 or self.phase_scope not in ("electron_clear_prompt_signal_only", "full_ion_drift")):
             raise ValueError("invalid portable library cell binding")
         if abs(math.fsum(self.gas_composition.values()) - 1.) > 2.e-15:

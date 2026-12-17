@@ -21,7 +21,8 @@ FLAGS = dict(independent_audit_receipt=None, science_complete=False,
              physical_universal_accuracy_qualified=False,
              complete_four_canonical_body_reconstruction_qualified=False)
 ADMITTED = ("COMPLETE", "TRUE_ZERO_PRIMARY")
-REJECTED = ("OUT_OF_BOX_PRIMARY_REJECTED", "SOURCE_COUNT_CLOSURE_REJECTED", "NATIVE_TYPED_STOP_14")
+REJECTED = ("OUT_OF_BOX_PRIMARY_REJECTED", "SOURCE_COUNT_CLOSURE_REJECTED", "NATIVE_TYPED_STOP_14",
+            "NUMERIC_STOP_LIVE_ELECTRON_CAP")
 STREAMS = {"induced_current.f64le": 32, "current_1ps.f64le": 24,
            "native_compact_current.f64le": 24}
 REQUIRED_STREAMS = ("induced_current.f64le", "current_1ps.f64le")
@@ -125,6 +126,11 @@ def validate_classification(row):
             (status == "TRUE_ZERO_PRIMARY") != row["is_true_zero"] or
             (status == "COMPLETE") != (streams is not None)):
         raise ValueError("outcome, waveforms and zero/reject flags disagree")
+    if status == "NUMERIC_STOP_LIVE_ELECTRON_CAP":
+        d = row["native_diagnostic"]
+        if not (d["engine_status"]==12 and d["stop_reason"]==status and
+                d["live_electron_n"]>=d["live_electron_cap"]>0 and d.get("waveform") is None):
+            raise ValueError("invalid numeric population guard evidence")
     if status == "NATIVE_TYPED_STOP_14":
         detail = row["native_diagnostic"]
         if detail["engine_status"] != 14 or detail.get("waveform") is not None:
@@ -300,6 +306,9 @@ def _source_contract(cell,wire_manifest,geometry,gas,engine,reference,admitted):
               source_axis="local_gap_normal_preserve_frozen_electron_direction",
               embedded_response="single_gap_reference_weight_only_no_mtl_no_electronics",
               spatial_charge_boundary=("symmetric_dielectric_v3" if bottom==top else "independent_electrode_v3"))
+    if gas.get("penning_source_version") is not None:
+        common["penning_metadata"] = dict(probability=gas["penning_probability"],
+                                          source_version=gas["penning_source_version"], provenance_only=True)
     legacy = (dict(common,glass_m=bottom["thickness_m"],glass_er=bottom["er"])
               if bottom==top and bottom["kind"]!="metal_dirichlet" and admitted else None)
     return dict(common,**boundary,angles_deg=[cell["angle_deg"]],

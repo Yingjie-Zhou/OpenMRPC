@@ -150,6 +150,8 @@ struct Common {
     bool prompt,corrected_axial,strict_field;
     std::string scenario,collision,collision_sha,ions,ions_sha,config_sha;
     bool heavy_prefix_probe=false;
+    unsigned rep_cap=1024;
+    std::uint64_t live_electron_cap=50000000;
 };
 Common configuration(const Args& args) {
     const auto body=read(args.at("--config"));
@@ -189,6 +191,15 @@ Common configuration(const Args& args) {
              plate("bottom"),plate("top"),prompt,axial=="corrected",vd=="STRICT_UNSUPPORTED_ABOVE_DOMAIN",
              wopt("ion_scenario","REFINE02_WORKING"),word("collision_dir"),word("collision_manifest_sha256"),
              word("ion_coefficient_csv"),word("ion_coefficient_csv_sha256"),config_sha};
+    if(p1cold::get(doc.get(),"rep_cap")){
+        auto n=p1raw::u64(p1raw::member(root,"rep_cap"));
+        require(n>=2 && n<=65536,"rep_cap outside [2,65536]");
+        c.rep_cap=unsigned(n);
+    }
+    if(p1cold::get(doc.get(),"live_electron_cap")){
+        c.live_electron_cap=p1raw::u64(p1raw::member(root,"live_electron_cap"));
+        require(c.live_electron_cap<=(1ULL<<53),"inexact live_electron_cap");
+    }
     require(c.nx*c.ny*(c.nz+1)<=4u*1024u*1024u&&c.hx>0.&&c.hy>0.&&c.gap>0.&&c.voltage>0.&&c.density>0.&&
             c.cap>0.&&c.max_wall>0.&&c.post>=0.&&c.post<=c.cap&&(c.prompt||c.post==0.),
             "invalid simulation geometry, voltage, density or run time");
@@ -468,8 +479,13 @@ bool run_event(const Common& common,const Event& item) {
     str(r,"bottom_electrode_kind",common.bottom.kind);str(r,"top_electrode_kind",common.top.kind);
     real(r,"bottom_thickness_m",common.bottom.thickness);real(r,"top_thickness_m",common.top.thickness);
     real(r,"bottom_er",common.bottom.er);real(r,"top_er",common.top.er);
-    real(r,"E_ref_inv_m",1./(common.gap+common.bottom.thickness/common.bottom.er+
-                           common.top.thickness/common.top.er));
+    const p1field::PlanarReadout reference(common.gap,common.bottom.thickness,common.top.thickness,
+                                           common.bottom.er,common.top.er);
+    real(r,"E_ref_inv_m",reference.gradient_high());
+    real(r,"reference_weighting_field_per_m",reference.gradient_high());
+    real(r,"weighting_gradient_high_per_m",reference.gradient_high());
+    integer(r,"rep_cap",common.rep_cap);
+    integer(r,"live_electron_cap",common.live_electron_cap);
     boolean(r,"macro_count_rate_qualified",false);boolean(r,"science_complete",false);
     integer(r,"n_primary_e",c.electrons);integer(r,"out_of_box_primary_e",c.outside);
     integer(r,"out_of_box_primary_e_count",c.outside);integer(r,"native_birth_rows",c.births.size());
@@ -514,7 +530,7 @@ bool run_event(const Common& common,const Event& item) {
         p1::Services services;
         services.field=field.services();services.readout=readout.services();services.ions=ions.services();
         p1::Config config;
-        config.gap_V=common.voltage;config.gap_m=common.gap;config.representatives=1024;config.integer_limit=1024;
+        config.gap_V=common.voltage;config.gap_m=common.gap;config.representatives=common.rep_cap;config.integer_limit=1024;
         config.launch=p1::InitialElectronLaunch::legacy_v04_archived_calendar;
         config.native_collision_manifest={common.collision.data(),common.collision.size()};
         config.numerical_config_json={options.data(),options.size()};
@@ -546,6 +562,7 @@ bool run_event(const Common& common,const Event& item) {
         capture.rows.reserve(5015+c.births.size());
         capture.stop_at_clear=common.prompt;
         e.prompt_capture=&capture;
+        e.live_electron_cap=double(common.live_electron_cap);
         p1::StepReceipt receipt;
         const auto status=p1::engine_advance(&e,common.heavy_prefix_probe?2e-12:common.cap,&receipt);
         real(r,"native_wall_s",receipt.wall_s);real(r,"native_process_CPU_s",receipt.process_cpu_s);
@@ -557,6 +574,10 @@ bool run_event(const Common& common,const Event& item) {
             if(receipt.typed_detail_json.data)detail.assign(receipt.typed_detail_json.data,receipt.typed_detail_json.size);
             if(!detail.empty())str(r,"native_detail",detail);
             metrics(r,e,field,capture);
+            if(status==p1::Status::resource_stop && common.live_electron_cap &&
+               std::string(e.operation)=="NUMERIC_STOP_LIVE_ELECTRON_CAP" &&
+               e.electrons->live_number()>=common.live_electron_cap)
+                return save(true,"NUMERIC_STOP_LIVE_ELECTRON_CAP","NUMERIC_STOP_LIVE_ELECTRON_CAP");
             if(status==p1::Status::partial_unresolved&&receipt.phase==p1::Phase::typed_stop&&
                native_error.compare(0,37,"electron_population: typed_status_14\n")==0&&!detail.empty()){
                 const auto d=p1cold::parse(detail);

@@ -28,7 +28,8 @@ class ConfiguredSynthesis:
         self.pins = self.lead = None
         if operation != "solve_em":
             network = config.experiment.network
-            self.line = CopperLine4.from_compiled(self.geometry,self.topology,self.reference)
+            roughness="causal_ed" if config.simulation.compatibility.startswith("itof_4stack_v12_") else "smooth"
+            self.line = CopperLine4.from_compiled(self.geometry,self.topology,self.reference,roughness)
             if network.pin_model=="itof_4stack_twin_pins_v1":
                 from lead_line import LeadLine4
                 from twin_pins import VerticalTwinPins4

@@ -32,3 +32,39 @@ To continue an interrupted local campaign, use the same `--campaign`, `--output`
 
 `quickstart` is a small end-to-end avalanche invocation. It runs both authentic nonzero angle examples and their paired true zero records, and reports the native boundary self-tests. Use the normal planning flow for arbitrary voltage or geometry. The bundled prompt samples are unsuitable for library-efficiency or count-rate claims.
 
+
+## v3 population controls and provenance
+
+`presets`, `plan` and avalanche `quickstart` accept integer `--rep-cap` (2–65536,
+default 1024) and `--live-electron-cap` (default 50000000, zero disables this
+guard only). In a JSON configuration these are `run.rep_cap` and
+`run.live_electron_cap`. Default values may be omitted. Explicit plan overrides
+produce a new pinned config in the plan directory. Start a new campaign to change
+these controls. For example, with the engine deployed as above,
+
+```sh
+python3 -B avalanche_3d_v3/launch.py quickstart --engine "$work/build/avalanche_3d_v3" --rep-cap 2048 --output "$work/rep2048" --json
+```
+
+The integer prefix still switches at 1024. The representative count is the
+resampling target for weighted transport. In the Stage 17 M08 large-cluster
+comparison, raising it to 2048/4096 suppressed artificial sparse-grid field
+spikes (14.69 to 2.75 times the applied field) and allowed anode arrival.
+Check convergence again for each new population. A higher count costs memory
+and time. The Stage 12B explicit ion drift skips only exact-zero support and
+swaps private work buffers. It preserves the dense fold arithmetic.
+
+`NUMERIC_STOP_LIVE_ELECTRON_CAP` is a numerical guard on the sum of live
+electron weights at a field frontier. It gives no physical streamer
+classification. The denominator retains this record with no waveform. A
+zero-primary event has its own class. The reference field and the high-side
+planar gradient both equal
+`1/(gap_m + bottom.thickness_m/bottom.er + top.thickness_m/top.er)` in m⁻¹.
+For metal the corresponding term is zero.
+
+To label an independently verified M10_P03 input, add
+`"penning_probability": 0.03, "penning_source_version": "M10_P03"`
+inside `gas`. Supply both fields or neither. This is provenance only. It
+changes no collision rates and supplies no new Penning implementation.
+The published contract records the declaration under `penning_metadata`.
+Do not attribute the label to the bundled demo tables.

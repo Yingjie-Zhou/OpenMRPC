@@ -75,3 +75,22 @@ A command emits one JSON object. Exit 0 means success, exit 2 carries `status=er
 
 Keep build and experiment outputs outside the bundle. Preserve the original archive and the run receipts if another operator will verify or reproduce the result.
 
+
+## OpenMRPC v3.0
+
+The v2 quickstart and all nine legacy readout presets retain their original inputs. Use
+`python3 -B signals_v3_4stack/launch.py presets --json` for the eleven choices.
+For FastPrint, select `itof_4stack_v12_em6` or `itof_4stack_v12_qc` with a **matching**
+published source. The demo library has different electrode permittivity.
+Both profiles use `usenko2018_u18` at unit gain. Explicitly opt into
+`itof055_bench_diag` only for the 200–2000 fC bench diagnostic.
+No sub-200 fC threshold closure, independent bare-charge spectrum or broadband
+measurement of an individual installed glass plate is supplied.
+
+The [avalanche guide](avalanche_3d_v3/AI_MANUAL.md) describes `--rep-cap`,
+the numeric population guard and Penning metadata. The
+[signal guide](signals_v3_4stack/AI_MANUAL.md) gives exact cell binding,
+0°–45° support, QC assumptions and frontend commands.
+The root `verify` checks inventory and runs signal regressions. Use
+`python3 -B avalanche_3d_v3/launch.py verify --json` for the configuration checks.
+All results remain engineering evidence. Independent audit is external.

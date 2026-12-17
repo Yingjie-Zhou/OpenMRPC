@@ -71,7 +71,7 @@ struct StructuredAdvection {
                    AdvectionDiagnostics& diag,p1compact::RuntimeGuard guard,
                    const IndexBox* sampled_velocity=nullptr,
                    double global_rate_upper=std::numeric_limits<double>::infinity(),
-                   const IndexBox* trusted_support=nullptr);
+                   const IndexBox* trusted_support=nullptr,Counts* private_copy=nullptr);
 
 private:
   struct Axis {
@@ -83,6 +83,51 @@ private:
   std::array<Counts,3> edges;
   Counts rho,first,second,inverse_volume,zero_row;
   bool scalar_volume=false;
+
+  // Exact support of this explicit FE, bounded independently for each x row.
+  // g(q) may be nonzero only one face from a nonempty input cell (level 1).
+  // Its face owners are in level 2. Both sides of those faces are in level 3.
+  // No tolerance is used. The members persist only as scratch capacity.
+  struct Span {
+    std::size_t lo=0, hi=0;
+    void include(const Span& b) {
+      if(b.lo>=b.hi)return;
+      if(lo>=hi){lo=b.lo;hi=b.hi;return;}
+      lo=std::min(lo,b.lo);hi=std::max(hi,b.hi);
+    }
+  };
+  std::array<std::vector<Span>,4> s12_rows;
+  void footprint12(const StencilGrid& g,const IndexBox& work) {
+    const auto ny=g.dims[1],stride=g.stride[1];
+    for(auto& b:s12_rows)b.resize(ny*g.dims[2]);
+    const auto l=work.lo[0],r=work.hi[0];
+    for(std::size_t k=work.lo[2];k<work.hi[2];++k)
+      for(std::size_t j=work.lo[1];j<work.hi[1];++j){
+        const auto row=k*ny+j;
+        const double* p=rho.data()+row*stride;
+        auto a=l,b=r;
+        while(a<b&&p[a]==0.)++a;
+        while(a<b&&p[b-1]==0.)--b;
+        s12_rows[0][row]={a,b};
+      }
+    for(unsigned lev=1;lev<=3;++lev){
+      const auto& prev=s12_rows[lev-1];
+      for(std::size_t k=work.lo[2];k<work.hi[2];++k)
+        for(std::size_t j=work.lo[1];j<work.hi[1];++j){
+          const auto row=k*ny+j;
+          auto a=prev[row];
+          if(a.lo<a.hi){
+            if(a.lo>l)--a.lo;
+            if(a.hi<r)++a.hi;
+          }
+          if(j>work.lo[1])a.include(prev[row-1]);
+          if(j+1<work.hi[1])a.include(prev[row+1]);
+          if(k>work.lo[2])a.include(prev[row-ny]);
+          if(k+1<work.hi[2])a.include(prev[row+ny]);
+          s12_rows[lev][row]=a;
+        }
+    }
+  }
 
   void prepare(const StencilGrid& g) {
     if(geometry==g.geometry && edges==g.edge) return;
@@ -176,7 +221,9 @@ private:
     for(std::size_t k=mid.lo[2];k<mid.hi[2];++k)
       for(std::size_t j=mid.lo[1];j<mid.hi[1];++j) {
         const auto q0=k*g.stride[2]+j*g.stride[1];
-        for(std::size_t i=mid.lo[0];i<mid.hi[0];++i) {
+        const auto bounds=s12_rows[3][k*g.dims[1]+j];
+        const auto hi12=std::min(bounds.hi,mid.hi[0]);
+        for(std::size_t i=std::max(bounds.lo,mid.lo[0]);i<hi12;++i) {
           const auto q=q0+i;
           const auto p=A==0?i:(A==1?j:k);
           m.increment[q]=increment(q,p,rho[q-stride],rho[q+stride]);
@@ -200,7 +247,9 @@ private:
       for(std::size_t j=faces.lo[1];j<faces.hi[1];++j) {
         const auto q0=k*g.stride[2]+j*g.stride[1];
         const double row_area=A==0?dy[j]*dz[k]:(A==1?dz[k]:dy[j]);
-        for(std::size_t i=faces.lo[0];i<faces.hi[0];++i) {
+        const auto bounds=s12_rows[2][k*g.dims[1]+j];
+        const auto hi12=std::min(bounds.hi,faces.hi[0]);
+        for(std::size_t i=std::max(bounds.lo,faces.lo[0]);i<hi12;++i) {
           const auto q=q0+i;
           const auto r=q+stride;
           const double vf=.5*(v[q]+v[r]);
@@ -278,6 +327,7 @@ private:
       }
     }
 
+    footprint12(g,work);
     make_faces<0>(g,src,work,h,flux);
     make_faces<1>(g,src,work,h,flux);
     make_faces<2>(g,src,work,h,flux);
@@ -297,6 +347,9 @@ private:
         // The frozen cell-major scatter adds incoming z,y,x before this
         // cell's outgoing x,y,z. Gather in that order to preserve rounding.
         const double left_wall=i0==0?axes[0].lower_wall[k*g.dims[1]+j]:0.;
+        const auto slice=s12_rows[1][k*g.dims[1]+j];
+        if(slice.lo>=slice.hi)continue; // dest is already initialized from the input or zero
+        if(slice.lo==i0){
         double edge=out[i0]+below[i0];
         edge+=back[i0];
         edge-=left_wall;
@@ -305,8 +358,9 @@ private:
         edge-=fy[i0];
         edge-=wall_z[i0];
         out[i0]=edge-fz[i0];
+        }
         if(j>0 && k>0) {
-          for(std::size_t i=i0+1;i<work.hi[0];++i) {
+          for(std::size_t i=std::max(i0+1,slice.lo);i<slice.hi;++i) {
             double value=out[i]+below[i];
             value+=back[i];
             value+=fx[i-1];
@@ -315,7 +369,7 @@ private:
             out[i]=value-fz[i];
           }
         } else {
-          for(std::size_t i=i0+1;i<work.hi[0];++i) {
+          for(std::size_t i=std::max(i0+1,slice.lo);i<slice.hi;++i) {
             double value=out[i]+below[i];
             value+=back[i];
             value+=fx[i-1];
@@ -340,7 +394,7 @@ private:
 
 inline p1::Status StructuredAdvection::solve(const StencilGrid& g,const Counts& N,double dt,
     p1compact::Step& output,AdvectionDiagnostics& diagnostic,p1compact::RuntimeGuard guard,
-    const IndexBox* sampled_velocity,double global_rate_upper,const IndexBox* trusted_support) {
+    const IndexBox* sampled_velocity,double global_rate_upper,const IndexBox* trusted_support,Counts* private_copy) {
   const auto n=g.geometry->volume_m3.size();
   if(N.size()!=n || !p1compact::finite_nonnegative(dt)) return p1::Status::invalid_layout;
   const auto domain=g.domain();
@@ -361,7 +415,10 @@ inline p1::Status StructuredAdvection::solve(const StencilGrid& g,const Counts& 
   diagnostic={};
   p1compact::Step result;
   if(dt==0. || live.empty) {
-    result.counts=N;
+    if(private_copy){
+      if(private_copy!=&N)return p1::Status::invalid_layout;
+      result.counts.swap(*private_copy);
+    }else result.counts=N;
     result.bottom_n.assign(g.stride[2],0.);
     result.top_n.assign(g.stride[2],0.);
     output_support=live;
@@ -390,7 +447,10 @@ inline p1::Status StructuredAdvection::solve(const StencilGrid& g,const Counts& 
     return stop(p1::Status::resource_stop,StopReason::fv_solver,"structured_MUSCL/subcycle_cap");
   const auto cycles=std::size_t(wanted);
   prepare(g);
-  result.counts=N;
+  if(private_copy){
+      if(private_copy!=&N)return p1::Status::invalid_layout;
+      result.counts.swap(*private_copy);
+    }else result.counts=N;
   result.bottom_n.assign(g.stride[2],0.);
   result.top_n.assign(g.stride[2],0.);
   double elapsed=0.;

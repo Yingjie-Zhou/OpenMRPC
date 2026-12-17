@@ -369,6 +369,8 @@ def _case_record(case,dir):
                 raise ValueError("unqualified typed native fault")
             status = "NATIVE_TYPED_STOP_14"
             row["native_diagnostic"] = _stable_native(native)
+        elif status == "NUMERIC_STOP_LIVE_ELECTRON_CAP":
+            row["native_diagnostic"] = _stable_native(native)
         elif status == "COMPLETE":
             for name,key in zip(STREAMS,("waveform","waveform_1ps","legacy_waveform")):
                 if native.get(key) is not None:
@@ -476,7 +478,7 @@ def execute(plan_path,result,*,resume=False,pause_after=None,stop_after=None,cpu
                     _run_native(binary,plan["native"],native,work,deadline=deadline)
                 items = [_case_record(q,work/q["id"]) for q in cases]
                 for row,_ in items:
-                    if row["status"]=="NATIVE_TYPED_STOP_14":
+                    if row["status"] in ("NATIVE_TYPED_STOP_14","NUMERIC_STOP_LIVE_ELECTRON_CAP"):
                         raw_diagnostic = _json(work/row["id"]/"RESULT.json")
                         write_json(dest/"diagnostics"/leaf/(row["id"]+".json"),raw_diagnostic)
                 directory = dest/"checkpoint_{:05d}".format(len(previous))

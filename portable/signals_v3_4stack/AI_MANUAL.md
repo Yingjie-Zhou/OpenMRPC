@@ -73,3 +73,74 @@ metadata still describes the internal inverse transform. The
 
 A source with `prompt_electron_clear` contains the prompt current only. The run receipt discloses source phase and physics qualification. Invalid or unsupported geometry, extrapolated source conditions, failed hashes, and already existing output directories return structured errors with exit code 2. Source incompatibilities include the mismatching fields. Use a new output directory after fixing the indicated input.
 
+
+## v3 FastPrint profiles and unit-gain circuits
+
+| preset | glass permittivity | gas per gap | air per stack |
+|---|---:|---:|---:|
+| `itof_4stack_v12_em6` | 6.589 | 150 µm | 0 |
+| `itof_4stack_v12_qc` | 6.348 | 151 µm | 60 µm |
+
+Both presets have 24 gaps at 1900 V per gap, 570 µm glass, two 125 µm
+Kapton films per stack and IT-180A (4.39). BOT to TOP follows B through T.
+The five pickup planes are L2, L2, L2, L2, L3 with alternating polarity.
+See `AGENT_MANIFEST.json` for board thickness and copper centres.
+The nine-strip uniform calculation uses 425 mm copper and a 416 mm HV
+acceptance on 420 mm glass. It approximates the cross section as constant
+up to each copper endpoint, omitting local end fringing. There is no added
+solid PCB ground plane. It uses coupled twin pins, the portable symmetric
+lead model, 1.5 nH series and 3 pF differential pad capacitance.
+The nominal 200 Ω termination spans the differential pair.
+
+The EM6 permittivity is a sample reference. QC uses the Stage 14 conditional
+inversion (268 runs, 2.6815 ns over 425 mm, 158.49 mm/ns) and 13 assembly
+records. The extra air is split equally between the two faces. Glass loss
+uses an assumed 0.02 tangent at 1 GHz plus DC conduction. Individual installed
+plates have no independent broadband calibration in this bundle.
+
+### Matched source and run
+
+Export `avalanche_3d_v3/launch.py presets --name portable_prompt_demo --json`
+and take its `config`. Set both geometry electrode `er` values and
+`geometry.gap_m` to the row above in SI. For QC, provide external 151 µm
+primary JSONL. Use the avalanche manual to plan, run and publish. Keep
+`index` and `cell_id` from that exact library. A 5.5 glass fixture will
+fail the dielectric check. A single donor is repeated across gaps for a
+terminal trace. This does not measure a detector efficiency.
+
+```sh
+python3 -B signals_v3_4stack/launch.py run --library-index "$index" --cell "$cell_id" --preset itof_4stack_v12_em6 --output "$work/em6" --json
+python3 -B signals_v3_4stack/launch.py run --library-index "$index" --cell "$cell_id" --preset itof_4stack_v12_em6 --frontend itof055_bench_diag --output "$work/diag" --json
+```
+
+For a typed config use `FrontendSpec(model="usenko2018_u18")` or
+`FrontendSpec(model="itof055_bench_diag")` in `config.experiment.frontend`.
+An explicit `--frontend` is for named presets only. The earlier LP2 threshold
+example applies only to legacy `lu_nino`. Its original scaling is unchanged.
+The archived v2 portable default is `amp_scale=20`. The typed
+`charge_gain` keyword aliases this pre-loading linear scale. Choose
+`FrontendSpec(model="lu_nino", charge_gain=10.8108)` for an explicit
+compatibility gain or `charge_gain=1.` for the unity diagnostic. The two
+new frontends reject any gain other than one.
+
+Both new chains use differential voltage divided by 99.2 Ω (Rext 28 Ω),
+unity gain, 25 ps input sampling and 5 ps RK4 integration. They use
+noiseless Stage 18 gates at nominal 130 mV with no jitter. The default
+U18_ASYM_04 has a 9.35 ns hold. The optional ITOF055 ch6 reset circuit
+models compression with an 8.49575574733 ns hold. It uses post-cap Q50
+hypothesis A (12.10 fC), with 19.39 fC remaining an alternative hypothesis.
+Only the 200–2000 fC triangular bench constrains the response. Config and
+receipt mark `diagnostic_only=true` and
+`low_charge_below_200fC_uncalibrated=true`. There is no independent
+bare-charge spectrum. The analog window is 20 ns. An open merged pulse
+is censored. A known fixed digital hold can extend past that window.
+
+### Angle support
+
+A portable library accepts exact published cells in [0°, 45°] relative
+to the local normal. This range covered approximately 97% of the reference
+cosmic selection. Use independent primaries for each requested angle.
+The bundled examples contain 0° and 20°. The hash-pinned 7000-event
+archival reader retains its original 0°–30° grid. A 50° request raises
+`EXTRAPOLATION_REJECTED`. The signal `verify` checks all eleven preset
+round trips, angular bounds and nine frozen width references per new model.

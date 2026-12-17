@@ -44,6 +44,9 @@ def schema():
         primary_row_schema="P1_PRIMARY_BATCH_JSON_V03",units="SI except temperature_K and pressure_Torr as named",
         electrode_kinds={"resistive_plate":"positive thickness_m and er>=1","metal_dirichlet":"thickness_m=0 and er=1"},
         grid_bounds={"nx":[4,256],"ny":[4,256],"nz":[4,512],"max_field_nodes":4194304},
+        optional_run_fields={"rep_cap":[2,65536,1024],"live_electron_cap":[0,2**53,50000000]},
+        optional_gas_metadata={"penning_probability":"[0,1] provenance only",
+                               "penning_source_version":"required with probability"},
         run_modes={"prompt_electron_clear":"post_clear_ion_s < max_time_s; prompt waveform only",
                    "full_ion_drift":"post_clear_ion_s=0; allow time to reach actual ion termination"},
         aperture="Lx >= gap*tan(max_angle)+2*lateral_guard_m; Ly >= 2*lateral_guard_m",
@@ -133,18 +136,24 @@ def new_plan_output(out):
         raise
 
 
-def create_plan(config,out,engine,ion=None,source=None,maxbatch=100,*,fresh_output=False):
+def create_plan(config,out,engine,ion=None,source=None,maxbatch=100,*,fresh_output=False,overrides=None):
     if not engine.is_file() or not os.access(str(engine),os.X_OK):
         raise rt.AgentError("ENGINE_NOT_DEPLOYED",str(engine),
                             "Run the bundle root launch.py deploy or pass --engine <deployed ELF>.")
     run.verified_engine(engine)
     config_spec=ac.load_config(config)
+    if overrides:
+        config_spec=ac.AvalancheLibraryConfig.from_dict(configured(config_spec,overrides))
     if not 1<=maxbatch<=100:
         raise ValueError("batch size must be 1..100")
 
     def write_plan(directory):
         primary_grid=primary.generate(config_spec,directory/"primaries",source)
-        campaign=run.plan(config,Path(primary_grid["path"]),directory/"CAMPAIGN.json",engine=engine,
+        effective=config
+        if overrides:
+            effective=directory/"config.json"
+            write_json(effective,config_spec.to_dict())
+        campaign=run.plan(effective,Path(primary_grid["path"]),directory/"CAMPAIGN.json",engine=engine,
                           ion_coefficients=ion,max_batch=maxbatch)
         return dict(campaign=campaign,primary_grid=primary_grid)
 
@@ -170,14 +179,20 @@ def publish(campaign,work,out,ledger=None):
     return ref,reader
 
 
-def quickstart(output,engine,mode,isa):
+def configured(cfg, overrides):
+    doc=cfg.to_dict()
+    doc["run"].update(overrides)
+    return ac.AvalancheLibraryConfig.from_dict(doc).to_dict()
+
+
+def quickstart(output,engine,mode,isa,overrides):
     began=time.monotonic()
     output.mkdir(parents=True,exist_ok=False)
     if engine is None:
         engine=output/"runtime/avalanche_3d_v3"
         build(engine,isa,mode)
     g2=write_json(output/"G2_BOUNDARY.json",dict(passed=True,cases=boundaries(engine,mode),**FLAGS))
-    config=write_json(output/"config.json",example("portable_prompt_demo").to_dict())
+    config=write_json(output/"config.json",configured(example("portable_prompt_demo"),overrides))
     planned=create_plan(Path(config["path"]),output,engine)
     c=Path(planned["campaign"]["path"])
     work=output/"results"
@@ -218,13 +233,18 @@ def arguments():
         return q
     action("doctor")
     action("schema")
+    def caps(q):
+        q.add_argument("--rep-cap",type=int,help="Weighted representatives (2..65536, default 1024)")
+        q.add_argument("--live-electron-cap",type=int,help="Weighted population guard (default 50000000, 0 disables)")
     q=action("presets")
+    caps(q)
     q.add_argument("--name",choices=PRESETS)
     q.add_argument("--output",type=path)
     q=action("build")
     q.add_argument("--output",type=path)
     q.add_argument("--isa",choices=ISA,default="auto")
     q=action("plan")
+    caps(q)
     q.description="Plan an avalanche campaign from a configuration and exact TrackHeed primaries."
     q.add_argument("--config",type=path,required=True,
                    help="Avalanche configuration JSON. Whitespace and key order do not affect its binding.")
@@ -255,6 +275,7 @@ def arguments():
     q=action("publish",("campaign","work","output"))
     q.add_argument("--ledger",type=path)
     q=action("quickstart",("output",))
+    caps(q)
     q.add_argument("--engine",type=path)
     q.add_argument("--isa",choices=ISA,default="auto")
     q=action("verify")
@@ -276,18 +297,19 @@ def cli():
                     garfield=primary.discover_garfield(),slurm=bool(shutil.which("sbatch")),backend_default="local")
     if act=="schema":
         return schema()
+    overrides={k:getattr(a,k) for k in ("rep_cap","live_electron_cap") if getattr(a,k,None) is not None}
     if act=="presets":
         if a.output and not a.name:
             raise ValueError("--output needs one preset --name")
         if a.name is None:
-            return dict(presets={name:example(name).to_dict() for name in PRESETS})
-        c=example(a.name).to_dict()
+            return dict(presets={name:configured(example(name),overrides) for name in PRESETS})
+        c=configured(example(a.name),overrides)
         return dict(config=c,config_file=write_json(a.output,c) if a.output else None)
     if act=="build":
         return build(a.output or engine_path(),a.isa,mode)
     if act=="plan":
         return create_plan(a.config,a.output,engine_path(a.engine),a.ion_coefficients,a.primary_jsonl,
-                           a.batch_size,fresh_output=True)
+                           a.batch_size,fresh_output=True,overrides=overrides)
     if act=="primaries":
         return dict(primary_grid=primary.generate(ac.load_config(a.config),a.output,a.primary_jsonl))
     if act=="_worker":
@@ -304,8 +326,21 @@ def cli():
         p,r=publish(a.campaign,a.work,a.output,a.ledger)
         return dict(library_index=p,cells=len(r.cells))
     if act=="quickstart":
-        return quickstart(a.output,a.engine,mode,a.isa)
-    result=dict(passed=True,**FLAGS)
+        return quickstart(a.output,a.engine,mode,a.isa,overrides)
+    fields={}
+    for name in PRESETS:
+        cfg=example(name)
+        g=cfg.geometry
+        target=1./(g.gap_m+g.bottom.thickness_m/g.bottom.er+g.top.thickness_m/g.top.er)
+        if g.E_ref!=target:
+            raise ValueError("planar reference mismatch")
+        fields[name]=target
+    for cap in (1024,2048,4096):
+        raw=configured(cfg,dict(rep_cap=cap,live_electron_cap=0))
+        run_policy=ac.AvalancheLibraryConfig.from_dict(raw).run
+        if run_policy.rep_cap!=cap or run_policy.live_electron_cap!=0:
+            raise ValueError("population controls did not round trip")
+    result=dict(passed=True,reference_fields_per_m=fields,**FLAGS)
     if a.engine:
         result["native_boundaries"]=boundaries(a.engine,mode)
     if a.library:

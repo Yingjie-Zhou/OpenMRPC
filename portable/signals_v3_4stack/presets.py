@@ -13,8 +13,14 @@ from source_contract import SOURCE_GAS, frozen6192
 OLD_055="legacy_v31_055mm"
 PAIR_055="itof_4stack_phase1e_055mm"
 ITOF_057="itof_4stack_v32"
+V12=("itof_4stack_v12_em6","itof_4stack_v12_qc")
+# Stage 13 EQ, BOT -> TOP in mm. No continuous return foil on the active line.
+# board, total laminated thickness, distance from BOT to pickup centre, net level
+FASTPRINT=(("B",3.9539926,3.3032827,"L2"),("M1",1.072007,.5711571,"L2"),
+           ("M2",1.1709908,.6101334,"L2"),("M3",1.0700004,.6090666,"L2"),
+           ("T",3.9649908,.6555740,"L3"))
 PRESET_NAMES=(ITOF_057,OLD_055,PAIR_055,"single_stack_6gap_mrpc","double_stack_12gap_mrpc",
-              "single_gap_bakelite_rpc","crossed_xy_rpc_template","stereo_60deg_mrpc_template","pad_mrpc_template")
+              "single_gap_bakelite_rpc","crossed_xy_rpc_template","stereo_60deg_mrpc_template","pad_mrpc_template")+V12
 REF_NODE="shield_ref"
 
 
@@ -58,6 +64,14 @@ def _make_stack(name,n_stack,glass,*,itof=False,count=9,width=.007,pitch=.010,va
     biases={}
     # Explicit per-stack electrode voltages and per-plane electrical signs.
     # Stack 0 has upward electron drift; the signed physical field is negative.
+    v12=name in V12
+    qc=name==V12[1]
+    gap=.000151 if qc else .00015
+    film=.000125 if v12 else .00005
+    def below(k):
+        return FASTPRINT[k][2]*.001
+    def above(k):
+        return (FASTPRINT[k][1]-FASTPRINT[k][2])*.001
     low_hv=(-5700.,5700.,-5700.,5700.)[:n_stack]
 
     def bulk(kind,d,gap_id=None):
@@ -88,31 +102,43 @@ def _make_stack(name,n_stack,glass,*,itof=False,count=9,width=.007,pitch=.010,va
     bulk("air",.005)
     if itof:
         bulk("honeycomb",.006)
-        bulk("fr4",.0034)
+        bulk("fr4",below(0) if v12 else .0034)
     else:
         bulk("fr4",.0006)
     planes.append(face(0))
     for j,lower in enumerate(low_hv):
-        bulk("fr4",.0006)
-        bulk("kapton",.00005)
+        bulk("fr4",above(j) if v12 else .0006)
+        if qc:
+            bulk("air",.00003)
+        bulk("kapton",film)
         if itof:
             sheet(j,"bottom",lower)
         for g in range(7):
             bulk("glass",glass)
             if g<6:
                 gid="g{:02d}".format(6*j+g)
-                bulk("gas",.00015,gid)
-                fields[gid]=math.copysign(1900./.00015,lower)
+                bulk("gas",gap,gid)
+                fields[gid]=math.copysign(1900./gap,lower)
         if itof:
             sheet(j,"top",-lower)
-        bulk("kapton",.00005)
-        bulk("fr4",.0006)
+        bulk("kapton",film)
+        if qc:
+            bulk("air",.00003)
+        bulk("fr4",below(j+1) if v12 else .0006)
         planes.append(face(j+1))
-    bulk("fr4",.0034 if itof else .0006)
+    bulk("fr4",above(4) if v12 else (.0034 if itof else .0006))
     bulk("air",.005)
-    box=_rectangle(.098,.42)
-    geo=DetectorGeometry(id=name,materials=_materials(itof),bulk_layers=layers,readout_planes=planes,
-                        graphite=sheets,active_area=box,readout_outline=box,mechanical_outline=box,
+    box=_rectangle(.098,.425 if v12 else .42)
+    materials=_materials(itof)
+    if v12:
+        materials=materials.with_material(materials["fr4"].with_updates(
+            er=4.39,material_model_id="IT180A_fastprint"))
+        materials=materials.with_material(materials["glass"].with_updates(
+            er=6.348 if qc else 6.589,sigma_S_m=1./3.e9,loss_model="v12_glass_debye",
+            tan_delta=.02,reference_frequency_hz=1.e9,loss_definition="assumed_log_uniform_debye_plus_dc",
+            material_model_id="v12_conditional_qc_no_broadband_measurement" if qc else "v12_edx_reference_only"))
+    geo=DetectorGeometry(id=name,materials=materials,glass_length_m=.420 if v12 else None,bulk_layers=layers,readout_planes=planes,
+                        graphite=sheets,active_area=_rectangle(.098,.416) if v12 else box,readout_outline=box,mechanical_outline=box,
                         dc_boundary_model="legacy_itof_4stack_v1" if itof else "insulating_equipotential_v1")
     op=OperatingPoint(bias_voltage_by_node=biases,gap_field_by_id=fields,gas_composition=SOURCE_GAS,
                        temperature_K=293.15,pressure_Pa=101325.)
@@ -226,15 +252,20 @@ def _preset(name,geo,op,r_match_ohm,boards,category,compatibility="none",itof=Fa
     net=_network(geo,r_match_ohm,itof,legacy)
     front=FrontendSpec(tau_ns=.75,threshold_uA=22.,tot_mode="lu_saturation",
                         noise_gm_exponent=-.5) if legacy else FrontendSpec()
+    if name in V12:
+        pins=dict(net.pin_parameters,coupling="coupled_18")
+        lead=dict(net.lead_parameters,pad_capacitance_F=3.e-12,pin_inductance_H=1.5e-9)
+        net=net.with_updates(pin_parameters=pins,lead_parameters=lead)
+        front=FrontendSpec(model="usenko2018_u18")
     experiment=ReadoutExperiment(instances=_placed(geo,boards,itof and not legacy),network=net,frontend=front)
     policy=NumericalPolicy(edge_integral_grid_m=None if itof else .0005)
-    sim=SimulationSpec(numerical=policy,source_contract=frozen6192(),compatibility=compatibility)
+    sim=SimulationSpec(numerical=policy,source_contract=None if name in V12 else frozen6192(),compatibility=compatibility)
     return RunConfig(geometry=geo,operating=op,experiment=experiment,simulation=sim,
                      preset_id=name,revision=1,qualification=category)
 
 
 def get_preset(name, *, r_match_ohm=200., boards=None):
-    """Create one of the nine named inputs. Use None to declare an open match."""
+    """Create one of the named inputs. Use None to declare an open match."""
     if name not in PRESET_NAMES:
         raise ValueError("unknown detector preset: "+str(name))
     if r_match_ohm is not None and (type(r_match_ohm) not in (int,float)
@@ -242,6 +273,9 @@ def get_preset(name, *, r_match_ohm=200., boards=None):
         raise ValueError("R_match must be finite positive ohms; use None for an open")
     itof=name in (ITOF_057,OLD_055,PAIR_055)
     boards=(2 if name in (ITOF_057,PAIR_055) else 1) if boards is None else boards
+    if name in V12:
+        geo,op=_make_stack(name,4,.00057,itof=True)
+        return _preset(name,geo,op,r_match_ohm,boards,"parallel_validation",name,True)
     if itof:
         d=.00057 if name==ITOF_057 else .00055
         geo,op=_make_stack(name,4,d,itof=True)
@@ -293,3 +327,11 @@ def stereo_60deg_mrpc_template(**overrides):
 
 def pad_mrpc_template(**overrides):
     return get_preset("pad_mrpc_template",**overrides)
+
+
+def itof_4stack_v12_em6(**overrides):
+    return get_preset(V12[0],**overrides)
+
+
+def itof_4stack_v12_qc(**overrides):
+    return get_preset(V12[1],**overrides)
